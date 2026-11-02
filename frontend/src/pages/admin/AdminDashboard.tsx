@@ -6,7 +6,6 @@ import AdminHeader from "../../components/admin/AdminHeader";
 import UsersTable from "../../components/admin/UsersTable";
 import "./AdminDashboard.css";
 
-
 import {
   getAdminUsers,
   updateUserBlockStatus,
@@ -97,17 +96,15 @@ function AdminDashboard() {
       <main className="admin-main">
         <AdminHeader />
 
-        <section className="admin-content">
+        <div className="admin-content">
           <div className="admin-welcome">
-            <div>
-              <h1>Welcome, Admin!</h1>
-              <p>Manage users and monitor your platform.</p>
-            </div>
+            <h1>Welcome back, Admin</h1>
+            <p>Monitor your active users, review statuses, and manage platform access.</p>
           </div>
 
           <div className="admin-stats">
             <div className="stat-card">
-              <div className="stat-icon blue-icon">♙</div>
+              <div className="stat-icon blue-icon">👥</div>
               <div>
                 <p>Total Users</p>
                 <h2>{total}</h2>
@@ -125,7 +122,7 @@ function AdminDashboard() {
             </div>
 
             <div className="stat-card">
-              <div className="stat-icon red-icon">⊘</div>
+              <div className="stat-icon red-icon">🚫</div>
               <div>
                 <p>Blocked on This Page</p>
                 <h2>
@@ -139,7 +136,7 @@ function AdminDashboard() {
             <div className="users-section-heading">
               <div>
                 <h2>User Management</h2>
-                <p>View, search, block, or unblock user accounts.</p>
+                <p>Search, filter, and control user access permissions.</p>
               </div>
 
               <button
@@ -148,7 +145,7 @@ function AdminDashboard() {
                 onClick={() => void loadUsers()}
                 disabled={loading || actionLoading}
               >
-                ↻ Refresh
+                <span>↻</span> Refresh List
               </button>
             </div>
 
@@ -156,7 +153,7 @@ function AdminDashboard() {
               <input
                 type="search"
                 className="user-search"
-                placeholder="Search by name or email..."
+                placeholder="Search by name or email address..."
                 value={search}
                 onChange={(event) =>
                   handleSearch(event.target.value)
@@ -176,7 +173,7 @@ function AdminDashboard() {
 
             {actionLoading && (
               <p className="action-message">
-                Updating user status...
+                Updating user account status...
               </p>
             )}
 
@@ -208,7 +205,7 @@ function AdminDashboard() {
               </button>
             </div>
           </section>
-        </section>
+        </div>
       </main>
     </div>
   );
