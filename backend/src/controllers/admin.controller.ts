@@ -1,100 +1,36 @@
-import { Request, Response, NextFunction } from "express";
-import AdminService from "../services/admin.service";
-import AdminRepository from "../repositories/admin.repository.interface";
+import { Request, Response } from 'express';
+import AdminService from '../services/admin.service';
+import { HttpStatus } from '../constants/enums';
+import { MESSAGES } from '../constants/messages';
+import AppError from '../errors/app.error';
+import { successResponse } from '../utils/response';
+import { requireUserId } from '../utils/validate';
 
-class AdminController {
-  private adminService: AdminService;
+export default class AdminController {
+  constructor(private readonly admin: AdminService) {}
 
-  constructor() {
-    this.adminService = new AdminService(new AdminRepository());  //
-  }
+  getAllUsers = async (req: Request, res: Response): Promise<void> => {
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 10);
+    const result = await this.admin.getAllUsers(page, limit, String(req.query.search ?? ''));
 
-  getAllUsers = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
-    try {
-      const page = Number(req.query.page ?? 1);
-      const limit = Number(req.query.limit ?? 10);
-      const search = String(req.query.search ?? "");
-
-      const result = await this.adminService.getAllUsers(
-        page,
-        limit,
-        search
-      );
-
-      res.status(200).json({
-        success: true,
-        message: "Users retrieved successfully",//constan
-        data: result.users,
-        pagination: {
-          page,
-          limit,
-          total: result.total,
-          totalPages: Math.ceil(result.total / limit),
-        },
-      });
-    } catch (error) {
-      next(error);
-    }
+    res.status(HttpStatus.OK).json({
+      ...successResponse('Users retrieved successfully', result.users),
+      pagination: { page, limit, total: result.total, totalPages: Math.ceil(result.total / limit) },
+    });
   };
 
-  updateBlockStatus = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
-    try {
-      const userId = req.params.userId;
+  getStats = async (_req: Request, res: Response): Promise<void> => {
+    const stats = await this.admin.getStats();
+    res.status(HttpStatus.OK).json(successResponse('Stats retrieved successfully', stats));
+  };
 
-      if (typeof userId !== "string") {
-        res.status(400).json({
-          success: false,
-          message: "Invalid user ID",
-        });
-        return;
-      }
-
-      const { isBlocked } = req.body;
-      let count=0
-      if (typeof isBlocked !== "boolean") {
-         count ++
-        res.status(400).json({
-          success: false,
-          message: "isBlocked must be true or false",
-        });
-        
-        return count;
-      }
-
-const adminId = req.user?.userId;
-      if (!adminId) {
-        res.status(401).json({
-          success: false,
-          message: "Authentication required",
-        });
-        return;
-      }
-
-      const user = await this.adminService.updateBlockStatus(
-        userId,
-        isBlocked,
-        adminId
-      );
-
-      res.status(200).json({
-        success: true,
-        message: isBlocked
-          ? "User blocked successfully"
-          : "User unblocked successfully",
-        data: user,
-      });
-    } catch (error) {
-      next(error);
+  updateBlockStatus = async (req: Request, res: Response): Promise<void> => {
+    const { isBlocked } = req.body;
+    if (typeof isBlocked !== 'boolean') {
+      throw new AppError('isBlocked must be true or false', HttpStatus.BAD_REQUEST);
     }
+    const user = await this.admin.updateBlockStatus(String(req.params.userId), isBlocked, requireUserId(req));
+    res.status(HttpStatus.OK).json(successResponse(isBlocked ? MESSAGES.USER.BLOCKED : MESSAGES.USER.UNBLOCKED, user));
   };
 }
-
-export default AdminController;

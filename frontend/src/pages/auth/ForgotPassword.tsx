@@ -1,85 +1,58 @@
-
-import { FormEvent, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
-import { toast } from "react-toastify";
-import api from "../../services/api";
-import "./ForgotPassword.css";
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import * as authService from '../../services/auth.service';
+import { getErrorMessage } from '../../utils/getErrorMessage';
+import { isValidEmail } from '../../utils/validators';
+import { ROUTES } from '../../constants/routes';
+import Button from '../../components/common/Button';
+import FormInput from '../../components/common/FormInput';
 
 function ForgotPassword() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const cleanEmail = email.trim().toLowerCase();
 
-    const normalizedEmail = email.trim().toLowerCase();
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      toast.warning("Please enter a valid email address.");
-      return;
-    }
-
-    setLoading(true);
+    if (!isValidEmail(cleanEmail)) return void toast.warning('Please enter a valid email address.');
 
     try {
-      let accountType: "user" | "hospital" = "user";
-      let response;
-
-      try {
-        response = await api.post("/users/forgot-password", {
-          email: normalizedEmail,
-        });
-      } catch {
-        response = await api.post("/hospitals/forgot-password", {
-          email: normalizedEmail,
-        });
-        accountType = "hospital";
-      }
-
-      toast.success(response.data.message || "Check your email for the OTP.");
-
-      navigate("/verify-forgot-password-otp", {
-        state: { email: normalizedEmail, accountType },
-      });
-    } catch (error: unknown) {
-      toast.error(
-        axios.isAxiosError(error)
-          ? error.response?.data?.message ||
-              "Unable to start password recovery."
-          : "Something went wrong. Please try again."
-      );
+      setLoading(true);
+      const result = await authService.forgotPassword(cleanEmail);
+      toast.success(result.message);
+      navigate(ROUTES.VERIFY_FORGOT_OTP, { state: { email: cleanEmail } });
+    } catch (error) {
+      toast.error(getErrorMessage(error, 'Unable to start password recovery.'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="forgot-password-page">
-      <section className="forgot-password-card">
-        <h1>Forgot Password?</h1>
-        <p>Enter your registered email to receive a password-reset OTP.</p>
+    <main className="auth-page">
+      <section className="auth-card">
+        <header className="auth-header">
+          <Link to={ROUTES.HOME} className="auth-brand">CareBridge</Link>
+          <h2>Forgot password?</h2>
+          <p>Enter your registered email to receive a password-reset OTP.</p>
+        </header>
 
-        <form onSubmit={handleSubmit} className="forgot-password-form">
-          <label htmlFor="forgot-email">Email address</label>
-          <input
-            id="forgot-email"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="Enter your registered email"
-            autoComplete="email"
-            required
-          />
+        <form onSubmit={handleSubmit} className="auth-form" noValidate>
+          <FormInput id="forgot-email" label="Email address" type="email" autoComplete="email"
+            placeholder="Enter your registered email" value={email}
+            onChange={(e) => setEmail(e.target.value)} required />
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Sending OTP..." : "Send OTP"}
-          </button>
+          <Button type="submit" fullWidth loading={loading} loadingText="Sending OTP...">
+            Send OTP
+          </Button>
         </form>
 
-        <p className="forgot-password-footer">
-          Remembered your password? <Link to="/login">Login</Link>
+        <p className="auth-footer">
+          <span>Remembered your password? <Link to={ROUTES.LOGIN}>Login</Link></span>
         </p>
       </section>
     </main>

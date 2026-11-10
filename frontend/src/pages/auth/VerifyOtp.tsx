@@ -1,164 +1,89 @@
-import { FormEvent, useState } from "react";
-
-import { useLocation, useNavigate } from "react-router-dom";
-
-import axios from "axios";
-
-import { toast } from "react-toastify";
-
-import api from "../../services/api";
-
-import "./VerifyOtp.css";
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import * as authService from '../../services/auth.service';
+import { useCountdown } from '../../hooks/useCountdown';
+import { getErrorMessage } from '../../utils/getErrorMessage';
+import { isSixDigitOtp, isValidEmail } from '../../utils/validators';
+import { OTP_RESEND_SECONDS } from '../../constants/app';
+import { ROUTES } from '../../constants/routes';
+import Button from '../../components/common/Button';
+import FormInput from '../../components/common/FormInput';
 
 function VerifyOtp() {
-  const location = useLocation();
-
   const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [otp, setOtp] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
+  // The server already sent an OTP at signup, so the timer starts right away
+  const { secondsLeft, isRunning, restart } = useCountdown(OTP_RESEND_SECONDS);
 
-  const emailFromSignup = location.state?.email || "";
+  const cleanEmail = email.trim().toLowerCase();
 
-  const [email, setEmail] = useState(emailFromSignup);
-
-  const [otp, setOtp] = useState("");
-
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    // --------------------
-    // EMAIL VALIDATION
-    // --------------------
-
-    if (!email.trim()) {
-      toast.warning("Please enter your email.");
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(email.trim())) {
-      toast.warning("Please enter a valid email address.");
-      return;
-    }
-
-    // --------------------
-    // OTP VALIDATION
-    // --------------------
-
-    if (!otp.trim()) {
-      toast.warning(
-        "Please enter the OTP sent to your email."
-      );
-      return;
-    }
-
-    if (!/^\d{6}$/.test(otp)) {
-      toast.warning(
-        "OTP must contain exactly 6 digits."
-      );
-      return;
-    }
-
-    // --------------------
-    // API REQUEST
-    // --------------------
+    if (!isValidEmail(cleanEmail)) return void toast.warning('Please enter a valid email address.');
+    if (!isSixDigitOtp(otp)) return void toast.warning('OTP must contain exactly 6 digits.');
 
     try {
-      const response = await api.post("/users/verify-otp", {
-        email: email.trim(),
-        otp,
-      });
-
-      // --------------------
-      // SUCCESS TOAST
-      // --------------------
-
-      toast.success(
-        response.data.message ||
-          "Your account has been verified."
-      );
-
-      // Go to login page
-      navigate("/login");
-
+      setLoading(true);
+      await authService.verifyOtp(cleanEmail, otp);
+      toast.success('Email verified. You can log in now.');
+      navigate(ROUTES.LOGIN, { replace: true });
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
+    } finally {
+      setLoading(false);
+    }
+  };
 
-      if (axios.isAxiosError(error)) {
-        toast.error(
-          error.response?.data?.message ||
-            "Invalid or expired OTP. Please try again."
-        );
-      } else {
-        toast.error(
-          "Something went wrong. Please try again."
-        );
-      }
+  const handleResend = async () => {
+    if (!isValidEmail(cleanEmail)) return void toast.warning('Please enter a valid email address.');
+    try {
+      setResending(true);
+      const result = await authService.resendOtp(cleanEmail);
+      restart(result.data?.resendAfterSeconds ?? OTP_RESEND_SECONDS);
+      setOtp('');
+      toast.success(result.message);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setResending(false);
     }
   };
 
   return (
-    <div className="verify-otp-page">
-      <div className="verify-otp-card">
+    <main className="auth-page">
+      <section className="auth-card">
+        <header className="auth-header">
+          <Link to={ROUTES.HOME} className="auth-brand">CareBridge</Link>
+          <h2>Verify your email</h2>
+          <p>Enter your email and the 6-digit OTP we sent. It is valid for 5 minutes.</p>
+        </header>
 
-        <div className="verify-otp-header">
-          <h1>Verify OTP</h1>
+        <form onSubmit={handleSubmit} className="auth-form" noValidate autoComplete="off">
+          <FormInput id="otp-email" label="Email" type="email" placeholder="Enter your email"
+            autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <FormInput id="otp-code" label="Six-digit OTP" inputMode="numeric" maxLength={6}
+            placeholder="Enter OTP" autoComplete="off" value={otp}
+            onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))} required />
 
-          <p>
-            Enter the OTP sent to your email
-          </p>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          className="verify-otp-form"
-        >
-
-          {/* Email */}
-          <div className="form-group">
-            <label>Email</label>
-
-            <input
-              type="email"
-              value={email}
-              onChange={(event) =>
-                setEmail(event.target.value)
-              }
-              placeholder="Enter your email"
-            />
-          </div>
-
-          {/* OTP */}
-          <div className="form-group">
-            <label>OTP</label>
-
-            <input
-              type="text"
-              value={otp}
-              maxLength={6}
-              onChange={(event) => {
-                const value = event.target.value;
-
-                // Allow only numbers
-                if (/^\d*$/.test(value)) {
-                  setOtp(value);
-                }
-              }}
-              placeholder="Enter 6-digit OTP"
-            />
-          </div>
-
-          {/* Submit */}
-          <button
-            type="submit"
-            className="verify-otp-submit"
-          >
+          <Button type="submit" fullWidth loading={loading} loadingText="Verifying...">
             Verify OTP
-          </button>
-
+          </Button>
+          <Button type="button" variant="secondary" fullWidth onClick={handleResend}
+            disabled={isRunning} loading={resending} loadingText="Sending...">
+            {isRunning ? `Resend OTP in ${secondsLeft}s` : 'Resend OTP'}
+          </Button>
         </form>
 
-      </div>
-    </div>
+        <p className="auth-footer">
+          <Link to={ROUTES.LOGIN}>Back to login</Link>
+        </p>
+      </section>
+    </main>
   );
 }
 

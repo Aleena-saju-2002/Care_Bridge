@@ -1,19 +1,4 @@
-import axios from "axios";
-
-
-const adminApi = axios.create({
-  baseURL: "http://localhost:5000/api",
-});
-
-adminApi.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-
-  return config;
-});
+import api from "./api";
 
 export interface AdminUser {
   _id: string;
@@ -36,29 +21,42 @@ export interface UsersResponse {
   };
 }
 
+export interface UserStats {
+  total: number;
+  blocked: number;
+  active: number;
+}
+
+export interface BlockResponse {
+  success: boolean;
+  message: string;
+}
+
 export const getAdminUsers = async (
   page = 1,
   limit = 10,
   search = ""
 ): Promise<UsersResponse> => {
-  const response = await adminApi.get<UsersResponse>(
-    "/admin/users",
-    {
-      params: { page, limit, search },
-    }
-  );
-
+  const response = await api.get<UsersResponse>("/admin/users", {
+    params: { page, limit, search },
+  });
   return response.data;
+};
+
+export const getAdminStats = async (): Promise<UserStats> => {
+  const response = await api.get<{ success: boolean; message: string; data: UserStats }>(
+    "/admin/stats"
+  );
+  return response.data.data;
 };
 
 export const updateUserBlockStatus = async (
   userId: string,
   isBlocked: boolean
-) => {
-  const response = await adminApi.patch(
+): Promise<BlockResponse> => {
+  const response = await api.patch<BlockResponse>(
     `/admin/users/${userId}/block`,
     { isBlocked }
   );
-
   return response.data;
 };

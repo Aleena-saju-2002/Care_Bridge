@@ -1,31 +1,36 @@
-import express from "express";
-import cors from "cors";
-import userRoutes from "./routes/user.routes";
-import errorMiddleware from "./middleware/error.middleware";
-import adminRoutes from "./routes/admin.routes";
-import hospitalRoutes from "./routes/hospital.routes";
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express, { Application } from 'express';
+import helmet from 'helmet';
+import { config } from './config/env';
+import { Container } from './container';
+import errorMiddleware from './middleware/error.middleware';
+import { notFoundMiddleware, requestLogger } from './middleware/not-found.middleware';
+import createAuthRoutes from './routes/auth.routes';
+import createUserRoutes from './routes/user.routes';
+import createHospitalRoutes from './routes/hospital.routes';
+import createAdminRoutes from './routes/admin.routes';
 
-const app = express();
+export default function createApp(c: Container): Application {
+  const app = express();
 
-app.use(express.json());
+  app.set('trust proxy', 1); // needed on Render for secure cookies
+  app.use(helmet());
+  app.use(cors({ origin: config.clientUrl, credentials: true })); // credentials: cookie
+  app.use(express.json());
+  app.use(cookieParser());
+  app.use(requestLogger);
 
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-  })
-);
-
-app.get("/", (req, res) => {
-  res.json({
-    message: "CareBridge API is running",
+  app.get('/', (_req, res) => {
+    res.json({ message: 'CareBridge API is running' });
   });
-});
-app.use("/api/admin", adminRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/hospitals", hospitalRoutes);
-app.use(errorMiddleware);
 
+  app.use('/api/auth', createAuthRoutes(c.authController));
+  app.use('/api/users', createUserRoutes(c.userController));
+  app.use('/api/hospitals', createHospitalRoutes(c.hospitalController, c.authenticate));
+  app.use('/api/admin', createAdminRoutes(c.adminController, c.authenticate));
 
-
-export default app;
-
+  app.use(notFoundMiddleware);
+  app.use(errorMiddleware);
+  return app;
+}

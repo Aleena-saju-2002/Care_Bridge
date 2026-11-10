@@ -1,12 +1,8 @@
-class AppError extends Error {
-  statusCode: number;
+import { HttpStatus } from '../constants/enums';
 
-  constructor(message: string, statusCode: number) {
+export default class AppError extends Error {
+  constructor(message: string, public readonly statusCode: HttpStatus = HttpStatus.BAD_REQUEST) {
     super(message);
-    this.statusCode = statusCode;
-
     Object.setPrototypeOf(this, AppError.prototype);
   }
 }
-
-export default AppError;

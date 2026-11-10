@@ -1,25 +1,41 @@
-import IHospital from "../interfaces/models/hospital.interface";
-import IHospitalRepository from "../interfaces/repositories/hospital.repository.interface";
-import HospitalModel from "../models/hospital.model";
+import IHospital from '../interfaces/models/hospital.interface';
+import IHospitalRepository from '../interfaces/repositories/hospital.repository.interface';
+import HospitalModel from '../models/hospital.model';
+import { VerificationStatus } from '../constants/enums';
 
-class HospitalRepository implements IHospitalRepository {
-  async create(data: Partial<IHospital>): Promise<IHospital> {
+export default class HospitalRepository implements IHospitalRepository {
+  create(data: Partial<IHospital>): Promise<IHospital> {
     return HospitalModel.create(data);
   }
-
-  async findByEmail(email: string): Promise<IHospital | null> {
-    return HospitalModel.findOne({
-      representativeEmail: email.toLowerCase(),
-    });
-  }
-
-  async findById(id: string): Promise<IHospital | null> {
+  findById(id: string): Promise<IHospital | null> {
     return HospitalModel.findById(id);
   }
-
-  async save(hospital: IHospital): Promise<IHospital> {
-    return hospital.save();
+  findByEmail(email: string): Promise<IHospital | null> {
+    return HospitalModel.findOne({ representativeEmail: email.toLowerCase() });
+  }
+  findByEmailWithPassword(email: string): Promise<IHospital | null> {
+    return HospitalModel.findOne({ representativeEmail: email.toLowerCase() }).select('+password');
+  }
+  findByRegistrationNumber(registrationNumber: string): Promise<IHospital | null> {
+    return HospitalModel.findOne({ registrationNumber });
+  }
+  findAll(): Promise<IHospital[]> {
+    return HospitalModel.find().sort({ createdAt: -1 });
+  }
+  async markEmailVerified(id: string): Promise<void> {
+    await HospitalModel.findByIdAndUpdate(id, { isEmailVerified: true });
+  }
+  async updatePassword(id: string, passwordHash: string): Promise<void> {
+    await HospitalModel.findByIdAndUpdate(id, { password: passwordHash });
+  }
+  updateVerification(id: string, status: VerificationStatus, reason: string, adminId: string): Promise<IHospital | null> {
+    return HospitalModel.findByIdAndUpdate(
+      id,
+      { verificationStatus: status, rejectionReason: reason, verifiedBy: adminId, verifiedAt: new Date() },
+      { new: true },
+    );
+  }
+  async delete(id: string): Promise<void> {
+    await HospitalModel.findByIdAndDelete(id);
   }
 }
-
-export default HospitalRepository;

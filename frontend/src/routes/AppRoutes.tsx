@@ -1,8 +1,6 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import LandingPage from "../pages/LandingPage";
-
 import Signup from "../pages/auth/Signup";
 import UserSignup from "../pages/auth/UserSignup";
 import Login from "../pages/auth/Login";
@@ -11,49 +9,41 @@ import ForgotPassword from "../pages/auth/ForgotPassword";
 import VerifyForgotPasswordOtp from "../pages/auth/VerifyForgotPasswordOtp";
 import ResetPassword from "../pages/auth/ResetPassword";
 import HospitalSignup from "../pages/auth/HospitalSignup";
-import HospitalVerifyOtp from "../pages/auth/VerifyHospitalOtp";
 
 import UserDashboard from "../pages/user/UserDashboard";
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import HospitalDashboard from "../pages/hospital/HospitalDashboard";
 
 import ProtectedRoute from "./ProtectedRoute";
+import { ROUTES } from "../constants/routes";
 
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
-
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/signup/user" element={<UserSignup />} />
-        <Route path="/signup/hospital" element={<HospitalSignup />} />
-
-        <Route path="/login" element={<Login />} />
-        <Route path="/verify-otp" element={<VerifyOtp />} />
-
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route
-          path="/verify-forgot-password-otp"
-          element={<VerifyForgotPasswordOtp />}
-        />
-        <Route path="/reset-password" element={<ResetPassword />} />
-
-        <Route path="/hospital/verify-otp" element={<HospitalVerifyOtp />} />
+        <Route path={ROUTES.HOME} element={<LandingPage />} />
+        <Route path={ROUTES.SIGNUP} element={<Signup />} />
+        <Route path={ROUTES.SIGNUP_USER} element={<UserSignup />} />
+        <Route path={ROUTES.SIGNUP_HOSPITAL} element={<HospitalSignup />} />
+        <Route path={ROUTES.LOGIN} element={<Login />} />
+        <Route path={ROUTES.VERIFY_OTP} element={<VerifyOtp />} />
+        <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
+        <Route path={ROUTES.VERIFY_FORGOT_OTP} element={<VerifyForgotPasswordOtp />} />
+        <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
 
         <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
-          <Route path="/user" element={<UserDashboard />} />
+          <Route path={ROUTES.USER_HOME} element={<UserDashboard />} />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path={ROUTES.ADMIN_HOME} element={<AdminDashboard />} />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["hospital"]} />}>
-          <Route path="/hospital" element={<HospitalDashboard />} />
+          <Route path={ROUTES.HOSPITAL_HOME} element={<HospitalDashboard />} />
         </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
       </Routes>
     </BrowserRouter>
   );

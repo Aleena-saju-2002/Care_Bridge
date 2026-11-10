@@ -1,66 +1,100 @@
-import { FormEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import { toast } from "react-toastify";
-import { registerHospital } from "../../services/hospital.service";
-import "./HospitalSignup.css";
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { registerHospital } from '../../services/hospital.service';
+import { getErrorMessage } from '../../utils/getErrorMessage';
+import { isValidEmail } from '../../utils/validators';
+import { MIN_PASSWORD_LENGTH } from '../../constants/app';
+import { ROUTES } from '../../constants/routes';
+import Button from '../../components/common/Button';
+import FormInput from '../../components/common/FormInput';
 
-const textFields = [
-  ["hospitalName", "Hospital name"],
-  ["registrationNumber", "Registration number"],
-  ["yearEstablished", "Year established"],
-  ["website", "Website (optional)"],
-  ["phone", "Hospital phone"],
-  ["address", "Full address"],
-  ["city", "City"],
-  ["district", "District"],
-  ["pincode", "PIN code"],
-  ["state", "State"],
-  ["representativeName", "Representative name"],
-  ["representativeDesignation", "Representative designation"],
-  ["representativePhone", "Representative phone"],
-  ["representativeEmail", "Representative email"],
-  ["password", "Password"],
-  ["accountHolderName", "Bank account holder name"],
-  ["bankName", "Bank name"],
-  ["accountNumber", "Bank account number"],
-  ["ifscCode", "IFSC code"],
+const hospitalFields = [
+  ['hospitalName', 'Hospital name'],
+  ['registrationNumber', 'Registration number'],
+  ['yearEstablished', 'Year established'],
+  ['website', 'Website (optional)'],
+  ['phone', 'Hospital phone'],
+  ['address', 'Full address'],
+  ['city', 'City'],
+  ['district', 'District'],
+  ['pincode', 'PIN code'],
+  ['state', 'State'],
+] as const;
+
+const representativeFields = [
+  ['representativeName', 'Representative name'],
+  ['representativeDesignation', 'Representative designation'],
+  ['representativePhone', 'Representative phone'],
+  ['representativeEmail', 'Representative email'],
+  ['password', 'Password'],
+] as const;
+
+const bankFields = [
+  ['accountHolderName', 'Account holder name'],
+  ['bankName', 'Bank name'],
+  ['accountNumber', 'Account number'],
+  ['ifscCode', 'IFSC code'],
 ] as const;
 
 const documentFields = [
-  ["registrationCertificate", "Registration certificate", true],
-  ["license", "Hospital license", true],
-  ["idProof", "Representative ID proof", true],
-  ["addressProof", "Hospital address proof", true],
-  ["nabhCertificate", "NABH certificate (optional)", false],
-  ["governmentCertificate", "Government certificate (optional)", false],
-  ["bankProof", "Bank proof", true],
+  ['registrationCertificate', 'Registration certificate', true],
+  ['license', 'Hospital license', true],
+  ['idProof', 'Representative ID proof', true],
+  ['addressProof', 'Hospital address proof', true],
+  ['bankProof', 'Bank proof', true],
+  ['nabhCertificate', 'NABH certificate (optional)', false],
+  ['governmentCertificate', 'Government certificate (optional)', false],
 ] as const;
+
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+function inputType(name: string): string {
+  if (name === 'password') return 'password';
+  if (name === 'representativeEmail') return 'email';
+  if (name === 'yearEstablished') return 'number';
+  return 'text';
+}
 
 function HospitalSignup() {
   const navigate = useNavigate();
-
-  const [values, setValues] = useState<Record<string, string>>({
-    accountType: "savings",
-  });
-
+  const [values, setValues] = useState<Record<string, string>>({ accountType: 'savings' });
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [loading, setLoading] = useState(false);
+
+  const setValue = (name: string, value: string) =>
+    setValues((previous) => ({ ...previous, [name]: value }));
+
+  const renderTextField = ([name, label]: readonly [string, string]) => (
+    <FormInput
+      key={name}
+      id={name}
+      label={label}
+      type={inputType(name)}
+      required={name !== 'website'}
+      min={name === 'yearEstablished' ? 1800 : undefined}
+      autoComplete={name === 'password' ? 'new-password' : undefined}
+      placeholder={`Enter ${label.toLowerCase()}`}
+      value={values[name] ?? ''}
+      onChange={(event) => setValue(name, event.target.value)}
+    />
+  );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (values.password.length < 6) {
-      toast.warning("Password must contain at least 6 characters.");
-      return;
+    const email = (values.representativeEmail ?? '').trim().toLowerCase();
+    if (!isValidEmail(email)) return void toast.warning('Please enter a valid representative email.');
+    if ((values.password ?? '').length < MIN_PASSWORD_LENGTH) {
+      return void toast.warning(`Password must contain at least ${MIN_PASSWORD_LENGTH} characters.`);
+    }
+    if (Object.values(files).some((file) => file && file.size > MAX_FILE_SIZE)) {
+      return void toast.warning('Each file must be 5 MB or smaller.');
     }
 
     const formData = new FormData();
-
-    Object.entries(values).forEach(([key, value]) => {
-      formData.append(key, value.trim());
-    });
-
+    Object.entries(values).forEach(([key, value]) => formData.append(key, value.trim()));
     Object.entries(files).forEach(([key, file]) => {
       if (file) formData.append(key, file);
     });
@@ -68,125 +102,78 @@ function HospitalSignup() {
     try {
       setLoading(true);
       await registerHospital(formData);
-
-      toast.success("Registration successful. Check your email for OTP.");
-
-      navigate("/hospital/verify-otp", {
-        state: { email: values.representativeEmail.trim() },
-      });
+           toast.success('Registration successful. Check your email for the OTP.');
+      navigate(ROUTES.VERIFY_OTP);
     } catch (error) {
-      if (axios.isAxiosError(error)) {
-        toast.error(
-          error.response?.data?.message ||
-            "Hospital registration failed."
-        );
-      } else {
-        toast.error("Something went wrong. Please try again.");
-      }
+      toast.error(getErrorMessage(error, 'Hospital registration failed.'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="hospital-signup-container">
-  <section className="hospital-signup-form">
-        <div className="signup-header">
-          <h1>CareBridge</h1>
-          <h2>Hospital Registration</h2>
+    <main className="auth-page">
+      <section className="auth-card auth-card--wide">
+        <header className="auth-header">
+          <Link to={ROUTES.HOME} className="auth-brand">CareBridge</Link>
+          <h2>Hospital registration</h2>
           <p>Submit your hospital details for verification.</p>
-        </div>
+        </header>
 
-<form onSubmit={handleSubmit}>
-            <h3>Hospital details</h3>
+        <form onSubmit={handleSubmit}>
+          <h3 className="form-section-title">Hospital details</h3>
+          <div className="form-grid">{hospitalFields.map(renderTextField)}</div>
 
-          {textFields.map(([name, label]) => (
-            <div className="form-group" key={name}>
-              <label htmlFor={name}>{label}</label>
-              <input
-                id={name}
-                type={
-                  name === "password"
-                    ? "password"
-                    : name === "representativeEmail"
-                    ? "email"
-                    : name === "yearEstablished"
-                    ? "number"
-                    : "text"
-                }
-                required={
-                  name !== "website"
-                }
-                min={name === "yearEstablished" ? 1800 : undefined}
-                value={values[name] ?? ""}
-                onChange={(event) =>
-                  setValues((previous) => ({
-                    ...previous,
-                    [name]: event.target.value,
-                  }))
-                }
-                placeholder={`Enter ${label.toLowerCase()}`}
-              />
+          <h3 className="form-section-title">Representative</h3>
+          <div className="form-grid">{representativeFields.map(renderTextField)}</div>
+
+          <h3 className="form-section-title">Bank details</h3>
+          <div className="form-grid">
+            {bankFields.map(renderTextField)}
+            <div className="cb-field">
+              <label htmlFor="accountType">Account type</label>
+              <select
+                id="accountType"
+                required
+                value={values.accountType}
+                onChange={(event) => setValue('accountType', event.target.value)}
+              >
+                <option value="savings">Savings</option>
+                <option value="current">Current</option>
+                <option value="other">Other</option>
+              </select>
             </div>
-          ))}
-
-          <div className="form-group">
-            <label htmlFor="accountType">Account type</label>
-            <select
-              id="accountType"
-              required
-              value={values.accountType}
-              onChange={(event) =>
-                setValues((previous) => ({
-                  ...previous,
-                  accountType: event.target.value,
-                }))
-              }
-            >
-              <option value="savings">Savings</option>
-              <option value="current">Current</option>
-              <option value="other">Other</option>
-            </select>
           </div>
 
-          <h3>Required documents</h3>
-          <p className="document-help">
-            Upload PDF, JPG or PNG files. Maximum 5 MB per file.
-          </p>
+          <h3 className="form-section-title">Documents</h3>
+          <p className="form-hint">Upload PDF, JPG or PNG files. Maximum 5 MB per file.</p>
+          <div className="form-grid">
+            {documentFields.map(([name, label, required]) => (
+              <div className="cb-field" key={name}>
+                <label htmlFor={name}>{label}</label>
+                <input
+                  id={name}
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  required={required}
+                  onChange={(event) =>
+                    setFiles((previous) => ({ ...previous, [name]: event.target.files?.[0] ?? null }))
+                  }
+                />
+              </div>
+            ))}
+          </div>
 
-          {documentFields.map(([name, label, required]) => (
-            <div className="form-group" key={name}>
-              <label htmlFor={name}>{label}</label>
-              <input
-                id={name}
-                type="file"
-                accept=".pdf,.jpg,.jpeg,.png"
-                required={required}
-                onChange={(event) =>
-                  setFiles((previous) => ({
-                    ...previous,
-                    [name]: event.target.files?.[0] ?? null,
-                  }))
-                }
-              />
-            </div>
-          ))}
-
-          <button
-            type="submit"
-            className="signup-submit"
-            disabled={loading}
-          >
-            {loading ? "Submitting..." : "Register Hospital"}
-          </button>
+          <div style={{ marginTop: 28 }}>
+            <Button type="submit" fullWidth loading={loading} loadingText="Submitting...">
+              Register hospital
+            </Button>
+          </div>
         </form>
 
-        <div className="login-link">
-  Already registered?{" "}
-  <button type="button" onClick={() => navigate("/login")}>
-    Login
-  </button>
-</div>
+        <p className="auth-footer">
+          <span>Already registered? <Link to={ROUTES.LOGIN}>Login</Link></span>
+        </p>
       </section>
     </main>
   );

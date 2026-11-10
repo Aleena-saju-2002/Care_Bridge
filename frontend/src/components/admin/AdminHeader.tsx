@@ -1,29 +1,27 @@
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { ROUTES } from '../../constants/routes';
+import Button from '../common/Button';
 
 function AdminHeader() {
   const { logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
+  const handleLogout = async () => {
+    await logout();
+    navigate(ROUTES.LOGIN, { replace: true });
   };
 
   return (
     <header className="admin-header">
       <div>
-        <h2>Admin Dashboard</h2>
+        <h2>Admin dashboard</h2>
         <p>Manage your CareBridge platform</p>
       </div>
 
-      <button
-        type="button"
-        className="admin-logout-btn"
-        onClick={handleLogout}
-      >
+      <Button variant="secondary" size="sm" onClick={() => void handleLogout()}>
         Logout
-      </button>
+      </Button>
     </header>
   );
 }

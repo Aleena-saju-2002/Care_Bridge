@@ -1,26 +1,14 @@
-import { Request, Response, NextFunction } from "express";
-import AppError from "../errors/app.error";
+import { RequestHandler } from 'express';
+import { HttpStatus, Role } from '../constants/enums';
+import { MESSAGES } from '../constants/messages';
+import AppError from '../errors/app.error';
 
-const authorizeRoles = (...allowedRoles: string[]) => {
-  return (
-    req: Request,
-    _res: Response,
-    next: NextFunction
-  ) => {
-    if (!req.user) {
-      return next(
-        new AppError("Authentication required", 401)
-      );
-    }
-
-    if (!allowedRoles.includes(req.user.role)) {
-      return next(
-        new AppError("Access forbidden", 403)
-      );
-    }
-
-    next();
-  };
+const authorizeRoles = (...allowed: Role[]): RequestHandler => (req, _res, next) => {
+  if (!req.user) return next(new AppError(MESSAGES.AUTH.TOKEN_MISSING, HttpStatus.UNAUTHORIZED));
+  if (!allowed.includes(req.user.role)) {
+    return next(new AppError(MESSAGES.AUTH.FORBIDDEN, HttpStatus.FORBIDDEN));
+  }
+  next();
 };
 
 export default authorizeRoles;

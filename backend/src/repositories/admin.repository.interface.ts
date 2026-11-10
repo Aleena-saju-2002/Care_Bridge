@@ -40,22 +40,12 @@ class AdminRepository
     return { users, total };
   }
 
-  async updateBlockStatus(
-    userId: string,
-    isBlocked: boolean
-  ): Promise<IUser | null> {
-    if (!Types.ObjectId.isValid(userId)) {
-      return null;
-    }
-return
-    return UserModel.findByIdAndUpdate(
-      userId,
-      { isBlocked },
-      { new: true, runValidators: true }
-    )
-      .select("-password")
-      .lean<IUser>();
-  }
+ async updateBlockStatus(userId: string, isBlocked: boolean): Promise<IUser | null> {
+  if (!Types.ObjectId.isValid(userId)) return null;
+  return UserModel.findByIdAndUpdate(userId, { isBlocked }, { new: true, runValidators: true })
+    .select('-password')
+    .lean<IUser>();
+}
 }
 
 export default AdminRepository;

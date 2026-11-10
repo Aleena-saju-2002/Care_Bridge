@@ -8,7 +8,9 @@ interface IUserRepository extends IBaseRepository<IUser> {
     userData: Omit<IUser, "_id" | "role" | "isBlocked">
   ): Promise<IUser>;
 
-  
+  createGoogleUser(name: string, email: string, passwordHash: string): Promise<IUser>;
+updateVerificationStatusById(id: string, isVerified: boolean): Promise<void>;
+updatePasswordById(id: string, hashedPassword: string): Promise<void>;
   
   updateVerificationStatus(
     email: string,

@@ -1,82 +1,74 @@
-import {
-  createContext,
-  ReactNode,
-  useContext,
-  useState,
-} from "react";
-
-
-interface User {
-  _id: string;
-  name?: string;
-  email?: string;
-  dob?: string;
-  role: string;
-  isVerified?: boolean;
-  hospitalName?: string;
-  representativeEmail?: string;
-  verificationStatus?: "pending" | "approved" | "rejected";
-  isBlocked?: boolean;
-  [key: string]: unknown;
-}
-
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { toast } from 'react-toastify';
+import * as authService from '../services/auth.service';
+import { setAccessToken, setSessionExpiredHandler } from '../services/api';
+import type { AuthUser, Session } from '../types/auth';
 
 interface AuthContextType {
   user: AuthUser | null;
-  token: string | null;
-  login: (user: AuthUser, token: string) => void;
-  logout: () => void;
+  isLoading: boolean; // true while the session is restored after a page reload
+  login: (session: Session) => void;
+  logout: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(
-  undefined
-);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// One shared call, so React StrictMode (which runs effects twice in dev)
+// does not use the refresh cookie twice.
+let restorePromise: Promise<Session> | null = null;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(() => {
-    try {
-      const stored = localStorage.getItem("user");
-      return stored && stored !== "undefined"
-        ? (JSON.parse(stored) as AuthUser)
-        : null;
-    } catch {
-      localStorage.removeItem("user");
-      return null;
-    }
-  });
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const [token, setToken] = useState<string | null>(() => {
-    const stored = localStorage.getItem("token");
-    return stored && stored !== "undefined" ? stored : null;
-  });
-
-  const login = (userData: AuthUser, userToken: string) => {
-    setUser(userData);
-    setToken(userToken);
-    localStorage.setItem("user", JSON.stringify(userData));
-    localStorage.setItem("token", userToken);
-  };
-
-  const logout = () => {
+  const clearSession = useCallback(() => {
+    setAccessToken(null);
     setUser(null);
-    setToken(null);
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
-  };
+  }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
-      {children}
-    </AuthContext.Provider>
+  useEffect(() => {
+    restorePromise ??= authService.refreshSession();
+    restorePromise
+      .then((session) => {
+        setAccessToken(session.accessToken);
+        setUser(session.user);
+      })
+      .catch(() => clearSession())
+      .finally(() => setIsLoading(false));
+  }, [clearSession]);
+
+  useEffect(() => {
+    setSessionExpiredHandler(() => {
+      clearSession();
+      toast.warning('Your session has expired. Please log in again.');
+    });
+    return () => setSessionExpiredHandler(null);
+  }, [clearSession]);
+
+  const login = useCallback((session: Session) => {
+    setAccessToken(session.accessToken);
+    setUser(session.user);
+  }, []);
+
+  const logout = useCallback(async () => {
+    try {
+      await authService.logout();
+    } finally {
+      restorePromise = null;
+      clearSession();
+    }
+  }, [clearSession]);
+
+  const value = useMemo(
+    () => ({ user, isLoading, login, logout }),
+    [user, isLoading, login, logout],
   );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth() {
+export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
-  }
-
+  if (!context) throw new Error('useAuth must be used inside AuthProvider');
   return context;
 }

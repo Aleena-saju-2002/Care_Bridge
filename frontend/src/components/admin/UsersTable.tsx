@@ -1,4 +1,5 @@
-import type { AdminUser } from "../../services/admin.service";
+import type { AdminUser } from '../../services/admin.service';
+import Button from '../common/Button';
 
 interface UsersTableProps {
   users: AdminUser[];
@@ -6,22 +7,13 @@ interface UsersTableProps {
   onToggleBlock: (user: AdminUser) => void;
 }
 
-function UsersTable({
-  users,
-  loading,
-  onToggleBlock,
-}: UsersTableProps) {
-  if (loading) {
-    return <div className="table-message">Loading users...</div>;
-  }
-
-  if (users.length === 0) {
-    return <div className="table-message">No users found.</div>;
-  }
+function UsersTable({ users, loading, onToggleBlock }: UsersTableProps) {
+  if (loading) return <div className="admin-message">Loading users...</div>;
+  if (users.length === 0) return <div className="admin-message">No users found.</div>;
 
   return (
-    <div className="users-table-wrapper">
-      <table className="users-table">
+    <div className="admin-table-wrap">
+      <table className="admin-table">
         <thead>
           <tr>
             <th>User</th>
@@ -37,50 +29,35 @@ function UsersTable({
           {users.map((user) => (
             <tr key={user._id}>
               <td>
-                <div className="table-user">
-                  <div className="user-avatar">
-                    {user.name?.charAt(0).toUpperCase() || "U"}
-                  </div>
-
+                <div className="admin-user">
+                  <div className="admin-avatar">{user.name?.charAt(0).toUpperCase() || 'U'}</div>
                   <span>{user.name}</span>
                 </div>
               </td>
-
               <td>{user.email}</td>
-
+              <td><span className="cb-badge">{user.role}</span></td>
               <td>
-                <span className="role-badge">{user.role}</span>
-              </td>
-
-              <td>
-                {user.isVerified ? "Verified" : "Pending"}
-              </td>
-
-              <td>
-                <span
-                  className={`status-badge ${
-                    user.isBlocked ? "blocked" : "active-status"
-                  }`}
-                >
-                  {user.isBlocked ? "Blocked" : "Active"}
+                <span className={`cb-badge ${user.isVerified ? 'cb-badge--success' : 'cb-badge--warning'}`}>
+                  {user.isVerified ? 'Verified' : 'Pending'}
                 </span>
               </td>
-
               <td>
-                {user.role === "admin" ? (
-                  <span className="protected-label">
-                    Protected
-                  </span>
+                <span className={`cb-badge ${user.isBlocked ? 'cb-badge--danger' : 'cb-badge--success'}`}>
+                  {user.isBlocked ? 'Blocked' : 'Active'}
+                </span>
+              </td>
+              <td>
+                {user.role === 'admin' ? (
+                  <span className="admin-protected">Protected</span>
                 ) : (
-                  <button
+                  <Button
                     type="button"
-                    className={`action-btn ${
-                      user.isBlocked ? "unblock-btn" : "block-btn"
-                    }`}
+                    size="sm"
+                    variant={user.isBlocked ? 'secondary' : 'danger'}
                     onClick={() => onToggleBlock(user)}
                   >
-                    {user.isBlocked ? "Unblock" : "Block"}
-                  </button>
+                    {user.isBlocked ? 'Unblock' : 'Block'}
+                  </Button>
                 )}
               </td>
             </tr>

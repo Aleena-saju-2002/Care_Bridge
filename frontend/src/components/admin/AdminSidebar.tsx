@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from 'react-router-dom';
+import { ROUTES } from '../../constants/routes';
 
 function AdminSidebar() {
   return (
@@ -7,31 +8,21 @@ function AdminSidebar() {
         Care<span>Bridge</span>
       </div>
 
-      <p className="sidebar-label">ADMIN MENU</p>
+      <p className="admin-sidebar-label">Admin menu</p>
 
-      <nav className="sidebar-nav">
+      <nav className="admin-nav">
         <NavLink
-          to="/admin"
+          to={ROUTES.ADMIN_HOME}
           end
-          className={({ isActive }) =>
-            `sidebar-link ${isActive ? "active" : ""}`
-          }
+          className={({ isActive }) => `admin-nav-link ${isActive ? 'admin-nav-link--active' : ''}`}
         >
-          <span>▦</span> Manage Users
-        </NavLink>
-
-        <NavLink
-          to="/admin/users"
-          className={({ isActive }) =>
-            `sidebar-link ${isActive ? "active" : ""}`
-          }
-        >
+          <span className="admin-nav-icon">▦</span> Manage users
         </NavLink>
       </nav>
 
-      <div className="sidebar-bottom">
+      <div className="admin-sidebar-bottom">
         <p>CareBridge Admin</p>
-        <small>Management Panel</small>
+        <small>Management panel</small>
       </div>
     </aside>
   );

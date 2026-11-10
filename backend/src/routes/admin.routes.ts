@@ -1,25 +1,14 @@
-import { Router } from "express";
-import AdminController from "../controllers/admin.controller";
-import authMiddleware from "../middleware/auth.middleware";
-import authorizeRoles from "../middleware/authorize.middleware";
+import { RequestHandler, Router } from 'express';
+import AdminController from '../controllers/admin.controller';
+import { asyncHandler } from '../middleware/async-handler';
+import authorizeRoles from '../middleware/authorize.middleware';
+import { Role } from '../constants/enums';
 
-const router = Router();
-const adminController = new AdminController();
-
-// View and search users
-router.get(
-  "/users",
-  authMiddleware,
-  authorizeRoles("admin"),
-  adminController.getAllUsers
-);
-
-// Block or unblock a user
-router.patch(
-  "/users/:userId/block",
-  authMiddleware,
-  authorizeRoles("admin"),
-  adminController.updateBlockStatus
-);
-
-export default router;
+export default function createAdminRoutes(c: AdminController, authenticate: RequestHandler): Router {
+  const router = Router();
+  router.use(authenticate, authorizeRoles(Role.ADMIN));
+  router.get('/stats', asyncHandler(c.getStats));
+  router.get('/users', asyncHandler(c.getAllUsers));
+  router.patch('/users/:userId/block', asyncHandler(c.updateBlockStatus));
+  return router;
+}

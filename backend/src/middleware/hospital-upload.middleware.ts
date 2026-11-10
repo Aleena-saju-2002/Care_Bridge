@@ -2,6 +2,9 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
+import { HttpStatus } from "../constants/enums";
+import { MESSAGES } from "../constants/messages";
+import AppError from "../errors/app.error";
 
 const uploadDirectory = path.resolve(
   process.cwd(),
@@ -35,14 +38,11 @@ fileSize: 5 * 1024 * 1024,
     files: 8,
   },
   fileFilter: (_req, file, callback) => {
-    if (!allowedMimeTypes.has(file.mimetype)) {
-      return callback(
-        new Error("Only PDF, JPEG and PNG documents are allowed")
-      );
-    }
-
-    callback(null, true);
-  },
+  if (!allowedMimeTypes.has(file.mimetype)) {
+    return callback(new AppError(MESSAGES.FILE.TYPE, HttpStatus.BAD_REQUEST));
+  }
+  callback(null, true);
+},
 });
 
 export const hospitalDocuments = upload.fields([

@@ -1,212 +1,176 @@
-import { useCallback, useEffect, useState } from "react";
-import axios from "axios";
-
-import AdminSidebar from "../../components/admin/AdminSidebar";
-import AdminHeader from "../../components/admin/AdminHeader";
-import UsersTable from "../../components/admin/UsersTable";
-import "./AdminDashboard.css";
-
+import { useCallback, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import AdminHeader from '../../components/admin/AdminHeader';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import UsersTable from '../../components/admin/UsersTable';
+import Button from '../../components/common/Button';
+import ConfirmModal from '../../components/common/ConfirmModal';
 import {
+  getAdminStats,
   getAdminUsers,
   updateUserBlockStatus,
-} from "../../services/admin.service";
+} from '../../services/admin.service';
+import type { AdminUser, UserStats } from '../../services/admin.service';
+import { getErrorMessage } from '../../utils/getErrorMessage';
+import './AdminDashboard.css';
 
-import type { AdminUser } from "../../services/admin.service";
+const PAGE_SIZE = 10;
 
 function AdminDashboard() {
   const [users, setUsers] = useState<AdminUser[]>([]);
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
-  const [total, setTotal] = useState(0);
+  const [stats, setStats] = useState<UserStats>({ total: 0, blocked: 0, active: 0 });
   const [totalPages, setTotalPages] = useState(1);
+  const [resultCount, setResultCount] = useState(0);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
+  const [pendingUser, setPendingUser] = useState<AdminUser | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
 
-  const limit = 10;
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1);
+    }, 400);
+    return () => window.clearTimeout(id);
+  }, [search]);
 
   const loadUsers = useCallback(async () => {
-    setLoading(true);
-    setError("");
-
     try {
-      const response = await getAdminUsers(page, limit, search);
-
-      setUsers(response.data);
-      setTotal(response.pagination.total);
-      setTotalPages(Math.max(response.pagination.totalPages, 1));
-    } catch (err: unknown) {
-      if (axios.isAxiosError(err)) {
-        setError(
-          err.response?.data?.message ||
-            "Unable to load users. Please try again."
-        );
-      } else {
-        setError("An unexpected error occurred.");
-      }
+      setLoading(true);
+      setError('');
+      const result = await getAdminUsers(page, PAGE_SIZE, debouncedSearch);
+      setUsers(result.data);
+      setResultCount(result.pagination.total);
+      setTotalPages(Math.max(result.pagination.totalPages, 1));
+    } catch (err) {
+      setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
-  }, [page, search]);
+  }, [page, debouncedSearch]);
+
+  const loadStats = useCallback(async () => {
+    try {
+      setStats(await getAdminStats());
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }, []);
 
   useEffect(() => {
     void loadUsers();
   }, [loadUsers]);
 
-  const handleSearch = (value: string) => {
-    setSearch(value);
-    setPage(1);
+  useEffect(() => {
+    void loadStats();
+  }, [loadStats]);
+
+  const refreshAll = async () => {
+    await Promise.all([loadUsers(), loadStats()]);
   };
 
-  const handleToggleBlock = async (user: AdminUser) => {
-    const nextStatus = !user.isBlocked;
-
-    const confirmed = window.confirm(
-      `Are you sure you want to ${
-        nextStatus ? "block" : "unblock"
-      } ${user.name}?`
-    );
-
-    if (!confirmed) return;
-
+  const confirmToggleBlock = async () => {
+    if (!pendingUser) return;
     setActionLoading(true);
-    setError("");
-
+    setError('');
     try {
-      await updateUserBlockStatus(user._id, nextStatus);
-      await loadUsers();
-    } catch (err: unknown) {
-      if (axios.isAxiosError(err)) {
-        setError(
-          err.response?.data?.message ||
-            "Unable to update the user's status."
-        );
-      } else {
-        setError("An unexpected error occurred.");
-      }
+      const result = await updateUserBlockStatus(pendingUser._id, !pendingUser.isBlocked);
+      toast.success(result.message);
+      await refreshAll();
+    } catch (err) {
+      setError(getErrorMessage(err));
     } finally {
+      setPendingUser(null);
       setActionLoading(false);
     }
   };
+
+  const unblocking = pendingUser?.isBlocked ?? false;
 
   return (
     <div className="admin-layout">
       <AdminSidebar />
 
-      <main className="admin-main">
+      <div className="admin-main">
         <AdminHeader />
 
         <div className="admin-content">
           <div className="admin-welcome">
-            <h1>Welcome back, Admin</h1>
-            <p>Monitor your active users, review statuses, and manage platform access.</p>
+            <h1>Manage users</h1>
+            <p>View, search and block or unblock users.</p>
           </div>
 
           <div className="admin-stats">
-            <div className="stat-card">
-              <div className="stat-icon blue-icon">👥</div>
-              <div>
-                <p>Total Users</p>
-                <h2>{total}</h2>
-              </div>
+            <div className="admin-stat">
+              <div className="admin-stat-icon admin-stat-icon--blue">👥</div>
+              <div><p>Total users</p><h2>{stats.total}</h2></div>
             </div>
-
-            <div className="stat-card">
-              <div className="stat-icon green-icon">✓</div>
-              <div>
-                <p>Active on This Page</p>
-                <h2>
-                  {users.filter((user) => !user.isBlocked).length}
-                </h2>
-              </div>
+            <div className="admin-stat">
+              <div className="admin-stat-icon admin-stat-icon--green">✓</div>
+              <div><p>Active users</p><h2>{stats.active}</h2></div>
             </div>
-
-            <div className="stat-card">
-              <div className="stat-icon red-icon">🚫</div>
-              <div>
-                <p>Blocked on This Page</p>
-                <h2>
-                  {users.filter((user) => user.isBlocked).length}
-                </h2>
-              </div>
+            <div className="admin-stat">
+              <div className="admin-stat-icon admin-stat-icon--red">⛔</div>
+              <div><p>Blocked users</p><h2>{stats.blocked}</h2></div>
             </div>
           </div>
 
-          <section className="users-section">
-            <div className="users-section-heading">
+          <section className="admin-panel">
+            <div className="admin-panel-head">
               <div>
-                <h2>User Management</h2>
-                <p>Search, filter, and control user access permissions.</p>
+                <h2>Users</h2>
+                <p>All registered accounts</p>
               </div>
-
-              <button
-                type="button"
-                className="refresh-btn"
-                onClick={() => void loadUsers()}
-                disabled={loading || actionLoading}
-              >
-                <span>↻</span> Refresh List
-              </button>
+              <Button variant="secondary" size="sm" onClick={() => void refreshAll()} disabled={loading}>
+                ↻ Refresh
+              </Button>
             </div>
 
-            <div className="users-toolbar">
+            {error && <div className="cb-alert admin-error">{error}</div>}
+
+            <div className="admin-toolbar">
               <input
+                className="admin-search"
                 type="search"
-                className="user-search"
-                placeholder="Search by name or email address..."
+                placeholder="Search by name or email"
                 value={search}
-                onChange={(event) =>
-                  handleSearch(event.target.value)
-                }
+                onChange={(e) => setSearch(e.target.value)}
               />
-
-              <span className="results-count">
-                {total} users found
-              </span>
+              <span className="admin-count">{resultCount} result(s)</span>
             </div>
 
-            {error && (
-              <div className="admin-error" role="alert">
-                {error}
-              </div>
-            )}
+            <UsersTable users={users} loading={loading} onToggleBlock={setPendingUser} />
 
-            {actionLoading && (
-              <p className="action-message">
-                Updating user account status...
-              </p>
-            )}
-
-            <UsersTable
-              users={users}
-              loading={loading}
-              onToggleBlock={handleToggleBlock}
-            />
-
-            <div className="pagination">
-              <button
-                type="button"
-                disabled={page <= 1 || loading}
-                onClick={() => setPage((current) => current - 1)}
-              >
+            <div className="admin-pagination">
+              <Button variant="secondary" size="sm" disabled={page <= 1 || loading}
+                onClick={() => setPage((p) => p - 1)}>
                 Previous
-              </button>
-
-              <span>
-                Page {page} of {totalPages}
-              </span>
-
-              <button
-                type="button"
-                disabled={page >= totalPages || loading}
-                onClick={() => setPage((current) => current + 1)}
-              >
+              </Button>
+              <span>Page {page} of {totalPages}</span>
+              <Button variant="secondary" size="sm" disabled={page >= totalPages || loading}
+                onClick={() => setPage((p) => p + 1)}>
                 Next
-              </button>
+              </Button>
             </div>
           </section>
         </div>
-      </main>
+      </div>
+
+      <ConfirmModal
+        isOpen={pendingUser !== null}
+        title={unblocking ? 'Unblock this user?' : 'Block this user?'}
+        message={`${unblocking ? 'Unblock' : 'Block'} ${pendingUser?.name ?? ''}? ${
+          unblocking ? 'They will be able to log in again.' : 'They will not be able to log in.'
+        }`}
+        confirmText={unblocking ? 'Unblock' : 'Block'}
+        danger={!unblocking}
+        loading={actionLoading}
+        onConfirm={() => void confirmToggleBlock()}
+        onCancel={() => setPendingUser(null)}
+      />
     </div>
   );
 }

@@ -1,25 +1,19 @@
-import "./config/env";
-import app from "./app";
-import connectDB from "./config/db";
-import redisClient from "./config/redis";
-import logger from "./utils/logger";
-import { config } from "./config/env";
-const PORT = config.port;
+import { config } from './config/env';
+import connectDB from './config/db';
+import redisClient from './config/redis';
+import { container } from './container';
+import createApp from './app';
+import logger from './utils/logger';
 
-// const PORT = process.env.PORT || 5000;
-
-const startServer = async () => {
+const startServer = async (): Promise<void> => {
   try {
     await connectDB();
     await redisClient.connect();
-
-    app.listen(PORT, () => {
-      logger.info(`Server running on port ${PORT}`);
-    });
+    createApp(container).listen(config.port, () => logger.info(`Server running on port ${config.port}`));
   } catch (error) {
-    logger.error("Server startup failed", error);
+    logger.error('Server startup failed', { error });
     process.exit(1);
   }
 };
 
-startServer();
+void startServer();

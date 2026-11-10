@@ -1,41 +1,18 @@
-import { Request, Response, NextFunction } from "express";
-import jwt from "jsonwebtoken";
-import IAuthPayload from "../interfaces/auth/auth-payload.interface";
-import { config } from "../config/env";
+import { RequestHandler } from 'express';
+import { ITokenService } from '../interfaces/ports';
+import { HttpStatus } from '../constants/enums';
+import { MESSAGES } from '../constants/messages';
+import AppError from '../errors/app.error';
 
-
-const authMiddleware = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader) {
-    return res.status(401).json({
-      message: "Authorization header is missing",
-    });
-  }
-
-  const token = authHeader.split(" ")[1];
-
-  if (!token) {
-    return res.status(401).json({
-      message: "Token is missing",
-    });
-  }
+export const createAuthMiddleware = (tokens: ITokenService): RequestHandler => (req, _res, next) => {
+  const header = req.headers.authorization;
+  const token = header?.startsWith('Bearer ') ? header.slice(7) : undefined;
+  if (!token) return next(new AppError(MESSAGES.AUTH.TOKEN_MISSING, HttpStatus.UNAUTHORIZED));
 
   try {
-   const decoded = jwt.verify(token, config.jwtSecret) as IAuthPayload;
-
-req.user = decoded;
-
-next();
-  } catch  {
-    return res.status(401).json({
-      message: "Invalid or expired token",
-    });
+    req.user = tokens.verifyAccess(token);
+    next();
+  } catch {
+    next(new AppError(MESSAGES.AUTH.TOKEN_INVALID, HttpStatus.UNAUTHORIZED));
   }
 };
-
-export default authMiddleware;

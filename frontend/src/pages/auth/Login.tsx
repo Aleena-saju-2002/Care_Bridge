@@ -1,162 +1,113 @@
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
+import { toast } from 'react-toastify';
+import { useAuth } from '../../context/AuthContext';
+import * as authService from '../../services/auth.service';
+import { getErrorMessage } from '../../utils/getErrorMessage';
+import { isValidEmail } from '../../utils/validators';
+import { homeForRole, ROUTES } from '../../constants/routes';
+import type { Session } from '../../types/auth';
+import Button from '../../components/common/Button';
+import FormInput from '../../components/common/FormInput';
 
-import { FormEvent, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
-import { toast } from "react-toastify";
-import { useAuth } from "../../context/AuthContext";
-import api from "../../services/api";
-import "./Login.css";
+const GOOGLE_ENABLED = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 
 function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
-
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const finishLogin = (session: Session) => {
+    login(session);
+    toast.success('Login successful.');
+    navigate(homeForRole(session.user.role), { replace: true });
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    const normalizedEmail = email.trim().toLowerCase();
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      toast.warning("Please enter a valid email address.");
-      return;
-    }
-
-    if (!password) {
-      toast.warning("Please enter your password.");
-      return;
-    }
-
-    setLoading(true);
+    if (!isValidEmail(email)) return void toast.warning('Please enter a valid email address.');
+    if (!password) return void toast.warning('Please enter your password.');
 
     try {
-      let account: Record<string, unknown> | null = null;
-      let token = "";
-      let role = "";
-
-      // First try the user/admin login endpoint.
-      try {
-        const response = await api.post("/users/login", {
-          email: normalizedEmail,
-          password,
-        });
-
-        const result = response.data.data ?? response.data;
-
-        account = result.user ?? result.account ?? null;
-        token = result.token ?? "";
-        role = String(
-          (account as Record<string, unknown> | null)?.role ?? ""
-        );
-      } catch {
-        // If user/admin login fails, try the hospital endpoint.
-      }
-
-      // If no user/admin account was authenticated, try hospital login.
-      if (!account || !token) {
-        const response = await api.post("/hospitals/login", {
-          email: normalizedEmail,
-          password,
-        });
-
-        const result = response.data.data ?? response.data;
-
-        account = result.hospital ?? result.user ?? null;
-        token = result.token ?? "";
-        role = String(
-          (account as Record<string, unknown> | null)?.role ?? "hospital"
-        );
-
-        if (account && role === "hospital") {
-          account = { ...account, role: "hospital" };
-        }
-      }
-
-      if (!account || !token || !["user", "admin", "hospital"].includes(role)) {
-        toast.error("The server returned incomplete login details.");
-        return;
-      }
-
-      login({ ...account, role } as Parameters<typeof login>[0], token);
-
-      toast.success("Login successful.");
-
-      if (role === "admin") {
-        navigate("/admin", { replace: true });
-      } else if (role === "hospital") {
-        navigate("/hospital", { replace: true });
-      } else {
-        navigate("/user", { replace: true });
-      }
-    } catch (error: unknown) {
-      toast.error(
-        axios.isAxiosError(error)
-          ? error.response?.data?.message ||
-              "Login failed. Please check your email and password."
-          : "Something went wrong. Please try again."
-      );
+      setLoading(true);
+      finishLogin(await authService.login(email.trim().toLowerCase(), password));
+    } catch (error) {
+      toast.error(getErrorMessage(error, 'Login failed. Please check your email and password.'));
     } finally {
       setLoading(false);
     }
   };
 
+  const handleGoogle = async (credential?: string) => {
+    if (!credential) return void toast.error('Google sign-in failed. Please try again.');
+    try {
+      finishLogin(await authService.loginWithGoogle(credential));
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
+  };
+
   return (
-    <main className="login-page">
-      <section className="login-card">
-        <header className="login-header">
-          <Link to="/" className="login-brand">
-            CareBridge
-          </Link>
-          <h2>Welcome Back</h2>
+    <main className="auth-page">
+      <section className="auth-card">
+        <header className="auth-header">
+          <Link to={ROUTES.HOME} className="auth-brand">CareBridge</Link>
+          <h2>Welcome back</h2>
           <p>Sign in to continue to your CareBridge account.</p>
         </header>
 
-        <form onSubmit={handleSubmit} className="login-form">
-          <div className="login-field">
-            <label htmlFor="login-email">Email address</label>
-            <input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              placeholder="Enter your registered email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-            />
+        <form onSubmit={handleSubmit} className="auth-form" noValidate>
+          <FormInput
+            id="login-email"
+            label="Email address"
+            type="email"
+            autoComplete="email"
+            placeholder="Enter your registered email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <FormInput
+            id="login-password"
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <div className="auth-aside">
+            <Link to={ROUTES.FORGOT_PASSWORD}>Forgot password?</Link>
           </div>
 
-          <div className="login-field">
-            <label htmlFor="login-password">Password</label>
-            <input
-              id="login-password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-            />
-          </div>
+          <Button type="submit" fullWidth loading={loading} loadingText="Signing in...">
+            Login
+          </Button>
 
-          <div className="login-forgot">
-            <Link to="/forgot-password">Forgot Password?</Link>
-          </div>
-
-          <button
-            type="submit"
-            className="login-submit"
-            disabled={loading}
-          >
-            {loading ? "Signing in..." : "Login"}
-          </button>
-
-          <p className="login-signup">
-            Don't have an account? <Link to="/signup">Sign Up</Link>
-          </p>
+          {GOOGLE_ENABLED && (
+            <>
+              <div className="auth-divider">or</div>
+              <div className="auth-google">
+                <GoogleLogin
+                  onSuccess={(r) => void handleGoogle(r.credential)}
+                  onError={() => toast.error('Google sign-in failed. Please try again.')}
+                />
+              </div>
+            </>
+          )}
         </form>
+
+        <p className="auth-footer">
+          <span>
+            Don&apos;t have an account? <Link to={ROUTES.SIGNUP}>Sign up</Link>
+          </span>
+        </p>
       </section>
     </main>
   );

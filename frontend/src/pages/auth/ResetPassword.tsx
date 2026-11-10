@@ -1,120 +1,73 @@
-
-import { FormEvent, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
-import { toast } from "react-toastify";
-import api from "../../services/api";
-import "./ResetPassword.css";
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import * as authService from '../../services/auth.service';
+import { getErrorMessage } from '../../utils/getErrorMessage';
+import { MIN_PASSWORD_LENGTH } from '../../constants/app';
+import { ROUTES } from '../../constants/routes';
+import Button from '../../components/common/Button';
+import FormInput from '../../components/common/FormInput';
 
 function ResetPassword() {
   const location = useLocation();
   const navigate = useNavigate();
+  const email: string = location.state?.email ?? '';
 
-  const email = location.state?.email ?? "";
-  const otp = location.state?.otp ?? "";
-  const accountType = location.state?.accountType as
-    | "user"
-    | "hospital"
-    | undefined;
-
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!email || !otp || !accountType) {
-      toast.error("Please restart the forgot-password process.");
-      navigate("/forgot-password");
+    if (!email) {
+      toast.error('Please restart the forgot-password process.');
+      navigate(ROUTES.FORGOT_PASSWORD);
       return;
     }
-
-    if (newPassword.length < 6) {
-      toast.warning("Password must contain at least 6 characters.");
-      return;
+    if (newPassword.length < MIN_PASSWORD_LENGTH) {
+      return void toast.warning(`Password must contain at least ${MIN_PASSWORD_LENGTH} characters.`);
     }
-
-    if (newPassword !== confirmPassword) {
-      toast.error("Passwords do not match.");
-      return;
-    }
-
-    setLoading(true);
+    if (newPassword !== confirmPassword) return void toast.error('Passwords do not match.');
 
     try {
-      const endpoint =
-        accountType === "hospital"
-          ? "/hospitals/reset-password"
-          : "/users/reset-password";
-
-      const response = await api.post(endpoint, {
-        email,
-        otp,
-        newPassword,
-      });
-
-      toast.success(response.data.message || "Password reset successfully.");
-      navigate("/login", { replace: true });
-    } catch (error: unknown) {
-      toast.error(
-        axios.isAxiosError(error)
-          ? error.response?.data?.message ||
-              "Unable to reset your password. Please try again."
-          : "Something went wrong. Please try again."
-      );
+      setLoading(true);
+      const result = await authService.resetPassword(email, newPassword);
+      toast.success(result.message);
+      navigate(ROUTES.LOGIN, { replace: true });
+    } catch (error) {
+      toast.error(getErrorMessage(error, 'Unable to reset your password. Please try again.'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="reset-password-page">
-      <section className="reset-password-card">
-        <header className="reset-password-header">
-          <h1>Reset Password</h1>
+    <main className="auth-page">
+      <section className="auth-card">
+        <header className="auth-header">
+          <Link to={ROUTES.HOME} className="auth-brand">CareBridge</Link>
+          <h2>Reset password</h2>
           <p>Create a new password for your account.</p>
         </header>
 
-        <form onSubmit={handleSubmit} className="reset-password-form">
-          <div className="form-group">
-            <label htmlFor="new-password">New password</label>
-            <input
-              id="new-password"
-              type="password"
-              autoComplete="new-password"
-              value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
-              placeholder="Enter your new password"
-              required
-            />
-          </div>
+        <form onSubmit={handleSubmit} className="auth-form" noValidate>
+          <FormInput id="new-password" label="New password" type="password"
+            autoComplete="new-password" placeholder="Enter your new password"
+            value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+          <FormInput id="confirm-password" label="Confirm password" type="password"
+            autoComplete="new-password" placeholder="Re-enter your new password"
+            value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
 
-          <div className="form-group">
-            <label htmlFor="confirm-password">Confirm password</label>
-            <input
-              id="confirm-password"
-              type="password"
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
-              placeholder="Re-enter your new password"
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="reset-password-submit"
-            disabled={loading}
-          >
-            {loading ? "Resetting..." : "Reset Password"}
-          </button>
-
-          <p>
-            <Link to="/login">Back to Login</Link>
-          </p>
+          <Button type="submit" fullWidth loading={loading} loadingText="Resetting...">
+            Reset password
+          </Button>
         </form>
+
+        <p className="auth-footer">
+          <Link to={ROUTES.LOGIN}>Back to login</Link>
+        </p>
       </section>
     </main>
   );

@@ -1,39 +1,32 @@
 import api from "./api";
+import type { AuthUser } from "../types/auth";
 
-export interface HospitalRegistrationData {
-  hospitalName: string;
-  registrationNumber: string;
-  yearEstablished: string;
-  website: string;
-  phone: string;
-  address: string;
-  city: string;
-  district: string;
-  pincode: string;
-  state: string;
-  representativeName: string;
-  representativeDesignation: string;
-  representativePhone: string;
-  representativeEmail: string;
-  password: string;
-  accountHolderName: string;
-  bankName: string;
-  accountNumber: string;
-  ifscCode: string;
-  accountType: string;
+export interface HospitalStatus {
+  hospital: {
+    hospitalName?: string;
+    representativeEmail?: string;
+    city?: string;
+    district?: string;
+    phone?: string;
+  };
+  verificationStatus: "pending" | "approved" | "rejected";
+  rejectionReason?: string;
+  isEmailVerified: boolean;
+  isBlocked: boolean;
 }
 
-export const registerHospital = (data: FormData) =>
-  api.post("/hospitals/register", data);
+export const registerHospital = (formData: FormData) =>
+  api.post("/hospitals/register", formData);
 
-export const verifyHospitalOtp = (email: string, otp: string) =>
-  api.post("/hospitals/verify-otp", { email, otp });
+export const getHospitalStatus = async (): Promise<HospitalStatus> =>
+  (await api.get("/hospitals/me/status")).data.data;
 
-export const resendHospitalOtp = (email: string) =>
-  api.post("/hospitals/resend-otp", { email });
+// admin
+export const listHospitals = async (): Promise<AuthUser[]> =>
+  (await api.get("/hospitals/admin/list")).data.data;
 
-export const loginHospital = (email: string, password: string) =>
-  api.post("/hospitals/login", { email, password });
+export const approveHospital = (id: string) =>
+  api.patch(`/hospitals/admin/${id}/approve`);
 
-export const getHospitalStatus = () =>
-  api.get("/hospitals/me/status");
+export const rejectHospital = (id: string, rejectionReason: string) =>
+  api.patch(`/hospitals/admin/${id}/reject`, { rejectionReason });

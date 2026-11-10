@@ -1,117 +1,85 @@
-import React, { useState, useRef, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
-import "../user/UserDashboard.css";
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { ROUTES } from '../../constants/routes';
+import './UserDashboard.css';
+
+const DEFAULT_AVATAR =
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80';
+
+const MENU_ITEMS = [
+  { to: '/profile', icon: '👤', label: 'My Profile' },
+  { to: '/request-fund', icon: '📋', label: 'Medical Fund Request' },
+  { to: '/request-blood', icon: '🩸', label: 'Medical Blood Request' },
+  { to: '/my-donations', icon: '🎁', label: 'My Blood Donations' },
+  { to: '/my-requests', icon: '⏳', label: 'My Fund Requests' },
+  { to: '/patient-updates', icon: '📢', label: 'Patient Updates' },
+  { to: '/transaction-history', icon: '💳', label: 'Transaction History' },
+] as const;
 
 function UserDashboard() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
+  const handleLogout = async () => {
+    await logout();
+    navigate(ROUTES.LOGIN, { replace: true });
   };
 
-  // Close dropdown when clicking outside
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setDropdownOpen(false);
+    const onClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
   }, []);
 
   return (
-    <div className="dashboard-container">
-      {/* --- NAVBAR --- */}
-      <header className="navbar">
-        <div className="nav-left">
-          <Link to="/" className="logo">
-            <span className="logo-icon">←</span>
-            <span className="logo-brand">
-              Care<span className="logo-accent">Bridge</span>
-            </span>
-          </Link>
-          
-          <nav className="nav-links">
-            <Link to="/" className="nav-link active">Home</Link>
-            <Link to="/hospitals" className="nav-link">Hospitals</Link>
-            <Link to="/donate" className="nav-link">Donate</Link>
-            <Link to="/about" className="nav-link">About</Link>
+    <div className="ud-page">
+      <header className="ud-navbar">
+        <div className="ud-left">
+          <Link to={ROUTES.USER_HOME} className="ud-logo">CareBridge</Link>
+
+          <nav className="ud-links">
+            <Link to={ROUTES.USER_HOME} className="ud-link ud-link--active">Home</Link>
+            <Link to="/hospitals" className="ud-link">Hospitals</Link>
+            <Link to="/donate" className="ud-link">Donate</Link>
+            <Link to="/about" className="ud-link">About</Link>
           </nav>
         </div>
 
-        <div className="nav-right">
-          {/* Notification Icon */}
-          <button className="icon-btn notification-btn" aria-label="Notifications">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        <div className="ud-right">
+          <button type="button" className="ud-icon-btn" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
             </svg>
-            <span className="badge">0</span>
+            <span className="ud-badge">0</span>
           </button>
 
-          {/* User Profile & Dropdown Menu */}
-          <div className="user-profile-wrapper" ref={dropdownRef}>
-            <button 
-              className="avatar-btn" 
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-            >
-              <img 
-                src={user?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"} 
-                alt={user?.name || "User Avatar"} 
-                className="user-avatar" 
-              />
-              <span className={`dropdown-arrow ${dropdownOpen ? 'open' : ''}`}>▾</span>
+          <div className="ud-profile" ref={menuRef}>
+            <button type="button" className="ud-avatar-btn" onClick={() => setMenuOpen((open) => !open)}>
+              <img src={user?.avatar ?? DEFAULT_AVATAR} alt={user?.name ?? 'User avatar'} className="ud-avatar" />
+              <span className={`ud-arrow ${menuOpen ? 'ud-arrow--open' : ''}`}>▾</span>
             </button>
 
-            {/* Dropdown Menu Items (matches image layout) */}
-            {dropdownOpen && (
-              <div className="dropdown-menu">
-                <Link to="/profile" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span className="item-icon">👤</span>
-                  My Profile
-                </Link>
-
-                <Link to="/request-fund" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span className="item-icon">📋</span>
-                  Medical Fund Request
-                </Link>
-
-                <Link to="/request-blood" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span className="item-icon">🩸</span>
-                  Medical Blood Request
-                </Link>
-
-                <Link to="/my-donations" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span className="item-icon">🎁</span>
-                  My Blood Donations
-                </Link>
-
-                <Link to="/my-requests" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span className="item-icon">⏳</span>
-                  My Fund Requests
-                </Link>
-
-                <Link to="/patient-updates" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span className="item-icon">📢</span>
-                  Patient Updates
-                </Link>
-
-                <Link to="/transaction-history" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span className="item-icon">💳</span>
-                  Transaction History
-                </Link>
-
-                <div className="dropdown-divider"></div>
-
-                <button className="dropdown-item logout-item" onClick={handleLogout}>
-                  <span className="item-icon">↪</span>
-                  Sign Out
+            {menuOpen && (
+              <div className="ud-menu">
+                {MENU_ITEMS.map((item) => (
+                  <Link key={item.to} to={item.to} className="ud-menu-item" onClick={() => setMenuOpen(false)}>
+                    <span className="ud-menu-icon">{item.icon}</span>
+                    {item.label}
+                  </Link>
+                ))}
+                <div className="ud-divider" />
+                <button type="button" className="ud-menu-item ud-menu-item--danger" onClick={() => void handleLogout()}>
+                  <span className="ud-menu-icon">↪</span>
+                  Sign out
                 </button>
               </div>
             )}
@@ -119,47 +87,48 @@ function UserDashboard() {
         </div>
       </header>
 
-      {/* --- DASHBOARD HERO / BODY CONTENT --- */}
-      <main className="dashboard-content">
-        <section className="hero-banner">
-          <div className="hero-text">
-            <span className="badge-tag">TRUSTED MEDICAL CROWDFUNDING</span>
-            <h1>Together We Can <span className="highlight-blue">Save Lives.</span></h1>
+      <main className="ud-content">
+        <section className="ud-hero">
+          <div>
+            <span className="ud-tag">TRUSTED MEDICAL CROWDFUNDING</span>
+            <h1>
+              Together we can <span>save lives.</span>
+            </h1>
             <p>
-              Join a compassionate community dedicated to providing urgent 
-              financial relief for verified medical treatments. Secure, transparent, 
-              and direct to hospitals.
+              Join a compassionate community dedicated to providing urgent financial relief for
+              verified medical treatments. Secure, transparent, and direct to hospitals.
             </p>
-            <div className="hero-buttons">
-              <button className="btn btn-primary">Donate Now ♡</button>
-              <button className="btn btn-secondary">Explore Hospitals ⊞</button>
+            <div className="ud-hero-buttons">
+              <button type="button" className="cb-btn cb-btn-primary">Donate now ♡</button>
+              <button type="button" className="cb-btn cb-btn-secondary">Explore hospitals</button>
             </div>
-            <div className="hero-features">
-              <span>✓ Verified Hospitals</span>
-              <span>🔒 Secure Donations</span>
-              <span>🌐 100% Transparent</span>
+            <div className="ud-features">
+              <span>✓ Verified hospitals</span>
+              <span>🔒 Secure donations</span>
+              <span>🌐 100% transparent</span>
             </div>
           </div>
-          
-          <div className="hero-image-box">
-            <div className="placeholder-illustration">
-              <div className="crowdheal-card">
-                <h3>CROWDHEAL</h3>
-                <p>SUPPORTING HEALTHCARE TOGETHER</p>
-              </div>
+
+          <div className="ud-hero-visual" aria-hidden="true">
+            <div>
+              <h3>CAREBRIDGE</h3>
+              <p>SUPPORTING HEALTHCARE TOGETHER</p>
             </div>
           </div>
         </section>
 
-        {/* Emergency Cases Section Preview */}
-        <section className="emergency-cases">
-          <div className="section-header">
+        <section className="ud-section">
+          <div className="ud-section-header">
             <div>
-              <h2>🚨 Emergency Cases</h2>
-              <p>These patients require immediate medical intervention. Your timely support can make a critical difference today.</p>
+              <h2>🚨 Emergency cases</h2>
+              <p>
+                These patients require immediate medical intervention. Your timely support can make
+                a critical difference today.
+              </p>
             </div>
-            <Link to="/all-cases" className="view-all-link">View All Cases →</Link>
+            <Link to="/all-cases">View all cases →</Link>
           </div>
+          <div className="ud-empty">No emergency cases to show yet.</div>
         </section>
       </main>
     </div>
