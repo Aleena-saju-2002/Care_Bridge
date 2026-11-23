@@ -12,6 +12,8 @@ import HospitalSignup from "../pages/auth/HospitalSignup";
 
 import UserDashboard from "../pages/user/UserDashboard";
 import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminHospitals from "../pages/admin/AdminHospitals";
+import AdminHospitalDetails from "../pages/admin/AdminHospitalDetails";
 import HospitalDashboard from "../pages/hospital/HospitalDashboard";
 
 import ProtectedRoute from "./ProtectedRoute";
@@ -37,6 +39,8 @@ function AppRoutes() {
 
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
           <Route path={ROUTES.ADMIN_HOME} element={<AdminDashboard />} />
+          <Route path={ROUTES.ADMIN_HOSPITALS} element={<AdminHospitals />} />
+          <Route path={ROUTES.ADMIN_HOSPITAL_DETAILS} element={<AdminHospitalDetails />} />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["hospital"]} />}>

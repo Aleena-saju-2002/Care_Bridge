@@ -8,6 +8,7 @@ import { IGoogleVerifier, IKeyValueStore, IOtpService, IPasswordHasher, ITokenSe
 import AppError from '../errors/app.error';
 import { MIN_PASSWORD_LENGTH } from '../validators/hospital.validator';
 import { normalizeEmail } from '../utils/validate';
+import logger from '../utils/logger';
 
 const REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60;
 const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
@@ -81,13 +82,15 @@ export default class AuthService {
     await this.otp.send(account.email, account.accountType, OtpPurpose.REGISTRATION);
   }
 
-  // Always answers the same, so nobody can discover which emails are registered
-  async forgotPassword(email: string): Promise<void> {
-    const account = await this.findByEmail(email);
-    if (account && account.isEmailVerified) {
-      await this.otp.send(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD);
-    }
+ async forgotPassword(email: string): Promise<void> {
+  const account = await this.findByEmail(email);
+  if (!account || !account.isEmailVerified) {
+    // Only visible in the server terminal, never sent to the browser
+    logger.debug(`Forgot password: no OTP sent to ${normalizeEmail(email)} (${account ? 'email not verified' : 'no account'})`);
+    return;
   }
+  await this.otp.send(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD);
+}
 
   async verifyForgotOtp(email: string, otp: string): Promise<void> {
     const account = await this.findByEmail(email);

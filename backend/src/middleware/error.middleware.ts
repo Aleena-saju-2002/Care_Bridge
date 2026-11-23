@@ -25,6 +25,11 @@ const errorMiddleware: ErrorRequestHandler = (error, req, res, _next) => {
     res.status(HttpStatus.BAD_REQUEST).json(errorResponse(Object.values(error.errors)[0]?.message ?? MESSAGES.COMMON.SERVER_ERROR));
     return;
   }
+  // A wrong id in the URL (e.g. /users/abc/block) is the user's mistake, not a server error
+  if (error instanceof mongoose.Error.CastError) {
+    res.status(HttpStatus.BAD_REQUEST).json(errorResponse(MESSAGES.COMMON.INVALID_ID));
+    return;
+  }
 
   // Unknown error: log the details, show the user a safe message.
   logger.error('Unhandled error', { error, path: req.originalUrl });

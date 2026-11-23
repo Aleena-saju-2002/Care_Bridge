@@ -1,18 +1,28 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { toast } from 'react-toastify';
 import { useAuth } from '../../context/AuthContext';
 import * as authService from '../../services/auth.service';
 import { getErrorMessage } from '../../utils/getErrorMessage';
+import { savePendingEmail } from '../../utils/pendingEmail';
 import { isValidEmail } from '../../utils/validators';
 import { homeForRole, ROUTES } from '../../constants/routes';
 import type { Session } from '../../types/auth';
 import Button from '../../components/common/Button';
 import FormInput from '../../components/common/FormInput';
+import PasswordInput from '../../components/common/PasswordInput';
 
 const GOOGLE_ENABLED = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
+const FORBIDDEN = 403;
+
+// True when the server refused the login because the email is not verified yet
+const isEmailNotVerified = (error: unknown): boolean =>
+  axios.isAxiosError(error) &&
+  error.response?.status === FORBIDDEN &&
+  getErrorMessage(error).toLowerCase().includes('verify your email');
 
 function Login() {
   const navigate = useNavigate();
@@ -27,15 +37,28 @@ function Login() {
     navigate(homeForRole(session.user.role), { replace: true });
   };
 
+  // Account exists but the email was never verified: send a new OTP and open the OTP page
+  const goToVerifyEmail = async (cleanEmail: string) => {
+    await authService.resendOtp(cleanEmail).catch(() => undefined); // may fail if a code was sent < 60 s ago
+    savePendingEmail(cleanEmail);
+    toast.info('Please verify your email first. We sent you a new OTP.');
+    navigate(ROUTES.VERIFY_OTP, { state: { email: cleanEmail } });
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!isValidEmail(email)) return void toast.warning('Please enter a valid email address.');
     if (!password) return void toast.warning('Please enter your password.');
 
+    const cleanEmail = email.trim().toLowerCase();
     try {
       setLoading(true);
-      finishLogin(await authService.login(email.trim().toLowerCase(), password));
+      finishLogin(await authService.login(cleanEmail, password));
     } catch (error) {
+      if (isEmailNotVerified(error)) {
+        await goToVerifyEmail(cleanEmail);
+        return;
+      }
       toast.error(getErrorMessage(error, 'Login failed. Please check your email and password.'));
     } finally {
       setLoading(false);
@@ -71,10 +94,9 @@ function Login() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <FormInput
+          <PasswordInput
             id="login-password"
             label="Password"
-            type="password"
             autoComplete="current-password"
             placeholder="Enter your password"
             value={password}

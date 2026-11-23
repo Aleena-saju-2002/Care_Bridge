@@ -4982,3 +4982,423 @@
 {"level":"info","message":"request","method":"POST","ms":701,"status":200,"timestamp":"2026-11-10T04:54:23.159Z","url":"/api/auth/google"}
 {"level":"info","message":"request","method":"POST","ms":267,"status":200,"timestamp":"2026-11-10T04:54:28.009Z","url":"/api/auth/logout"}
 {"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-11-10T04:54:46.488Z","url":"/api/auth/refresh"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T05:01:06.366Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T05:01:06.847Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T05:01:07.188Z"}
+{"level":"info","message":"request","method":"POST","ms":48,"status":401,"timestamp":"2026-11-10T05:29:11.483Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":401,"timestamp":"2026-11-10T05:29:11.506Z","url":"/api/auth/refresh"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T06:02:42.277Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T06:02:42.625Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T06:02:42.922Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T06:02:54.403Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T06:02:54.728Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T06:02:55.013Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T06:54:04.207Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T06:54:04.701Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T07:12:56.398Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T07:12:56.907Z"}
+{"level":"info","message":"request","method":"POST","ms":25,"status":401,"timestamp":"2026-11-10T07:31:28.967Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-11-10T07:31:52.949Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T08:05:12.817Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T08:05:13.854Z"}
+{"level":"info","message":"request","method":"POST","ms":61,"status":401,"timestamp":"2026-11-10T08:05:17.723Z","url":"/api/auth/refresh"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T08:06:31.138Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T08:06:31.460Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T08:06:31.730Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T08:06:36.694Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T08:06:37.067Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T08:06:37.347Z"}
+{"level":"info","message":"request","method":"POST","ms":7,"status":401,"timestamp":"2026-11-10T08:06:48.393Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":1,"status":401,"timestamp":"2026-11-10T08:07:04.526Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":104,"status":401,"timestamp":"2026-11-10T08:31:06.770Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T09:47:45.324Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T09:47:46.201Z"}
+{"level":"info","message":"request","method":"POST","ms":14,"status":401,"timestamp":"2026-11-10T09:47:49.326Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":17,"status":401,"timestamp":"2026-11-10T10:14:04.000Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T11:23:56.035Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T11:23:56.679Z"}
+{"level":"info","message":"request","method":"POST","ms":20,"status":401,"timestamp":"2026-11-10T11:23:59.567Z","url":"/api/auth/refresh"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T11:24:46.532Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T11:24:46.860Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T11:24:47.131Z"}
+{"level":"info","message":"request","method":"POST","ms":31,"status":401,"timestamp":"2026-11-10T11:45:40.723Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T11:48:54.341Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:48:54.627Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:48:55.026Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:48:55.285Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:48:55.698Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:48:56.200Z"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":401,"timestamp":"2026-11-10T11:48:56.581Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:48:57.165Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:48:58.976Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:01.090Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:03.115Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:05.330Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:07.421Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:09.537Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:11.740Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:13.781Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:15.857Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:17.884Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:19.959Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:22.149Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:24.188Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:26.289Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:28.372Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:30.429Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:32.612Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:34.785Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:36.929Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:39.090Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:41.218Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:43.267Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:45.321Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:47.533Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T11:49:49.604Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T11:49:52.123Z"}
+{"level":"info","message":"request","method":"POST","ms":10,"status":401,"timestamp":"2026-11-10T11:58:55.050Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":3,"status":401,"timestamp":"2026-11-10T11:58:57.562Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":1,"status":401,"timestamp":"2026-11-10T11:59:02.171Z","url":"/api/auth/refresh"}
+{"level":"debug","message":"DEV OTP for saira@gmail.com: 717632","timestamp":"2026-11-10T12:38:33.986Z"}
+{"level":"info","message":"request","method":"POST","ms":5559,"status":201,"timestamp":"2026-11-10T12:38:34.007Z","url":"/api/users/signup"}
+{"level":"info","message":"request","method":"POST","ms":1112,"status":200,"timestamp":"2026-11-10T12:38:56.949Z","url":"/api/auth/verify-otp"}
+{"level":"info","message":"request","method":"POST","ms":1437,"status":200,"timestamp":"2026-11-10T12:40:31.505Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":283,"status":200,"timestamp":"2026-11-10T12:40:54.621Z","url":"/api/auth/logout"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/hospitals/register","timestamp":"2026-11-10T12:43:00.034Z"}
+{"level":"info","message":"request","method":"POST","ms":249,"status":500,"timestamp":"2026-11-10T12:43:00.053Z","url":"/api/hospitals/register"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/hospitals/register","timestamp":"2026-11-10T12:43:19.885Z"}
+{"level":"info","message":"request","method":"POST","ms":78,"status":500,"timestamp":"2026-11-10T12:43:19.888Z","url":"/api/hospitals/register"}
+{"level":"info","message":"request","method":"POST","ms":773,"status":200,"timestamp":"2026-11-10T12:45:13.516Z","url":"/api/auth/login"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/admin/stats","timestamp":"2026-11-10T12:45:13.969Z"}
+{"level":"info","message":"request","method":"GET","ms":31,"status":500,"timestamp":"2026-11-10T12:45:13.991Z","url":"/api/admin/stats"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/admin/stats","timestamp":"2026-11-10T12:45:14.004Z"}
+{"level":"info","message":"request","method":"GET","ms":15,"status":500,"timestamp":"2026-11-10T12:45:14.013Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":187,"status":200,"timestamp":"2026-11-10T12:45:14.056Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":27,"status":304,"timestamp":"2026-11-10T12:45:14.090Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/admin/stats","timestamp":"2026-11-10T12:46:00.489Z"}
+{"level":"info","message":"request","method":"GET","ms":143,"status":500,"timestamp":"2026-11-10T12:46:00.535Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":297,"status":304,"timestamp":"2026-11-10T12:46:00.550Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"PATCH","ms":151,"status":200,"timestamp":"2026-11-10T12:46:04.758Z","url":"/api/admin/users/6aaa8e5266dfba47c633f368/block"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/admin/stats","timestamp":"2026-11-10T12:46:04.867Z"}
+{"level":"info","message":"request","method":"GET","ms":11,"status":500,"timestamp":"2026-11-10T12:46:04.870Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":43,"status":200,"timestamp":"2026-11-10T12:46:04.888Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"PATCH","ms":28,"status":200,"timestamp":"2026-11-10T12:46:08.749Z","url":"/api/admin/users/6aaa8e5266dfba47c633f368/block"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/admin/stats","timestamp":"2026-11-10T12:46:08.813Z"}
+{"level":"info","message":"request","method":"GET","ms":11,"status":500,"timestamp":"2026-11-10T12:46:08.816Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":41,"status":200,"timestamp":"2026-11-10T12:46:08.822Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T12:48:18.756Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T12:48:19.241Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T12:48:19.605Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-10T12:49:59.556Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T12:50:00.137Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-10T12:50:00.514Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T13:21:04.585Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:21:04.672Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:21:04.848Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:21:05.102Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:21:05.348Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:21:05.876Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:21:06.731Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:21:08.491Z"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/auth/refresh","timestamp":"2026-11-10T13:42:31.669Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:42:31.922Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T13:42:34.405Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T13:42:36.879Z"}
+{"level":"info","message":"request","method":"POST","ms":768,"status":200,"timestamp":"2026-11-10T13:42:40.971Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T14:43:30.067Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T14:43:30.180Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T14:43:30.336Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T14:43:30.615Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T14:43:31.014Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T14:43:31.427Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T14:43:32.351Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T14:43:34.009Z"}
+{"error":{},"level":"error","message":"Unhandled error","path":"/api/auth/refresh","timestamp":"2026-11-10T16:18:42.653Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T16:18:43.260Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-10T16:18:45.608Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T16:18:48.093Z"}
+{"level":"info","message":"request","method":"POST","ms":566,"status":200,"timestamp":"2026-11-10T16:18:52.822Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-10T16:19:14.669Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-10T16:19:15.017Z"}
+{"level":"info","message":"request","method":"POST","ms":549,"status":200,"timestamp":"2026-11-10T16:19:16.619Z","url":"/api/auth/refresh"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-13T06:40:40.058Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-13T06:40:40.381Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-13T06:40:40.703Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-13T06:41:25.230Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-13T06:41:25.547Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-13T06:41:25.813Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-13T07:02:21.919Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-13T07:02:22.272Z"}
+{"level":"info","message":"request","method":"POST","ms":5,"status":401,"timestamp":"2026-11-13T07:03:04.266Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":697,"status":200,"timestamp":"2026-11-13T07:03:16.129Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":7,"status":401,"timestamp":"2026-11-13T07:15:36.386Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":555,"status":200,"timestamp":"2026-11-13T07:15:36.810Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-11-13T07:27:42.340Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":525,"status":200,"timestamp":"2026-11-13T07:27:43.455Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-13T08:30:26.672Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-13T08:30:27.158Z"}
+{"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-11-13T08:30:28.780Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":556,"status":200,"timestamp":"2026-11-13T08:30:31.194Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":528,"status":200,"timestamp":"2026-11-13T08:33:03.659Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-13T10:38:10.462Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-13T10:38:10.804Z"}
+{"level":"info","message":"request","method":"POST","ms":3,"status":401,"timestamp":"2026-11-13T10:38:12.430Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":536,"status":200,"timestamp":"2026-11-13T10:38:13.814Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":3,"status":401,"timestamp":"2026-11-13T10:47:45.807Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":528,"status":200,"timestamp":"2026-11-13T10:47:46.773Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-13T11:40:51.945Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-13T11:40:52.350Z"}
+{"level":"info","message":"request","method":"POST","ms":10,"status":401,"timestamp":"2026-11-13T11:40:53.925Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":556,"status":200,"timestamp":"2026-11-13T11:40:55.229Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":82,"status":401,"timestamp":"2026-11-13T12:24:55.273Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-13T12:58:03.720Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-13T12:58:04.198Z"}
+{"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-11-13T12:58:05.250Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-13T19:53:51.711Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-13T19:53:52.065Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-13T19:53:52.253Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-13T19:53:52.442Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-13T19:53:52.826Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-13T19:53:53.438Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-13T19:53:54.306Z"}
+{"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-11-13T19:53:54.967Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-14T04:21:59.656Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-14T04:22:01.865Z"}
+{"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-11-14T04:22:02.945Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-14T04:22:03.956Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-14T04:22:06.058Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-14T04:22:08.246Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-14T04:22:10.351Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-14T04:22:12.769Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-14T04:35:47.686Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-14T04:35:48.059Z"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":401,"timestamp":"2026-11-14T04:35:49.236Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-14T04:52:07.140Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-14T04:52:07.741Z"}
+{"level":"info","message":"request","method":"POST","ms":1,"status":401,"timestamp":"2026-11-14T04:52:08.137Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-14T04:52:24.852Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-14T04:52:25.326Z"}
+{"level":"info","message":"request","method":"POST","ms":9,"status":401,"timestamp":"2026-11-14T04:52:26.154Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":593,"status":200,"timestamp":"2026-11-14T04:53:37.535Z","url":"/api/auth/refresh"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-18T04:49:29.815Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-18T04:49:30.243Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-18T04:49:30.533Z"}
+{"level":"info","message":"request","method":"POST","ms":627,"status":200,"timestamp":"2026-11-18T04:49:53.564Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":741,"status":200,"timestamp":"2026-11-18T06:16:18.868Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-18T09:04:20.629Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:21.179Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:21.444Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:21.712Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:21.943Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:22.373Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:23.292Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:24.917Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:26.973Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:29.050Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:31.065Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:33.136Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:35.263Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:37.392Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:39.447Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:41.536Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:43.739Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:45.784Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:47.894Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:49.995Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:52.120Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:54.204Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:56.314Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:04:58.439Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:00.601Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:02.639Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:04.691Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:06.890Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:09.072Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:11.111Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:13.250Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:15.346Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:17.457Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:19.471Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:21.591Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:23.700Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:25.770Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:27.913Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:30.053Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:32.062Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:05:34.162Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-18T09:05:36.639Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-18T09:09:07.362Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:09:07.881Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:09:08.122Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:09:08.264Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:09:08.636Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:09:09.196Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T09:09:10.018Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-18T09:11:45.510Z"}
+{"level":"info","message":"request","method":"POST","ms":2187,"status":200,"timestamp":"2026-11-18T09:23:22.202Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-18T10:49:24.237Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-18T10:49:25.037Z"}
+{"level":"info","message":"request","method":"POST","ms":677,"status":200,"timestamp":"2026-11-18T11:57:36.824Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-18T15:49:29.825Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T15:49:29.891Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T15:49:30.122Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T15:49:30.294Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T15:49:30.657Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T15:49:31.219Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T15:49:32.215Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T15:49:33.858Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T21:00:00.887Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T21:00:03.088Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-18T21:00:05.171Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T03:37:12.021Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T03:37:14.930Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T03:37:17.728Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T04:18:58.397Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:18:58.698Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:18:58.897Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:18:59.215Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:18:59.609Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:00.162Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:00.984Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:02.760Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:04.847Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:06.860Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:08.914Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:11.029Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:13.111Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:15.208Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:17.308Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:19.330Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:21.384Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:23.500Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:25.603Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:27.736Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:29.840Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:31.888Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T04:19:33.900Z"}
+{"level":"error","message":"Redis error: Error: Connection timeout","timestamp":"2026-11-19T04:19:41.565Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T04:19:43.935Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T10:38:02.256Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T10:38:02.795Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T12:21:52.896Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T12:21:53.703Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T12:22:32.873Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T12:22:33.672Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T12:29:11.347Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T12:29:13.387Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T12:32:45.822Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T12:32:46.219Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T12:36:53.072Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-19T12:36:54.719Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-19T13:07:38.876Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T13:07:38.975Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T13:07:39.192Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T13:07:39.343Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T13:07:39.724Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T13:07:40.282Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T13:07:41.245Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-19T13:07:42.895Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-20T04:21:32.426Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-20T04:21:34.886Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-20T04:21:37.396Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:09:06.868Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:09:07.223Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:09:07.512Z"}
+{"level":"info","message":"request","method":"POST","ms":7,"status":401,"timestamp":"2026-11-23T01:09:15.651Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":651,"status":200,"timestamp":"2026-11-23T01:09:36.678Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":1017,"status":200,"timestamp":"2026-11-23T01:17:03.424Z","url":"/api/auth/google"}
+{"level":"info","message":"request","method":"POST","ms":259,"status":200,"timestamp":"2026-11-23T01:17:09.548Z","url":"/api/auth/logout"}
+{"level":"debug","message":"DEV OTP for majima@gmail.coms: 942930","timestamp":"2026-11-23T01:18:15.886Z"}
+{"level":"info","message":"request","method":"POST","ms":4166,"status":201,"timestamp":"2026-11-23T01:18:15.890Z","url":"/api/users/signup"}
+{"level":"info","message":"request","method":"POST","ms":1065,"status":200,"timestamp":"2026-11-23T01:18:42.189Z","url":"/api/auth/verify-otp"}
+{"level":"info","message":"request","method":"POST","ms":20,"status":200,"timestamp":"2026-11-23T01:19:05.944Z","url":"/api/auth/forgot-password"}
+{"level":"info","message":"request","method":"POST","ms":16,"status":400,"timestamp":"2026-11-23T01:20:08.467Z","url":"/api/auth/verify-forgot-password-otp"}
+{"level":"info","message":"request","method":"POST","ms":5,"status":400,"timestamp":"2026-11-23T01:20:09.859Z","url":"/api/auth/verify-forgot-password-otp"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":400,"timestamp":"2026-11-23T01:20:09.973Z","url":"/api/auth/verify-forgot-password-otp"}
+{"level":"info","message":"request","method":"POST","ms":3,"status":200,"timestamp":"2026-11-23T01:20:30.968Z","url":"/api/auth/forgot-password"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:22:54.739Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:22:55.093Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:22:55.386Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:23:02.602Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:23:02.904Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:23:03.180Z"}
+{"level":"debug","message":"Forgot password: no OTP sent to majima@gmail.com (no account)","timestamp":"2026-11-23T01:23:08.502Z"}
+{"level":"info","message":"request","method":"POST","ms":20,"status":200,"timestamp":"2026-11-23T01:23:08.507Z","url":"/api/auth/forgot-password"}
+{"level":"debug","message":"Forgot password: no OTP sent to majima@gmail.com (no account)","timestamp":"2026-11-23T01:24:32.979Z"}
+{"level":"info","message":"request","method":"POST","ms":21,"status":200,"timestamp":"2026-11-23T01:24:32.984Z","url":"/api/auth/forgot-password"}
+{"level":"debug","message":"DEV OTP for majima@gmail.coms: 326802","timestamp":"2026-11-23T01:25:03.376Z"}
+{"level":"info","message":"request","method":"POST","ms":3599,"status":200,"timestamp":"2026-11-23T01:25:03.377Z","url":"/api/auth/forgot-password"}
+{"level":"info","message":"request","method":"POST","ms":773,"status":400,"timestamp":"2026-11-23T01:25:17.214Z","url":"/api/auth/verify-forgot-password-otp"}
+{"level":"info","message":"request","method":"POST","ms":1278,"status":200,"timestamp":"2026-11-23T01:25:21.516Z","url":"/api/auth/verify-forgot-password-otp"}
+{"level":"info","message":"request","method":"POST","ms":1245,"status":200,"timestamp":"2026-11-23T01:25:35.329Z","url":"/api/auth/reset-password"}
+{"level":"info","message":"request","method":"POST","ms":552,"status":200,"timestamp":"2026-11-23T01:25:41.669Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":266,"status":200,"timestamp":"2026-11-23T01:25:57.122Z","url":"/api/auth/logout"}
+{"level":"debug","message":"DEV OTP for pp@gmial.com: 108607","timestamp":"2026-11-23T01:27:47.452Z"}
+{"level":"info","message":"request","method":"POST","ms":3960,"status":201,"timestamp":"2026-11-23T01:27:47.454Z","url":"/api/hospitals/register"}
+{"level":"info","message":"request","method":"POST","ms":1041,"status":200,"timestamp":"2026-11-23T01:28:04.774Z","url":"/api/auth/verify-otp"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":401,"timestamp":"2026-11-23T01:28:23.475Z","url":"/api/auth/login"}
+{"level":"debug","message":"Forgot password: no OTP sent to pp@gmail.com (no account)","timestamp":"2026-11-23T01:28:44.576Z"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":200,"timestamp":"2026-11-23T01:28:44.576Z","url":"/api/auth/forgot-password"}
+{"level":"debug","message":"DEV OTP for pp@gmial.com: 438831","timestamp":"2026-11-23T01:29:29.421Z"}
+{"level":"info","message":"request","method":"POST","ms":3736,"status":200,"timestamp":"2026-11-23T01:29:29.422Z","url":"/api/auth/forgot-password"}
+{"level":"info","message":"request","method":"POST","ms":1287,"status":200,"timestamp":"2026-11-23T01:29:39.403Z","url":"/api/auth/verify-forgot-password-otp"}
+{"level":"info","message":"request","method":"POST","ms":1160,"status":200,"timestamp":"2026-11-23T01:29:58.420Z","url":"/api/auth/reset-password"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":401,"timestamp":"2026-11-23T01:30:02.503Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":401,"timestamp":"2026-11-23T01:30:07.534Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":3,"status":401,"timestamp":"2026-11-23T01:30:08.155Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":3,"status":401,"timestamp":"2026-11-23T01:30:08.787Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":353,"status":200,"timestamp":"2026-11-23T01:30:54.733Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":30,"status":200,"timestamp":"2026-11-23T01:30:54.879Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":41,"status":200,"timestamp":"2026-11-23T01:30:54.880Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":6,"status":304,"timestamp":"2026-11-23T01:30:54.887Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":7,"status":304,"timestamp":"2026-11-23T01:30:54.891Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"POST","ms":523,"status":200,"timestamp":"2026-11-23T01:31:14.075Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"GET","ms":19,"status":304,"timestamp":"2026-11-23T01:31:14.118Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":12,"status":304,"timestamp":"2026-11-23T01:31:14.120Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":18,"status":304,"timestamp":"2026-11-23T01:31:14.139Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":24,"status":304,"timestamp":"2026-11-23T01:31:14.147Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":11,"status":304,"timestamp":"2026-11-23T01:31:33.179Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":8,"status":304,"timestamp":"2026-11-23T01:31:33.181Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":6,"status":304,"timestamp":"2026-11-23T01:31:33.187Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":4,"status":304,"timestamp":"2026-11-23T01:31:33.188Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"POST","ms":259,"status":200,"timestamp":"2026-11-23T01:31:39.347Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":367,"status":200,"timestamp":"2026-11-23T01:31:43.948Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":15,"status":304,"timestamp":"2026-11-23T01:31:43.994Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":8,"status":304,"timestamp":"2026-11-23T01:31:43.996Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":6,"status":304,"timestamp":"2026-11-23T01:31:44.003Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":7,"status":304,"timestamp":"2026-11-23T01:31:44.007Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"POST","ms":6,"status":401,"timestamp":"2026-11-23T01:39:08.781Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":5,"status":401,"timestamp":"2026-11-23T01:46:49.661Z","url":"/api/auth/refresh"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:47:53.780Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:47:54.110Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:47:54.375Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:48:19.955Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:48:20.280Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:48:20.548Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:48:50.659Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:48:50.994Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:48:51.266Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:49:05.265Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:49:05.581Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:49:05.847Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:49:35.909Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:49:36.224Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:49:36.494Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:50:05.320Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:50:05.748Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:50:06.041Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:50:12.376Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:50:12.706Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:50:12.992Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:51:12.385Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:51:12.694Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:51:12.960Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:51:20.722Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:51:21.036Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:51:21.305Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-11-23T01:55:49.633Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:55:49.965Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-11-23T01:55:50.242Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-11-23T01:57:02.616Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-11-23T01:57:02.694Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-11-23T01:57:03.198Z"}

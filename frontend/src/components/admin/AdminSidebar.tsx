@@ -1,6 +1,9 @@
 import { NavLink } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
 
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  `admin-nav-link ${isActive ? 'admin-nav-link--active' : ''}`;
+
 function AdminSidebar() {
   return (
     <aside className="admin-sidebar">
@@ -11,12 +14,11 @@ function AdminSidebar() {
       <p className="admin-sidebar-label">Admin menu</p>
 
       <nav className="admin-nav">
-        <NavLink
-          to={ROUTES.ADMIN_HOME}
-          end
-          className={({ isActive }) => `admin-nav-link ${isActive ? 'admin-nav-link--active' : ''}`}
-        >
+        <NavLink to={ROUTES.ADMIN_HOME} end className={navClass}>
           <span className="admin-nav-icon">▦</span> Manage users
+        </NavLink>
+        <NavLink to={ROUTES.ADMIN_HOSPITALS} className={navClass}>
+          <span className="admin-nav-icon">🏥</span> Manage hospitals
         </NavLink>
       </nav>
 

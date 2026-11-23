@@ -1,6 +1,8 @@
 import IHospitalRepository from '../interfaces/repositories/hospital.repository.interface';
+import IUserRepository from '../interfaces/repositories/user.repository.interface';
+import IHospital from '../interfaces/models/hospital.interface';
 import { IOtpService, IPasswordHasher } from '../interfaces/ports';
-import { AccountType, HttpStatus, OtpPurpose, VerificationStatus } from '../constants/enums';
+import { AccountType, HospitalStatus, HttpStatus, OtpPurpose } from '../constants/enums';
 import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import HospitalMapper from '../mappers/hospital.mapper';
@@ -10,6 +12,7 @@ import { pickHospitalFields, validateHospitalRegistration } from '../validators/
 export default class HospitalService {
   constructor(
     private readonly hospitals: IHospitalRepository,
+    private readonly users: IUserRepository,
     private readonly hasher: IPasswordHasher,
     private readonly otp: IOtpService,
   ) {}
@@ -22,28 +25,36 @@ export default class HospitalService {
     const data = pickHospitalFields(body);
     const email = normalizeEmail(data.representativeEmail);
 
-    if (await this.hospitals.findByEmail(email)) {
+    // Login looks in users first, then hospitals. If a user already has this email,
+    // the hospital could never log in, so the email must be free in BOTH collections.
+    const [hospitalWithEmail, userWithEmail] = await Promise.all([
+      this.hospitals.findByEmail(email),
+      this.users.findByEmail(email),
+    ]);
+    if (hospitalWithEmail || userWithEmail) {
       throw new AppError(MESSAGES.HOSPITAL.EMAIL_EXISTS, HttpStatus.CONFLICT);
     }
     if (await this.hospitals.findByRegistrationNumber(data.registrationNumber)) {
       throw new AppError(MESSAGES.HOSPITAL.REG_EXISTS, HttpStatus.CONFLICT);
     }
 
-    const hospital = await this.hospitals.create({
+    const newHospital: Partial<IHospital> = {
       ...data,
       ...files,
       representativeEmail: email,
       yearEstablished: Number(data.yearEstablished),
+      accountType: data.accountType as IHospital['accountType'],
       password: await this.hasher.hash(body.password),
-      verificationStatus: VerificationStatus.PENDING,
+      verificationStatus: HospitalStatus.PENDING,
       isEmailVerified: false,
       isBlocked: false,
-    } as never);
+    };
+    const hospital = await this.hospitals.create(newHospital);
 
     try {
       await this.otp.send(email, AccountType.HOSPITAL, OtpPurpose.REGISTRATION);
     } catch (error) {
-      await this.hospitals.delete(hospital._id.toString()); // roll back, nothing half-saved
+      await this.hospitals.delete(String(hospital._id)); // roll back, nothing half-saved
       throw error;
     }
     return HospitalMapper.toPublic(hospital);
@@ -59,24 +70,5 @@ export default class HospitalService {
       isEmailVerified: hospital.isEmailVerified,
       isBlocked: hospital.isBlocked,
     };
-  }
-
-  async listForAdmin() {
-    const list = await this.hospitals.findAll();
-    return list.map((h) => HospitalMapper.toAdmin(h));
-  }
-
-  async approve(hospitalId: string, adminId: string): Promise<void> {
-    const hospital = await this.hospitals.findById(hospitalId);
-    if (!hospital) throw new AppError(MESSAGES.HOSPITAL.NOT_FOUND, HttpStatus.NOT_FOUND);
-    if (!hospital.isEmailVerified) throw new AppError(MESSAGES.HOSPITAL.EMAIL_UNVERIFIED, HttpStatus.BAD_REQUEST);
-    await this.hospitals.updateVerification(hospitalId, VerificationStatus.APPROVED, '', adminId);
-  }
-
-  async reject(hospitalId: string, reason: string, adminId: string): Promise<void> {
-    if (!reason.trim()) throw new AppError(MESSAGES.HOSPITAL.REASON_REQUIRED, HttpStatus.BAD_REQUEST);
-    const hospital = await this.hospitals.findById(hospitalId);
-    if (!hospital) throw new AppError(MESSAGES.HOSPITAL.NOT_FOUND, HttpStatus.NOT_FOUND);
-    await this.hospitals.updateVerification(hospitalId, VerificationStatus.REJECTED, reason.trim(), adminId);
   }
 }

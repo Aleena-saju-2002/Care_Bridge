@@ -1,5 +1,6 @@
 import api from "./api";
-import type { AuthUser } from "../types/auth";
+
+// Calls made by the hospital itself. Admin calls about hospitals are in admin.service.ts.
 
 export interface HospitalStatus {
   hospital: {
@@ -20,13 +21,3 @@ export const registerHospital = (formData: FormData) =>
 
 export const getHospitalStatus = async (): Promise<HospitalStatus> =>
   (await api.get("/hospitals/me/status")).data.data;
-
-// admin
-export const listHospitals = async (): Promise<AuthUser[]> =>
-  (await api.get("/hospitals/admin/list")).data.data;
-
-export const approveHospital = (id: string) =>
-  api.patch(`/hospitals/admin/${id}/approve`);
-
-export const rejectHospital = (id: string, rejectionReason: string) =>
-  api.patch(`/hospitals/admin/${id}/reject`, { rejectionReason });

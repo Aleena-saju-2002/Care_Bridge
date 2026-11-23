@@ -1,6 +1,6 @@
 import { Types } from "mongoose";
 import IUser from "../interfaces/models/user.interface";
-import IAdminRepository from "../interfaces/repositories/admin.repository.interface";
+import IAdminRepository, { IUserStats } from "../interfaces/repositories/admin.repository.interface";
 import UserModel from "../models/user.model";
 import BaseRepository from "./base.repository";
 
@@ -31,6 +31,7 @@ class AdminRepository
     const [users, total] = await Promise.all([
       UserModel.find(filter)
         .select("-password")
+        .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
         .lean<IUser[]>(),
@@ -40,12 +41,21 @@ class AdminRepository
     return { users, total };
   }
 
- async updateBlockStatus(userId: string, isBlocked: boolean): Promise<IUser | null> {
-  if (!Types.ObjectId.isValid(userId)) return null;
-  return UserModel.findByIdAndUpdate(userId, { isBlocked }, { new: true, runValidators: true })
-    .select('-password')
-    .lean<IUser>();
-}
+  async updateBlockStatus(userId: string, isBlocked: boolean): Promise<IUser | null> {
+    if (!Types.ObjectId.isValid(userId)) return null;
+    return UserModel.findByIdAndUpdate(userId, { isBlocked }, { returnDocument: "after", runValidators: true })
+      .select("-password")
+      .lean<IUser>();
+  }
+
+  // This method was missing: /api/admin/stats crashed with "getStats is not a function"
+  async getStats(): Promise<IUserStats> {
+    const [total, blocked] = await Promise.all([
+      UserModel.countDocuments(),
+      UserModel.countDocuments({ isBlocked: true }),
+    ]);
+    return { total, blocked, active: total - blocked };
+  }
 }
 
 export default AdminRepository;

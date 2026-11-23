@@ -1,8 +1,12 @@
 import api from './api';
 import type { Session } from '../types/auth';
 
-const data = <T>(response: { data: { data: T } }): T => response.data.data;
-const body = <T>(response: { data: T }): T => response.data;
+// Same shape as the backend's successResponse / errorResponse
+export interface ApiResponse<T = undefined> {
+  success: boolean;
+  message: string;
+  data?: T;
+}
 
 export interface SignupData {
   name: string;
@@ -10,6 +14,9 @@ export interface SignupData {
   password: string;
   dob: string;
 }
+
+const data = <T>(response: { data: ApiResponse<T> }): T => response.data.data as T;
+const body = <T = undefined>(response: { data: ApiResponse<T> }): ApiResponse<T> => response.data;
 
 export const login = async (email: string, password: string): Promise<Session> =>
   data<Session>(await api.post('/auth/login', { email, password }));
@@ -28,7 +35,7 @@ export const verifyOtp = async (email: string, otp: string) =>
   body(await api.post('/auth/verify-otp', { email, otp }));
 
 export const resendOtp = async (email: string) =>
-  body<{ message: string; data?: { resendAfterSeconds: number } }>(await api.post('/auth/resend-otp', { email }));
+  body<{ resendAfterSeconds: number }>(await api.post('/auth/resend-otp', { email }));
 
 export const forgotPassword = async (email: string) => body(await api.post('/auth/forgot-password', { email }));
 

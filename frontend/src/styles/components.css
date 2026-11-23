@@ -201,3 +201,26 @@
   .auth-card { padding: 26px 20px; }
   .form-grid { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* ============ Password field with Show / Hide ============ */
+.cb-password { position: relative; }
+.cb-password input { padding-right: 70px; }
+.cb-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cb-password-toggle:hover { background: var(--color-primary-softer); }
+
+/* Email shown on the OTP pages */
+.auth-email { color: var(--color-text); font-weight: 600; }
+.auth-change-email { margin-top: 4px; font-size: 13px; }

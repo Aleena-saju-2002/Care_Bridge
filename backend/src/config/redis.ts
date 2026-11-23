@@ -1,18 +1,18 @@
-import { createClient } from "redis";
+  import { createClient } from "redis";
 
-import logger from "../utils/logger";
-import { config } from "./env";
+  import logger from "../utils/logger";
+  import { config } from "./env";
 
-const redisClient = createClient({
-  url: config.redisUrl,
-});
+  const redisClient = createClient({
+    url: config.redisUrl,
+  });
 
-redisClient.on("error", (error) => {
-  logger.error(`Redis error: ${error}`);
-});
+  redisClient.on("error", (error) => {
+    logger.error(`Redis error: ${error}`);
+  });
 
-redisClient.on("connect", () => {
-  logger.info("Redis connected");
-});
+  redisClient.on("connect", () => {
+    logger.info("Redis connected");
+  });
 
-export default redisClient;
+  export default redisClient;

@@ -1,8 +1,12 @@
-import { createClient } from 'redis';
+import redisClient from '../config/redis';
 import { IKeyValueStore } from '../interfaces/ports';
 
+// Use the exact type of the client created in config/redis.ts
+// (ReturnType<typeof createClient> does not match it in redis v5+).
+type RedisClient = typeof redisClient;
+
 export default class RedisKeyValueStore implements IKeyValueStore {
-  constructor(private readonly client: ReturnType<typeof createClient>) {}
+  constructor(private readonly client: RedisClient) {}
 
   async set(key: string, value: string, ttlSeconds: number): Promise<void> {
     await this.client.set(key, value, { EX: ttlSeconds });

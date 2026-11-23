@@ -5,7 +5,7 @@ const logger = winston.createLogger({
   level: config.isProduction ? 'info' : 'debug',
   format: winston.format.combine(
     winston.format.timestamp(),
-    winston.format.errors({ stack: true }), // keeps the stack trace
+    winston.format.errors({ stack: true }),  
     winston.format.json(),
   ),
   transports: [

@@ -11,7 +11,13 @@ export enum HttpStatus {
   BAD_GATEWAY = 502,
 }
 
+// One enum for the hospital approval status (the duplicate "VerificationStatus" was removed)
+export enum HospitalStatus {
+  PENDING = 'pending',
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+}
+
 export enum Role { USER = 'user', ADMIN = 'admin', HOSPITAL = 'hospital' }
 export enum AccountType { USER = 'user', HOSPITAL = 'hospital' }
 export enum OtpPurpose { REGISTRATION = 'registration', FORGOT_PASSWORD = 'forgot-password' }
-export enum VerificationStatus { PENDING = 'pending', APPROVED = 'approved', REJECTED = 'rejected' }

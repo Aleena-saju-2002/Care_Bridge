@@ -7,12 +7,12 @@ import { getErrorMessage } from '../../utils/getErrorMessage';
 import { MIN_PASSWORD_LENGTH } from '../../constants/app';
 import { ROUTES } from '../../constants/routes';
 import Button from '../../components/common/Button';
-import FormInput from '../../components/common/FormInput';
+import PasswordInput from '../../components/common/PasswordInput';
 
 function ResetPassword() {
   const location = useLocation();
   const navigate = useNavigate();
-  const email: string = location.state?.email ?? '';
+  const email: string = (location.state as { email?: string } | null)?.email ?? '';
 
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -53,10 +53,10 @@ function ResetPassword() {
         </header>
 
         <form onSubmit={handleSubmit} className="auth-form" noValidate>
-          <FormInput id="new-password" label="New password" type="password"
+          <PasswordInput id="new-password" label="New password"
             autoComplete="new-password" placeholder="Enter your new password"
             value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
-          <FormInput id="confirm-password" label="Confirm password" type="password"
+          <PasswordInput id="confirm-password" label="Confirm password"
             autoComplete="new-password" placeholder="Re-enter your new password"
             value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
 

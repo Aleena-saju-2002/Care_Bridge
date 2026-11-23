@@ -3,6 +3,7 @@ export const MESSAGES = {
     SERVER_ERROR: 'Something went wrong. Please try again.',
     NOT_FOUND: 'The requested resource was not found.',
     DUPLICATE: 'This record already exists.',
+    INVALID_ID: 'Invalid id.',
   },
   VALIDATION: {
     FIELD_REQUIRED: (field: string) => `${field} is required.`,
@@ -33,7 +34,7 @@ export const MESSAGES = {
     RESET_NOT_VERIFIED: 'Please verify the OTP first.',
     ALREADY_VERIFIED: 'This email is already verified.',
   },
-    USER: {
+  USER: {
     EMAIL_EXISTS: 'An account with this email already exists.',
     SIGNUP_SUCCESS: 'Signup successful. Check your email for the OTP.',
     NOT_FOUND: 'User not found.',
@@ -53,6 +54,16 @@ export const MESSAGES = {
     APPROVED: 'Hospital approved successfully.',
     REJECTED: 'Hospital rejected.',
     REASON_REQUIRED: 'A rejection reason is required.',
+    ALREADY_APPROVED: 'This hospital is already approved.',
+    ALREADY_REJECTED: 'This hospital is already rejected.',
+    BLOCKED: 'Hospital blocked successfully.',
+    UNBLOCKED: 'Hospital unblocked successfully.',
+    LIST_FETCHED: 'Hospitals loaded successfully.',
+    STATS_FETCHED: 'Hospital statistics loaded successfully.',
+    DETAILS_FETCHED: 'Hospital details loaded successfully.',
+    INVALID_DOCUMENT: 'Unknown document type.',
+    DOCUMENT_NOT_FOUND: 'Document not found.',
+    IS_BLOCKED_BOOLEAN: 'isBlocked must be true or false.',
   },
   FILE: {
     TYPE: 'Only PDF, JPEG and PNG documents are allowed.',

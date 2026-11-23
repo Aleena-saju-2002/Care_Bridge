@@ -1,6 +1,7 @@
 import IHospital from '../interfaces/models/hospital.interface';
 
 export default class HospitalMapper {
+  // Safe data for the hospital itself (login profile, status page)
   static toPublic(h: IHospital) {
     return {
       _id: h._id,
@@ -23,18 +24,28 @@ export default class HospitalMapper {
     };
   }
 
-  // Admin also needs the uploaded document names to review them
+  // Everything the admin needs to review a hospital (never the password or account number)
   static toAdmin(h: IHospital) {
     return {
       ...HospitalMapper.toPublic(h),
+      yearEstablished: h.yearEstablished,
+      representativeDesignation: h.representativeDesignation,
+      representativePhone: h.representativePhone,
+      bank: {
+        accountHolderName: h.accountHolderName,
+        bankName: h.bankName,
+        ifscCode: h.ifscCode,
+        accountType: h.accountType,
+      },
+      verifiedAt: h.verifiedAt,
       documents: {
         registrationCertificate: h.registrationCertificate,
         license: h.license,
         idProof: h.idProof,
         addressProof: h.addressProof,
+        bankProof: h.bankProof,
         nabhCertificate: h.nabhCertificate,
         governmentCertificate: h.governmentCertificate,
-        bankProof: h.bankProof,
       },
     };
   }

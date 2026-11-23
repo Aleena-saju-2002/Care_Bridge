@@ -28,7 +28,7 @@ export default function createApp(c: Container): Application {
   app.use('/api/auth', createAuthRoutes(c.authController));
   app.use('/api/users', createUserRoutes(c.userController));
   app.use('/api/hospitals', createHospitalRoutes(c.hospitalController, c.authenticate));
-  app.use('/api/admin', createAdminRoutes(c.adminController, c.authenticate));
+  app.use('/api/admin', createAdminRoutes(c.adminController, c.adminHospitalController, c.authenticate));
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

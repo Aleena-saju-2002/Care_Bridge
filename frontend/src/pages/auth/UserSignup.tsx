@@ -4,11 +4,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { signup } from '../../services/auth.service';
 import { getErrorMessage } from '../../utils/getErrorMessage';
+import { savePendingEmail } from '../../utils/pendingEmail';
 import { getMaxDob, isAdult, isValidEmail } from '../../utils/validators';
 import { MIN_AGE, MIN_PASSWORD_LENGTH } from '../../constants/app';
 import { ROUTES } from '../../constants/routes';
 import Button from '../../components/common/Button';
 import FormInput from '../../components/common/FormInput';
+import PasswordInput from '../../components/common/PasswordInput';
 
 function UserSignup() {
   const navigate = useNavigate();
@@ -33,16 +35,15 @@ function UserSignup() {
     }
     if (password !== confirmPassword) return void toast.error('Passwords do not match.');
 
+    const cleanEmail = email.trim().toLowerCase();
+
     try {
       setLoading(true);
-      const response = await signup({
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-        dob,
-        password,
-      });
+      const response = await signup({ name: name.trim(), email: cleanEmail, dob, password });
       toast.success(response.message || 'OTP sent to your email.');
-      navigate(ROUTES.VERIFY_OTP);
+      // Send the email to the OTP page, so the user does not type it again
+      savePendingEmail(cleanEmail);
+      navigate(ROUTES.VERIFY_OTP, { state: { email: cleanEmail } });
     } catch (error) {
       toast.error(getErrorMessage(error, 'Registration failed.'));
     } finally {
@@ -66,10 +67,10 @@ function UserSignup() {
             autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <FormInput id="dob" label={`Date of birth (${MIN_AGE}+ only)`} type="date" value={dob}
             max={getMaxDob()} onChange={(e) => setDob(e.target.value)} required />
-          <FormInput id="password" label="Password" type="password" placeholder="Create a password"
+          <PasswordInput id="password" label="Password" placeholder="Create a password"
             autoComplete="new-password" value={password}
             onChange={(e) => setPassword(e.target.value)} required />
-          <FormInput id="confirmPassword" label="Confirm password" type="password"
+          <PasswordInput id="confirmPassword" label="Confirm password"
             placeholder="Confirm your password" autoComplete="new-password"
             value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
 

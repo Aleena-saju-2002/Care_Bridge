@@ -5,6 +5,7 @@ import { MESSAGES } from '../constants/messages';
 import { successResponse } from '../utils/response';
 import { requireUserId } from '../utils/validate';
 
+// Hospital's own actions. Admin actions on hospitals are in admin-hospital.controller.ts.
 export default class HospitalController {
   constructor(private readonly hospitals: HospitalService) {}
 
@@ -26,19 +27,5 @@ export default class HospitalController {
   getMyStatus = async (req: Request, res: Response): Promise<void> => {
     const status = await this.hospitals.getMyStatus(requireUserId(req));
     res.status(HttpStatus.OK).json(successResponse('OK', status));
-  };
-
-  adminList = async (_req: Request, res: Response): Promise<void> => {
-    res.status(HttpStatus.OK).json(successResponse('OK', await this.hospitals.listForAdmin()));
-  };
-
-  approve = async (req: Request, res: Response): Promise<void> => {
-    await this.hospitals.approve(String(req.params.hospitalId), requireUserId(req));
-    res.status(HttpStatus.OK).json(successResponse(MESSAGES.HOSPITAL.APPROVED));
-  };
-
-  reject = async (req: Request, res: Response): Promise<void> => {
-    await this.hospitals.reject(String(req.params.hospitalId), String(req.body.rejectionReason ?? ''), requireUserId(req));
-    res.status(HttpStatus.OK).json(successResponse(MESSAGES.HOSPITAL.REJECTED));
   };
 }

@@ -4,11 +4,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { registerHospital } from '../../services/hospital.service';
 import { getErrorMessage } from '../../utils/getErrorMessage';
+import { savePendingEmail } from '../../utils/pendingEmail';
 import { isValidEmail } from '../../utils/validators';
 import { MIN_PASSWORD_LENGTH } from '../../constants/app';
 import { ROUTES } from '../../constants/routes';
 import Button from '../../components/common/Button';
 import FormInput from '../../components/common/FormInput';
+import PasswordInput from '../../components/common/PasswordInput';
 
 const hospitalFields = [
   ['hospitalName', 'Hospital name'],
@@ -51,7 +53,6 @@ const documentFields = [
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function inputType(name: string): string {
-  if (name === 'password') return 'password';
   if (name === 'representativeEmail') return 'email';
   if (name === 'yearEstablished') return 'number';
   return 'text';
@@ -66,20 +67,37 @@ function HospitalSignup() {
   const setValue = (name: string, value: string) =>
     setValues((previous) => ({ ...previous, [name]: value }));
 
-  const renderTextField = ([name, label]: readonly [string, string]) => (
-    <FormInput
-      key={name}
-      id={name}
-      label={label}
-      type={inputType(name)}
-      required={name !== 'website'}
-      min={name === 'yearEstablished' ? 1800 : undefined}
-      autoComplete={name === 'password' ? 'new-password' : undefined}
-      placeholder={`Enter ${label.toLowerCase()}`}
-      value={values[name] ?? ''}
-      onChange={(event) => setValue(name, event.target.value)}
-    />
-  );
+  const renderTextField = ([name, label]: readonly [string, string]) => {
+    // The password gets the Show / Hide button
+    if (name === 'password') {
+      return (
+        <PasswordInput
+          key={name}
+          id={name}
+          label={label}
+          required
+          autoComplete="new-password"
+          placeholder="Create a password"
+          value={values[name] ?? ''}
+          onChange={(event) => setValue(name, event.target.value)}
+        />
+      );
+    }
+
+    return (
+      <FormInput
+        key={name}
+        id={name}
+        label={label}
+        type={inputType(name)}
+        required={name !== 'website'}
+        min={name === 'yearEstablished' ? 1800 : undefined}
+        placeholder={`Enter ${label.toLowerCase()}`}
+        value={values[name] ?? ''}
+        onChange={(event) => setValue(name, event.target.value)}
+      />
+    );
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -94,7 +112,11 @@ function HospitalSignup() {
     }
 
     const formData = new FormData();
-    Object.entries(values).forEach(([key, value]) => formData.append(key, value.trim()));
+    Object.entries(values).forEach(([key, value]) => {
+      // never trim the password: spaces may be part of it
+      formData.append(key, key === 'password' ? value : value.trim());
+    });
+    formData.set('representativeEmail', email);
     Object.entries(files).forEach(([key, file]) => {
       if (file) formData.append(key, file);
     });
@@ -102,8 +124,10 @@ function HospitalSignup() {
     try {
       setLoading(true);
       await registerHospital(formData);
-           toast.success('Registration successful. Check your email for the OTP.');
-      navigate(ROUTES.VERIFY_OTP);
+      toast.success('Registration successful. Check your email for the OTP.');
+      // Send the email to the OTP page, so the hospital does not type it again
+      savePendingEmail(email);
+      navigate(ROUTES.VERIFY_OTP, { state: { email } });
     } catch (error) {
       toast.error(getErrorMessage(error, 'Hospital registration failed.'));
     } finally {
