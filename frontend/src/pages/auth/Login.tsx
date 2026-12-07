@@ -38,7 +38,7 @@ function Login() {
     login(session);
     toast.success('Login successful.');
     navigate(from ?? homeForRole(session.user.role), { replace: true });  };
-
+//c
   // Account exists but the email was never verified: send a new OTP and open the OTP page
   const goToVerifyEmail = async (cleanEmail: string) => {
     await authService.resendOtp(cleanEmail).catch(() => undefined); // may fail if a code was sent < 60 s ago
