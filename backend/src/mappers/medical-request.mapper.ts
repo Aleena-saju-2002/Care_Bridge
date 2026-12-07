@@ -1,0 +1,110 @@
+import IMedicalRequest, { IReviewDecision } from '../interfaces/models/medical-request.interface';
+import { MEDICAL_DOCUMENT_FIELDS } from '../constants/medical';
+
+const ageToday = (birth: Date): number => {
+  const b = new Date(birth);
+  const now = new Date();
+  let age = now.getFullYear() - b.getFullYear();
+  if (now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) age -= 1;
+  return Math.max(age, 0);
+};
+
+// Which documents exist (true/false). The stored file names are never sent to the browser.
+const documentFlags = (r: IMedicalRequest) =>
+  Object.fromEntries(MEDICAL_DOCUMENT_FIELDS.map((field) => [field, Boolean(r[field])])) as Record<
+    (typeof MEDICAL_DOCUMENT_FIELDS)[number],
+    boolean
+  >;
+
+// A review without the reviewer's database id
+const review = (decision?: IReviewDecision) =>
+  decision ? { decision: decision.decision, note: decision.note, reviewedAt: decision.reviewedAt } : null;
+
+export default class MedicalRequestMapper {
+  // One row in the patient's "My medical requests"
+  static toSummary(r: IMedicalRequest) {
+    return {
+      _id: r._id,
+      campaignTitle: r.campaignTitle,
+      patientName: r.patientName,
+      medicalCondition: r.medicalCondition,
+      hospitalName: r.hospitalName,
+      fundraisingGoal: r.fundraisingGoal,
+      status: r.status,
+      rejectionReason: r.rejectionReason,
+      createdAt: r.createdAt,
+      reviewedAt: r.reviewedAt,
+    };
+  }
+
+  // Full details for the patient who owns it
+  static toDetail(r: IMedicalRequest) {
+    return {
+      ...MedicalRequestMapper.toSummary(r),
+      hospitalId: r.hospitalId,
+      dateOfBirth: r.dateOfBirth,
+      gender: r.gender,
+      bloodGroup: r.bloodGroup,
+      phone: r.phone,
+      email: r.email,
+      address: r.address,
+      city: r.city,
+      state: r.state,
+      pincode: r.pincode,
+      diagnosisDate: r.diagnosisDate,
+      treatmentType: r.treatmentType,
+      doctorName: r.doctorName,
+      treatmentDate: r.treatmentDate,
+      medicalDescription: r.medicalDescription,
+      estimatedTreatmentCost: r.estimatedTreatmentCost,
+      insuranceCoverage: r.insuranceCoverage,
+      familyContribution: r.familyContribution,
+      campaignStory: r.campaignStory,
+      documents: documentFlags(r),
+    };
+  }
+
+  // One row in the hospital's request list
+  static toReviewListItem(r: IMedicalRequest) {
+    return {
+      _id: r._id,
+      patientName: r.patientName,
+      medicalCondition: r.medicalCondition,
+      treatmentType: r.treatmentType,
+      hospitalName: r.hospitalName,
+      fundraisingGoal: r.fundraisingGoal,
+      status: r.status,
+      createdAt: r.createdAt,
+    };
+  }
+
+  // Everything the hospital (or admin) needs to decide
+  static toReviewDetail(r: IMedicalRequest) {
+    return {
+      ...MedicalRequestMapper.toDetail(r),
+      patientAge: ageToday(r.dateOfBirth),
+      hospitalReview: review(r.hospitalReview),
+      adminReview: review(r.adminReview),
+    };
+  }
+
+  // What every logged-in user may see about an APPROVED patient: the campaign, the disease
+  // and the hospital's review. No contact details, address, money breakdown or documents.
+  static toCampaign(r: IMedicalRequest) {
+    const hospitalApproved = r.hospitalReview?.decision === 'approved';
+    return {
+      _id: r._id,
+      campaignTitle: r.campaignTitle,
+      campaignStory: r.campaignStory,
+      medicalCondition: r.medicalCondition,
+      treatmentType: r.treatmentType,
+      diagnosisDate: r.diagnosisDate,
+      hospitalName: r.hospitalName,
+      verifiedBy: hospitalApproved ? 'hospital' : 'admin', // who approved it (the admin can approve too)
+      hospitalReviewNote: hospitalApproved ? r.hospitalReview?.note ?? '' : '',
+      verifiedAt: r.reviewedAt,
+      fundraisingGoal: r.fundraisingGoal,
+      hasPhoto: Boolean(r.patientPhoto),
+    };
+  }
+}

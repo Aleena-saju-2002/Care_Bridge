@@ -1,9 +1,13 @@
 import IAdminRepository, { IUserStats } from "../interfaces/repositories/admin.repository.interface";
 import IUser from "../interfaces/models/user.interface";
 import AppError from "../errors/app.error";
+import { ISessionManager } from "../interfaces/ports";
 
 class AdminService {
-  constructor(private readonly adminRepository: IAdminRepository) {}
+  constructor(
+    private readonly adminRepository: IAdminRepository,
+    private readonly sessions: ISessionManager,
+  ) {}
 
   async getAllUsers(
     page: number,
@@ -34,6 +38,7 @@ class AdminService {
 
     const user = await this.adminRepository.updateBlockStatus(userId, isBlocked);
     if (!user) throw new AppError("User not found", 404);
+    if (isBlocked) await this.sessions.endAllSessions(userId); // logged out at once, on every device
     return user;
   }
 }

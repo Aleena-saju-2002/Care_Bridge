@@ -18,6 +18,11 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // does not use the refresh cookie twice.
 let restorePromise: Promise<Session> | null = null;
 
+// Tabs of the same browser share the login cookie. When one tab logs out, it tells the
+// others through this channel, so no tab keeps showing private pages after logout.
+const authChannel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('carebridge-auth');
+const LOGOUT_MESSAGE = 'logout';
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,6 +41,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => clearSession())
       .finally(() => setIsLoading(false));
+  }, [clearSession]);
+
+  // Another tab logged out: log out here too
+  useEffect(() => {
+    if (!authChannel) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data !== LOGOUT_MESSAGE) return;
+      restorePromise = null;
+      clearSession();
+      toast.info('You were logged out in another tab.');
+    };
+    authChannel.addEventListener('message', onMessage);
+    return () => authChannel.removeEventListener('message', onMessage);
   }, [clearSession]);
 
   useEffect(() => {
@@ -57,6 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       restorePromise = null;
       clearSession();
+      authChannel?.postMessage(LOGOUT_MESSAGE); // the other tabs log out too
     }
   }, [clearSession]);
 

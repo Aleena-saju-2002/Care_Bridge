@@ -1,4 +1,5 @@
 import { Document, Types } from "mongoose";
+import { IAutoVerification } from "../verification.interface";
 
 export type VerificationStatus =
   | "pending"
@@ -50,6 +51,8 @@ export default interface IHospital extends Document {
   otpExpiresAt?: Date;
   otpPurpose?: "registration" | "forgot-password";
   resetOtpVerifiedUntil?: Date;
+
+  autoVerification?: IAutoVerification; // result of the automatic public-data check
 
   createdAt: Date;
   updatedAt: Date;

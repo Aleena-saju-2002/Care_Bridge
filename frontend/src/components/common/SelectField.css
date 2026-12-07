@@ -1,0 +1,2 @@
+/* Red border for a dropdown with an error (inputs already get this from components.css) */
+.cb-field select[aria-invalid='true'] { border-color: var(--color-danger); }

@@ -4,13 +4,19 @@ import { MESSAGES } from '../constants/messages';
 import { AuthAccount, IAccountAdapter } from '../interfaces/auth/account.interface';
 import IAuthPayload from '../interfaces/auth/auth-payload.interface';
 import IUserRepository from '../interfaces/repositories/user.repository.interface';
-import { IGoogleVerifier, IKeyValueStore, IOtpService, IPasswordHasher, ITokenService } from '../interfaces/ports';
+import {
+  IGoogleVerifier,
+  IKeyValueStore,
+  IOtpService,
+  IPasswordHasher,
+  ISessionManager,
+  ITokenService,
+} from '../interfaces/ports';
+import { REFRESH_TOKEN_TTL_SECONDS } from '../constants/session';
 import AppError from '../errors/app.error';
 import { MIN_PASSWORD_LENGTH } from '../validators/hospital.validator';
 import { normalizeEmail } from '../utils/validate';
-import logger from '../utils/logger';
 
-const REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60;
 const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
 
 export default class AuthService {
@@ -22,6 +28,7 @@ export default class AuthService {
     private readonly otp: IOtpService,
     private readonly store: IKeyValueStore,
     private readonly google: IGoogleVerifier,
+    private readonly sessions: ISessionManager,
   ) {}
 
   get resendAfterSeconds(): number {
@@ -53,7 +60,7 @@ export default class AuthService {
     const payload: IAuthPayload = { userId: account.id, role: account.role };
     const accessToken = this.tokens.signAccess(payload);
     const refreshToken = this.tokens.signRefresh(payload);
-    await this.store.set(`refresh:${account.id}`, sha256(refreshToken), REFRESH_TTL_SECONDS);
+    await this.store.set(`refresh:${account.id}`, sha256(refreshToken), REFRESH_TOKEN_TTL_SECONDS);
     return { accessToken, refreshToken, user: { ...account.profile, role: account.role } };
   }
 
@@ -82,15 +89,13 @@ export default class AuthService {
     await this.otp.send(account.email, account.accountType, OtpPurpose.REGISTRATION);
   }
 
- async forgotPassword(email: string): Promise<void> {
-  const account = await this.findByEmail(email);
-  if (!account || !account.isEmailVerified) {
-    // Only visible in the server terminal, never sent to the browser
-    logger.debug(`Forgot password: no OTP sent to ${normalizeEmail(email)} (${account ? 'email not verified' : 'no account'})`);
-    return;
+  // Always answers the same, so nobody can discover which emails are registered
+  async forgotPassword(email: string): Promise<void> {
+    const account = await this.findByEmail(email);
+    if (account && account.isEmailVerified) {
+      await this.otp.send(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD);
+    }
   }
-  await this.otp.send(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD);
-}
 
   async verifyForgotOtp(email: string, otp: string): Promise<void> {
     const account = await this.findByEmail(email);
@@ -106,7 +111,7 @@ export default class AuthService {
     const account = await this.requireAccount(email);
     await this.otp.consumePasswordReset(account.email, account.accountType);
     await this.adapterFor(account.accountType).updatePassword(account.id, await this.hasher.hash(newPassword));
-    await this.store.del(`refresh:${account.id}`); // log out all devices
+    await this.sessions.endAllSessions(account.id); // log out every device, old access tokens stop working too
   }
 
   async refresh(refreshToken: string) {
@@ -133,7 +138,8 @@ export default class AuthService {
     if (!refreshToken) return;
     try {
       const payload = this.tokens.verifyRefresh(refreshToken);
-      await this.store.del(`refresh:${payload.userId}`);
+      // one refresh token per account, so logout ends the session on every device
+      await this.sessions.endAllSessions(payload.userId);
     } catch {
       // token already invalid: nothing to remove
     }

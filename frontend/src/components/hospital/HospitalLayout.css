@@ -1,0 +1,28 @@
+.hl-page { min-height: 100vh; background: var(--color-bg); }
+.hl-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.hl-left { display: flex; align-items: center; gap: 28px; }
+.hl-logo { color: var(--color-text); font-size: 20px; font-weight: 800; }
+.hl-logo span { color: var(--color-primary); }
+.hl-logo small { margin-left: 4px; color: var(--color-muted); font-size: 12px; font-weight: 600; }
+.hl-links { display: flex; gap: 20px; }
+.hl-link { padding-bottom: 4px; border-bottom: 2px solid transparent; color: var(--color-muted); font-size: 14px; font-weight: 500; text-decoration: none; }
+.hl-link:hover,
+.hl-link--active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.hl-content { max-width: 1150px; margin: 0 auto; padding: 28px 16px; }
+
+@media (max-width: 640px) {
+  .hl-left { gap: 14px; }
+  .hl-logo small { display: none; }
+  .hl-links { gap: 12px; }
+}

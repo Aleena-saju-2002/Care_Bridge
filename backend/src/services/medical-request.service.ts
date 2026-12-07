@@ -1,0 +1,61 @@
+import IMedicalRequestRepository from '../interfaces/repositories/medical-request.repository.interface';
+import IHospitalRepository from '../interfaces/repositories/hospital.repository.interface';
+import { HospitalStatus, HttpStatus, MedicalRequestStatus } from '../constants/enums';
+import { MESSAGES } from '../constants/messages';
+import AppError from '../errors/app.error';
+import MedicalRequestMapper from '../mappers/medical-request.mapper';
+import { validateMedicalRequest } from '../validators/medical-request.validator';
+
+// The 7 file fields the form can upload
+const DOCUMENT_FIELDS = [
+  'medicalReport', 'hospitalEstimate', 'idProof', 'patientPhoto',
+  'doctorLetter', 'incomeCertificate', 'insuranceDocument',
+] as const;
+
+export default class MedicalRequestService {
+  constructor(
+    private readonly requests: IMedicalRequestRepository,
+    private readonly hospitals: IHospitalRepository,
+  ) {}
+
+  // `files` is a plain map { fieldName: storedFileName } built by the controller (no Multer here)
+  async create(patientId: string, body: Record<string, string>, files: Record<string, string>) {
+    const data = validateMedicalRequest(body, files);
+
+    // Only a hospital that is approved, email-verified and not blocked can be chosen
+    const hospital = await this.hospitals.findById(data.hospitalId);
+    if (
+      !hospital ||
+      hospital.verificationStatus !== HospitalStatus.APPROVED ||
+      !hospital.isEmailVerified ||
+      hospital.isBlocked
+    ) {
+      throw new AppError(MESSAGES.MEDICAL_REQUEST.HOSPITAL_NOT_AVAILABLE, HttpStatus.BAD_REQUEST);
+    }
+
+    const documents: Record<string, string> = {};
+    for (const field of DOCUMENT_FIELDS) if (files[field]) documents[field] = files[field];
+
+    const request = await this.requests.create({
+      ...data,
+      ...documents,
+      patientId,
+      hospitalId: data.hospitalId,
+      hospitalName: hospital.hospitalName,
+      declarationAccepted: true,
+      status: MedicalRequestStatus.PENDING,
+    });
+    return MedicalRequestMapper.toSummary(request);
+  }
+
+  async listMine(patientId: string) {
+    const requests = await this.requests.findByPatient(patientId);
+    return requests.map((request) => MedicalRequestMapper.toSummary(request));
+  }
+
+  async getMine(patientId: string, requestId: string) {
+    const request = await this.requests.findByIdForPatient(requestId, patientId);
+    if (!request) throw new AppError(MESSAGES.MEDICAL_REQUEST.NOT_FOUND, HttpStatus.NOT_FOUND);
+    return MedicalRequestMapper.toDetail(request);
+  }
+}

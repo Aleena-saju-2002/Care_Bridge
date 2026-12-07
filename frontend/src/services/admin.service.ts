@@ -50,6 +50,7 @@ export interface HospitalListItem {
   isBlocked: boolean;
   isEmailVerified: boolean;
   createdAt: string;
+  verificationScore: number | null; // null = not checked yet
 }
 
 export interface HospitalStats {
@@ -68,6 +69,27 @@ export interface HospitalDocuments {
   bankProof?: string;
   nabhCertificate?: string;
   governmentCertificate?: string;
+}
+
+// ----- Automatic check of public data -----
+export type CheckOutcome = "pass" | "warning" | "fail" | "error" | "skipped";
+export type CorrectableField = "district" | "state" | "bankName";
+
+export interface VerificationCheck {
+  key: string;
+  label: string;
+  result: CheckOutcome;
+  entered: string;
+  found: string;
+  message: string;
+  suggestions: { field: CorrectableField; value: string }[];
+}
+
+export interface AutoVerification {
+  status: "running" | "completed" | "failed";
+  score: number | null;
+  checks: VerificationCheck[];
+  checkedAt: string;
 }
 
 export interface HospitalDetails {
@@ -94,6 +116,7 @@ export interface HospitalDetails {
   verifiedAt?: string;
   createdAt: string;
   documents: HospitalDocuments;
+  autoVerification: AutoVerification | null;
 }
 
 // ---------- Users ----------
@@ -145,6 +168,15 @@ export const rejectHospital = async (hospitalId: string, rejectionReason: string
 
 export const setHospitalBlocked = async (hospitalId: string, isBlocked: boolean): Promise<MessageResponse> =>
   (await api.patch<MessageResponse>(`/admin/hospitals/${hospitalId}/block`, { isBlocked })).data;
+
+export const rerunHospitalVerification = async (hospitalId: string): Promise<MessageResponse> =>
+  (await api.post<MessageResponse>(`/admin/hospitals/${hospitalId}/verification/rerun`)).data;
+
+export const applyVerificationSuggestion = async (
+  hospitalId: string,
+  field: CorrectableField
+): Promise<MessageResponse> =>
+  (await api.patch<MessageResponse>(`/admin/hospitals/${hospitalId}/verification/apply`, { field })).data;
 
 /**
  * Documents are private, so a normal <a href> cannot open them (it would not send the token).

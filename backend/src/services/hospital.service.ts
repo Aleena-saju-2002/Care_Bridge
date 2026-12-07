@@ -1,7 +1,8 @@
-import IHospitalRepository from '../interfaces/repositories/hospital.repository.interface';
+import IHospitalRepository, { HospitalQuery } from '../interfaces/repositories/hospital.repository.interface';
 import IUserRepository from '../interfaces/repositories/user.repository.interface';
 import IHospital from '../interfaces/models/hospital.interface';
 import { IOtpService, IPasswordHasher } from '../interfaces/ports';
+import { IHospitalVerifier } from '../interfaces/verification.interface';
 import { AccountType, HospitalStatus, HttpStatus, OtpPurpose } from '../constants/enums';
 import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
@@ -15,6 +16,7 @@ export default class HospitalService {
     private readonly users: IUserRepository,
     private readonly hasher: IPasswordHasher,
     private readonly otp: IOtpService,
+    private readonly verifier: IHospitalVerifier,
   ) {}
 
   // `files` is a plain map { fieldName: storedFileName }. The controller builds it,
@@ -57,7 +59,23 @@ export default class HospitalService {
       await this.hospitals.delete(String(hospital._id)); // roll back, nothing half-saved
       throw error;
     }
+
+    // Check the public details on the internet in the background (no waiting)
+    this.verifier.runInBackground(String(hospital._id));
     return HospitalMapper.toPublic(hospital);
+  }
+
+  // Verified hospitals for users: only approved ones, only basic public details
+  async listApproved(query: HospitalQuery) {
+    const limit = Math.min(Math.max(query.limit, 1), 30);
+    const page = Math.max(query.page, 1);
+    const result = await this.hospitals.findApprovedPage({ page, limit, search: query.search?.trim() });
+    return { data: result.data.map((hospital) => HospitalMapper.toDirectory(hospital)), pagination: result.pagination };
+  }
+
+  // For the medical request form: every hospital a patient can choose
+  listApprovedOptions() {
+    return this.hospitals.findApprovedOptions();
   }
 
   async getMyStatus(hospitalId: string) {

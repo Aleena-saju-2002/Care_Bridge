@@ -3,11 +3,13 @@ import HospitalModel from '../models/hospital.model';
 import IHospital from '../interfaces/models/hospital.interface';
 import IHospitalRepository, {
   HospitalListItem,
+  HospitalOption,
   HospitalQuery,
   HospitalStats,
   PaginatedResult,
 } from '../interfaces/repositories/hospital.repository.interface';
 import { HospitalStatus } from '../constants/enums';
+import { CorrectableField, IAutoVerification } from '../interfaces/verification.interface';
 
 const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cleanEmail = (email: string) => email.trim().toLowerCase();
@@ -75,9 +77,44 @@ export default class HospitalRepository implements IHospitalRepository {
       isBlocked: hospital.isBlocked,
       isEmailVerified: hospital.isEmailVerified,
       createdAt: hospital.createdAt,
+      verificationScore: hospital.autoVerification?.score ?? null,
     }));
 
     return { data, pagination: { total, page, limit, totalPages: Math.max(Math.ceil(total / limit), 1) } };
+  }
+
+  // Hospitals a user may see: approved by admin, email verified, not blocked
+  async findApprovedPage({ page, limit, search }: HospitalQuery): Promise<PaginatedResult<IHospital>> {
+    const filter: Record<string, unknown> = {
+      verificationStatus: HospitalStatus.APPROVED,
+      isEmailVerified: true,
+      isBlocked: false,
+    };
+    if (search) {
+      const pattern = new RegExp(escapeRegex(search), 'i');
+      filter.$or = [{ hospitalName: pattern }, { city: pattern }, { district: pattern }, { state: pattern }];
+    }
+
+    const [data, total] = await Promise.all([
+      HospitalModel.find(filter)
+        .sort({ hospitalName: 1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean<IHospital[]>(),
+      HospitalModel.countDocuments(filter),
+    ]);
+    return { data, pagination: { total, page, limit, totalPages: Math.max(Math.ceil(total / limit), 1) } };
+  }
+
+  // Name + place of every approved hospital, for the "Select hospital" dropdown
+  async findApprovedOptions(): Promise<HospitalOption[]> {
+    const hospitals = await HospitalModel.find(
+      { verificationStatus: HospitalStatus.APPROVED, isEmailVerified: true, isBlocked: false },
+      { hospitalName: 1, city: 1, district: 1 },
+    )
+      .sort({ hospitalName: 1 })
+      .lean<IHospital[]>();
+    return hospitals.map((h) => ({ _id: String(h._id), hospitalName: h.hospitalName, city: h.city, district: h.district }));
   }
 
   async delete(id: string): Promise<void> {
@@ -120,5 +157,31 @@ export default class HospitalRepository implements IHospitalRepository {
       HospitalModel.countDocuments({ isBlocked: true }),
     ]);
     return { total, pending, approved, rejected, blocked };
+  }
+
+  async saveAutoVerification(id: string, report: IAutoVerification): Promise<void> {
+    await HospitalModel.findByIdAndUpdate(id, { autoVerification: report });
+  }
+
+  // Same phone (compared on the last 10 digits) used by ANOTHER hospital
+  findOtherByPhone(lastTenDigits: string, excludeId: string): Promise<IHospital | null> {
+    const digitsWithSeparators = lastTenDigits.split('').join('\\D*'); // "48423" matches "0484-23..."
+    return HospitalModel.findOne({
+      _id: { $ne: excludeId },
+      phone: { $regex: `${digitsWithSeparators}$` },
+    }).lean<IHospital>();
+  }
+
+  // Another hospital with exactly the same name (case and extra spaces ignored)
+  findOtherByName(hospitalName: string, excludeId: string): Promise<IHospital | null> {
+    const words = hospitalName.trim().split(/\s+/).map(escapeRegex).join('\\s+');
+    return HospitalModel.findOne({
+      _id: { $ne: excludeId },
+      hospitalName: { $regex: `^${words}$`, $options: 'i' },
+    }).lean<IHospital>();
+  }
+
+  async updateCorrectableField(id: string, field: CorrectableField, value: string): Promise<void> {
+    await HospitalModel.findByIdAndUpdate(id, { [field]: value });
   }
 }

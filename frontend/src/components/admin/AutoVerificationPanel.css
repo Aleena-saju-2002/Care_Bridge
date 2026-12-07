@@ -1,0 +1,7 @@
+.av-panel { margin-bottom: 24px; }
+.av-panel .admin-detail-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.av-table td { vertical-align: top; }
+.av-message { display: block; margin-top: 4px; color: var(--color-muted); font-size: 12px; }
+.av-apply { display: inline-flex; margin-top: 8px; }
+.av-badge--muted { background: #f1f5f9; color: var(--color-muted); }
+.av-note { margin-top: 12px; color: var(--color-muted); font-size: 12px; }

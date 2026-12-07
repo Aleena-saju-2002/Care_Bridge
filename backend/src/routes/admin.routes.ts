@@ -26,5 +26,7 @@ export default function createAdminRoutes(
   router.patch('/hospitals/:hospitalId/approve', asyncHandler(hospitals.approve));
   router.patch('/hospitals/:hospitalId/reject', asyncHandler(hospitals.reject));
   router.patch('/hospitals/:hospitalId/block', asyncHandler(hospitals.setBlocked));
+  router.post('/hospitals/:hospitalId/verification/rerun', asyncHandler(hospitals.rerunVerification));
+  router.patch('/hospitals/:hospitalId/verification/apply', asyncHandler(hospitals.applySuggestion));
   return router;
 }

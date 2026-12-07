@@ -154,3 +154,5 @@
   .ud-hero-visual { height: 180px; }
   .ud-section-header { flex-direction: column; align-items: flex-start; }
 }
+/* Latest verified patients on the home page */
+.ud-cases { margin-top: 20px; }

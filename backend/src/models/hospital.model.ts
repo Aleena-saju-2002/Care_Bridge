@@ -1,6 +1,44 @@
 import { Schema, model } from "mongoose";
 import IHospital from "../interfaces/models/hospital.interface";
 
+// One check result (name, pincode, IFSC, website, email, phone)
+const checkResultSchema = new Schema(
+  {
+    key: { type: String, required: true },
+    label: { type: String, required: true },
+    result: {
+      type: String,
+      enum: ["pass", "warning", "fail", "error", "skipped"],
+      required: true,
+    },
+    entered: { type: String, default: "" },
+    found: { type: String, default: "" },
+    message: { type: String, default: "" },
+    suggestions: [
+      {
+        _id: false,
+        field: { type: String, enum: ["district", "state", "bankName"] },
+        value: String,
+      },
+    ],
+  },
+  { _id: false }
+);
+
+const autoVerificationSchema = new Schema(
+  {
+    status: {
+      type: String,
+      enum: ["running", "completed", "failed"],
+      required: true,
+    },
+    score: { type: Number, default: null },
+    checks: { type: [checkResultSchema], default: [] },
+    checkedAt: Date,
+  },
+  { _id: false }
+);
+
 const hospitalSchema = new Schema<IHospital>(
   {
     hospitalName: { type: String, required: true, trim: true },
@@ -74,6 +112,8 @@ const hospitalSchema = new Schema<IHospital>(
     otpExpiresAt: { type: Date, select: false },
     otpPurpose: { type: String, select: false },
     resetOtpVerifiedUntil: { type: Date, select: false },
+
+    autoVerification: autoVerificationSchema,
   },
   { timestamps: true }
 );

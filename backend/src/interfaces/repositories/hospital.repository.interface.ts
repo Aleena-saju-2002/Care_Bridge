@@ -1,5 +1,6 @@
 import { HospitalStatus } from '../../constants/enums';
 import IHospital from '../models/hospital.interface';
+import { CorrectableField, IAutoVerification } from '../verification.interface';
 
 export interface HospitalListItem {
   _id: string;
@@ -10,6 +11,14 @@ export interface HospitalListItem {
   isBlocked: boolean;
   isEmailVerified: boolean;
   createdAt: Date;
+  verificationScore: number | null; // null = not checked yet
+}
+
+export interface HospitalOption {
+  _id: string;
+  hospitalName: string;
+  city: string;
+  district: string;
 }
 
 export interface HospitalQuery {
@@ -41,10 +50,16 @@ export default interface IHospitalRepository {
   findByRegistrationNumber(registrationNumber: string): Promise<IHospital | null>;
   findAll(): Promise<IHospital[]>;
   findPage(query: HospitalQuery): Promise<PaginatedResult<HospitalListItem>>;
+  findApprovedPage(query: HospitalQuery): Promise<PaginatedResult<IHospital>>;
+  findApprovedOptions(): Promise<HospitalOption[]>;
   delete(id: string): Promise<void>;
   markEmailVerified(id: string): Promise<void>;
   updatePassword(id: string, passwordHash: string): Promise<void>;
   updateVerification(id: string, status: HospitalStatus, rejectionReason: string, adminId: string): Promise<void>;
   setBlocked(id: string, isBlocked: boolean): Promise<IHospital | null>;
   getStats(): Promise<HospitalStats>;
+  saveAutoVerification(id: string, report: IAutoVerification): Promise<void>;
+  findOtherByPhone(lastTenDigits: string, excludeId: string): Promise<IHospital | null>;
+  findOtherByName(hospitalName: string, excludeId: string): Promise<IHospital | null>;
+  updateCorrectableField(id: string, field: CorrectableField, value: string): Promise<void>;
 }

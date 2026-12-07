@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -6,16 +6,19 @@ import AdminLayout from '../../components/admin/AdminLayout';
 import Button from '../../components/common/Button';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import ReasonModal from '../../components/common/ReasonModal';
+import AutoVerificationPanel from '../../components/admin/AutoVerificationPanel';
 import { useFetch } from '../../hooks/useFetch';
 import { ROUTES } from '../../constants/routes';
 import {
+  applyVerificationSuggestion,
   approveHospital,
   getHospitalDetails,
   openHospitalDocument,
   rejectHospital,
+  rerunHospitalVerification,
   setHospitalBlocked,
 } from '../../services/admin.service';
-import type { HospitalDocuments } from '../../services/admin.service';
+import type { CorrectableField, HospitalDocuments } from '../../services/admin.service';
 import { getErrorMessage } from '../../utils/getErrorMessage';
 import { STATUS_BADGE } from '../../constants/hospitalStatus';
 import './AdminHospitals.css';
@@ -48,6 +51,28 @@ function AdminHospitalDetails() {
   const [dialog, setDialog] = useState<Dialog>(null);
   const [saving, setSaving] = useState(false);
   const [openingDoc, setOpeningDoc] = useState('');
+  const [checking, setChecking] = useState(false);
+
+  // While the checks are running on the server, load the page again every 3 seconds
+  const checkStatus = details.data?.autoVerification?.status;
+  const { reload } = details;
+  useEffect(() => {
+    if (checkStatus !== 'running') return;
+    const id = window.setTimeout(reload, 3000);
+    return () => window.clearTimeout(id);
+  }, [checkStatus, details.data, reload]);
+
+  const runCheckAction = async (action: () => Promise<{ message: string }>) => {
+    try {
+      setChecking(true);
+      toast.info((await action()).message);
+      window.setTimeout(reload, 1500); // the server has marked it "running" by now
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setChecking(false);
+    }
+  };
 
   const runAction = async (action: () => Promise<{ message: string }>) => {
     try {
@@ -116,6 +141,15 @@ function AdminHospitalDetails() {
           {hospital.verificationStatus === 'rejected' && hospital.rejectionReason && (
             <div className="cb-alert admin-error"><strong>Rejection reason:</strong> {hospital.rejectionReason}</div>
           )}
+
+          <AutoVerificationPanel
+            report={hospital.autoVerification}
+            busy={checking}
+            onRerun={() => void runCheckAction(() => rerunHospitalVerification(hospitalId))}
+            onApply={(field: CorrectableField) =>
+              void runCheckAction(() => applyVerificationSuggestion(hospitalId, field))
+            }
+          />
 
           <div className="admin-detail-grid">
             <section className="admin-panel">

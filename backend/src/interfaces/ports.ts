@@ -34,3 +34,10 @@ export interface IOtpService {
   allowPasswordReset(email: string, type: AccountType): Promise<void>;
   consumePasswordReset(email: string, type: AccountType): Promise<void>;
 }
+
+// Ends a user's sessions on every device (logout, password reset, account blocked)
+export interface ISessionManager {
+  endAllSessions(userId: string): Promise<void>;
+  // true if this access token was issued before the user's sessions were ended
+  isTokenRevoked(userId: string, issuedAtMs: number): Promise<boolean>;
+}

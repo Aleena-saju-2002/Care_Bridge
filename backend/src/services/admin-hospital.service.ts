@@ -4,6 +4,8 @@ import { HospitalStatus, HttpStatus } from '../constants/enums';
 import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import HospitalMapper from '../mappers/hospital.mapper';
+import { IHospitalVerifier } from '../interfaces/verification.interface';
+import { ISessionManager } from '../interfaces/ports';
 
 // The document fields an admin is allowed to open
 export const HOSPITAL_DOCUMENT_FIELDS = [
@@ -19,7 +21,11 @@ type HospitalDocumentField = (typeof HOSPITAL_DOCUMENT_FIELDS)[number];
 
 // Admin side of hospital management: list, review, approve, reject, block.
 export default class AdminHospitalService {
-  constructor(private readonly hospitals: IHospitalRepository) {}
+  constructor(
+    private readonly hospitals: IHospitalRepository,
+    private readonly verifier: IHospitalVerifier, // interface, not the class (DIP)
+    private readonly sessions: ISessionManager,
+  ) {}
 
   async list(query: HospitalQuery) {
     const limit = Math.min(Math.max(query.limit, 1), 50); // cap page size
@@ -57,10 +63,22 @@ export default class AdminHospitalService {
     await this.hospitals.updateVerification(hospitalId, HospitalStatus.REJECTED, cleanReason, adminId);
   }
 
-  // A blocked hospital cannot log in, and its refresh token stops working (AuthService.refresh checks isBlocked)
+  // A blocked hospital is logged out at once on every device and cannot log in again
   async setBlocked(hospitalId: string, isBlocked: boolean): Promise<void> {
     const updated = await this.hospitals.setBlocked(hospitalId, isBlocked);
     if (!updated) throw new AppError(MESSAGES.HOSPITAL.NOT_FOUND, HttpStatus.NOT_FOUND);
+    if (isBlocked) await this.sessions.endAllSessions(hospitalId);
+  }
+
+  // Admin pressed "Re-run checks"
+  async rerunVerification(hospitalId: string): Promise<void> {
+    await this.requireHospital(hospitalId);
+    this.verifier.runInBackground(hospitalId);
+  }
+
+  // Admin pressed "Use suggested value"
+  applySuggestion(hospitalId: string, field: string, adminId: string): Promise<void> {
+    return this.verifier.applySuggestion(hospitalId, field, adminId);
   }
 
   // Returns the stored file name of one document. The controller sends the file.

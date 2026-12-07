@@ -57,6 +57,17 @@ export default class AdminHospitalController {
     res.status(HttpStatus.OK).json(successResponse(isBlocked ? MESSAGES.HOSPITAL.BLOCKED : MESSAGES.HOSPITAL.UNBLOCKED));
   };
 
+  rerunVerification = async (req: Request, res: Response): Promise<void> => {
+    await this.service.rerunVerification(String(req.params.hospitalId));
+    res.status(HttpStatus.OK).json(successResponse(MESSAGES.VERIFICATION.STARTED));
+  };
+
+  applySuggestion = async (req: Request, res: Response): Promise<void> => {
+    const field = String(req.body?.field ?? '');
+    await this.service.applySuggestion(String(req.params.hospitalId), field, requireUserId(req));
+    res.status(HttpStatus.OK).json(successResponse(MESSAGES.VERIFICATION.SUGGESTION_APPLIED));
+  };
+
   // Uploaded documents are private, so they are only sent through this admin-only route
   document = async (req: Request, res: Response): Promise<void> => {
     const fileName = await this.service.getDocumentFileName(String(req.params.hospitalId), String(req.params.field));

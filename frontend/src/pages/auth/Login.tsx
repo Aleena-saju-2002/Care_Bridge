@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import axios from 'axios';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { toast } from 'react-toastify';
 import { useAuth } from '../../context/AuthContext';
@@ -26,6 +26,9 @@ const isEmailNotVerified = (error: unknown): boolean =>
 
 function Login() {
   const navigate = useNavigate();
+    const location = useLocation();
+  // The protected page the user tried to open before logging in (set by ProtectedRoute)
+  const from = (location.state as { from?: string } | null)?.from;
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -34,8 +37,7 @@ function Login() {
   const finishLogin = (session: Session) => {
     login(session);
     toast.success('Login successful.');
-    navigate(homeForRole(session.user.role), { replace: true });
-  };
+    navigate(from ?? homeForRole(session.user.role), { replace: true });  };
 
   // Account exists but the email was never verified: send a new OTP and open the OTP page
   const goToVerifyEmail = async (cleanEmail: string) => {

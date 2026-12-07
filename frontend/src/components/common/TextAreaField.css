@@ -1,0 +1,18 @@
+.cb-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cb-textarea::placeholder { color: var(--color-subtle); }
+.cb-textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-ring); }
+.cb-textarea[aria-invalid='true'] { border-color: var(--color-danger); }
+.cb-field-hint { color: var(--color-muted); font-size: 12px; }

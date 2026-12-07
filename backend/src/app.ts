@@ -10,6 +10,10 @@ import createAuthRoutes from './routes/auth.routes';
 import createUserRoutes from './routes/user.routes';
 import createHospitalRoutes from './routes/hospital.routes';
 import createAdminRoutes from './routes/admin.routes';
+import createMedicalRequestRoutes from './routes/medical-request.routes';
+import createHospitalMedicalRequestRoutes from './routes/hospital-medical-request.routes';
+import createAdminMedicalRequestRoutes from './routes/admin-medical-request.routes';
+import createCampaignRoutes from './routes/campaign.routes';
 
 export default function createApp(c: Container): Application {
   const app = express();
@@ -28,6 +32,11 @@ export default function createApp(c: Container): Application {
   app.use('/api/auth', createAuthRoutes(c.authController));
   app.use('/api/users', createUserRoutes(c.userController));
   app.use('/api/hospitals', createHospitalRoutes(c.hospitalController, c.authenticate));
+  app.use('/api/medical-requests', createMedicalRequestRoutes(c.medicalRequestController, c.authenticate));
+  app.use('/api/hospital/medical-requests', createHospitalMedicalRequestRoutes(c.hospitalMedicalRequestController, c.authenticate));
+  app.use('/api/campaigns', createCampaignRoutes(c.campaignController, c.authenticate));
+  // before '/api/admin', so the admin routes below do not run the auth check twice
+  app.use('/api/admin/medical-requests', createAdminMedicalRequestRoutes(c.adminMedicalRequestController, c.authenticate));
   app.use('/api/admin', createAdminRoutes(c.adminController, c.adminHospitalController, c.authenticate));
 
   app.use(notFoundMiddleware);

@@ -20,6 +20,9 @@ function AdminSidebar() {
         <NavLink to={ROUTES.ADMIN_HOSPITALS} className={navClass}>
           <span className="admin-nav-icon">🏥</span> Manage hospitals
         </NavLink>
+        <NavLink to={ROUTES.ADMIN_MEDICAL_REQUESTS} className={navClass}>
+          <span className="admin-nav-icon">🩺</span> Patient management
+        </NavLink>
       </nav>
 
       <div className="admin-sidebar-bottom">

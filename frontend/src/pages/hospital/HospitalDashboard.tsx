@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getHospitalStatus } from '../../services/hospital.service';
 import type { HospitalStatus } from '../../services/hospital.service';
 import { getErrorMessage } from '../../utils/getErrorMessage';
-import { ROUTES } from '../../constants/routes';
-import Button from '../../components/common/Button';
+import HospitalLayout from '../../components/hospital/HospitalLayout';
+import HospitalRequestsOverview from './HospitalRequestsOverview';
 import './HospitalDashboard.css';
 
 function HospitalDashboard() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [details, setDetails] = useState<HospitalStatus | null>(null);
   const [error, setError] = useState('');
@@ -35,26 +33,11 @@ function HospitalDashboard() {
     };
   }, []);
 
-  const handleLogout = async () => {
-    await logout();
-    navigate(ROUTES.LOGIN, { replace: true });
-  };
-
   const hospital = details?.hospital;
 
   return (
-    <main className="hd-page">
+    <HospitalLayout>
       <section className="hd-card">
-        <div className="hd-top">
-          <div>
-            <h1>CareBridge</h1>
-            <p>Hospital dashboard</p>
-          </div>
-          <Button variant="secondary" size="sm" onClick={() => void handleLogout()}>
-            Logout
-          </Button>
-        </div>
-
         <h2 className="hd-welcome">
           Welcome, {hospital?.hospitalName || user?.hospitalName || 'Hospital'}
         </h2>
@@ -80,6 +63,12 @@ function HospitalDashboard() {
               )}
             </div>
 
+            {details.isBlocked && (
+              <div className="cb-alert hd-blocked">Your hospital account is blocked. Please contact CareBridge support.</div>
+            )}
+
+            {details.verificationStatus === 'approved' && !details.isBlocked && <HospitalRequestsOverview />}
+
             <div className="hd-info">
               <h3>Hospital information</h3>
               <p className="hd-info-row">
@@ -94,16 +83,10 @@ function HospitalDashboard() {
                 {details.isEmailVerified ? 'Yes' : 'No'}
               </p>
             </div>
-
-            {details.verificationStatus === 'approved' && (
-              <p className="hd-approved-note">
-                Your hospital is approved. You can now access features provided for approved hospitals.
-              </p>
-            )}
           </>
         )}
       </section>
-    </main>
+    </HospitalLayout>
   );
 }
 

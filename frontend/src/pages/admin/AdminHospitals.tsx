@@ -4,7 +4,7 @@ import AdminLayout from '../../components/admin/AdminLayout';
 import Button from '../../components/common/Button';
 import { useFetch } from '../../hooks/useFetch';
 import { adminHospitalDetailsPath } from '../../constants/routes';
-import { STATUS_BADGE } from '../../constants/hospitalStatus';
+import { scoreBadge, STATUS_BADGE } from '../../constants/hospitalStatus';
 import { getAdminHospitals, getHospitalStats } from '../../services/admin.service';
 import type { HospitalStatus } from '../../services/admin.service';
 import './AdminHospitals.css';
@@ -120,6 +120,7 @@ function AdminHospitals() {
                   <th>Email</th>
                   <th>Email verified</th>
                   <th>Status</th>
+                  <th>Auto check</th>
                   <th>Registered</th>
                   <th>Action</th>
                 </tr>
@@ -142,6 +143,15 @@ function AdminHospitals() {
                         <span className={`cb-badge ${STATUS_BADGE[hospital.status]}`}>{hospital.status}</span>
                         {hospital.isBlocked && <span className="cb-badge cb-badge--danger">blocked</span>}
                       </div>
+                    </td>
+                    <td>
+                      {hospital.verificationScore == null ? (
+                        <small className="admin-muted">Not checked</small>
+                      ) : (
+                        <span className={`cb-badge ${scoreBadge(hospital.verificationScore)}`}>
+                          {hospital.verificationScore}/100
+                        </span>
+                      )}
                     </td>
                     <td>{formatDate(hospital.createdAt)}</td>
                     <td>
