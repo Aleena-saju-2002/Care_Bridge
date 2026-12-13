@@ -4,7 +4,7 @@ import { getHospitalStatus } from '../../services/hospital.service';
 import type { HospitalStatus } from '../../services/hospital.service';
 import { getErrorMessage } from '../../utils/getErrorMessage';
 import HospitalLayout from '../../components/hospital/HospitalLayout';
-import HospitalRequestsOverview from './HospitalRequestsOverview';
+import HospitalRequestsOverview from './HospitalRequestsOverview'
 import './HospitalDashboard.css';
 
 function HospitalDashboard() {

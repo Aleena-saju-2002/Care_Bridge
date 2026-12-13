@@ -1,9 +1,11 @@
+import { injectable } from 'tsyringe';
 import { Types } from "mongoose";
 import IUser from "../interfaces/models/user.interface";
 import IAdminRepository, { IUserStats } from "../interfaces/repositories/admin.repository.interface";
 import UserModel from "../models/user.model";
 import BaseRepository from "./base.repository";
 
+@injectable()
 class AdminRepository
   extends BaseRepository<IUser>
   implements IAdminRepository

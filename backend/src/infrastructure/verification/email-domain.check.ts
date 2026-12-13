@@ -1,3 +1,4 @@
+import { injectable } from 'tsyringe';
 import { Resolver } from 'dns/promises';
 import { CheckResult, PublicHospitalData } from '../../interfaces/verification.interface';
 import BaseVerificationCheck from './base.check';
@@ -17,11 +18,12 @@ const hostOf = (website?: string): string => {
 };
 
 // Checks: can the email domain receive mail, and is it the hospital's own domain?
+@injectable()
 export default class EmailDomainCheck extends BaseVerificationCheck {
   readonly key = 'email' as const;
   readonly label = 'Email domain';
 
-  private readonly resolver = new Resolver({ timeout: 4000, tries: 2 });
+  private readonly _resolver = new Resolver({ timeout: 4000, tries: 2 });
 
   protected async check(data: PublicHospitalData): Promise<CheckResult> {
     const domain = data.email.split('@')[1]?.toLowerCase() ?? '';
@@ -31,7 +33,7 @@ export default class EmailDomainCheck extends BaseVerificationCheck {
       return this.result('warning', domain, 'Free email provider', 'Not an official hospital email address.');
     }
 
-    const mx = await this.resolver.resolveMx(domain).catch((error: NodeJS.ErrnoException) => {
+    const mx = await this._resolver.resolveMx(domain).catch((error: NodeJS.ErrnoException) => {
       if (error.code === 'ENOTFOUND' || error.code === 'ENODATA') return [];
       throw error; // DNS timeout -> "error", not the hospital's fault
     });

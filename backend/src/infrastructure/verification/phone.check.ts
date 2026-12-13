@@ -1,3 +1,5 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../../di/tokens';
 import IHospitalRepository from '../../interfaces/repositories/hospital.repository.interface';
 import { CheckResult, PublicHospitalData } from '../../interfaces/verification.interface';
 import BaseVerificationCheck from './base.check';
@@ -12,11 +14,12 @@ export const lastTenDigits = (phone: string): string => {
 
 // Checks: is it a valid Indian number, and is no other hospital using it?
 // (no outside call: the duplicate search is in our own database)
+@injectable()
 export default class PhoneCheck extends BaseVerificationCheck {
   readonly key = 'phone' as const;
   readonly label = 'Hospital phone';
 
-  constructor(private readonly hospitals: IHospitalRepository) {
+  constructor(@inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository) {
     super();
   }
 
@@ -28,7 +31,7 @@ export default class PhoneCheck extends BaseVerificationCheck {
     }
     const type = /^[6-9]/.test(digits) ? 'Mobile' : 'Landline';
 
-    const other = await this.hospitals.findOtherByPhone(digits, data.id);
+    const other = await this._hospitals.findOtherByPhone(digits, data.id);
     if (other) {
       return this.result('warning', data.phone, `${type}, also used by ${other.hospitalName}`, 'Another hospital uses this phone number.');
     }

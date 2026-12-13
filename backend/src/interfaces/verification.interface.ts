@@ -63,3 +63,18 @@ export interface IHospitalVerifier {
   runInBackground(hospitalId: string): void;
   applySuggestion(hospitalId: string, field: string, adminId: string): Promise<void>;
 }
+
+
+// One place found on a map service
+export interface PlaceResult {
+  name: string;
+  displayName: string;
+  postcode: string;
+  district: string;
+  state: string;
+}
+
+// Search places by name (OpenStreetMap today). The name check only knows this interface.
+export interface IPlaceSearch {
+  search(query: string): Promise<PlaceResult[]>;
+}

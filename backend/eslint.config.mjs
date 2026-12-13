@@ -1,16 +1,22 @@
-
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
+// Layer rules: services and controllers may only depend on interfaces (DIP).
 const layerRules = {
   paths: [
     { name: 'bcryptjs', message: 'Use IPasswordHasher.' },
     { name: 'jsonwebtoken', message: 'Use ITokenService.' },
     { name: 'redis', message: 'Use IKeyValueStore.' },
     { name: 'nodemailer', message: 'Use IEmailService.' },
+    { name: 'winston', message: 'Use ILogger (inject TOKENS.Logger).' },
     {
       name: 'mongoose',
       message: 'No database code in services or controllers. Use a repository.',
+    },
+    {
+      name: 'tsyringe',
+      importNames: ['container'],
+      message: 'Do not pull objects out of the container here. Ask for them in the constructor with @inject.',
     },
   ],
   patterns: [
@@ -26,39 +32,54 @@ const layerRules = {
       group: ['**/infrastructure/*', '**/config/redis'],
       message: 'Depend on an interface from interfaces/ports.',
     },
+    {
+      group: ['**/utils/logger'],
+      message: 'Use ILogger (inject TOKENS.Logger).',
+    },
   ],
 };
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**'],
+    ignores: ['dist/**', 'node_modules/**', 'logs/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
 
-      '@typescript-eslint/no-unused-vars': [
+      // private and protected class members start with "_" (e.g. this._userRepository)
+      '@typescript-eslint/naming-convention': [
         'error',
         {
-          argsIgnorePattern: '^_',
+          selector: ['classProperty', 'parameterProperty'],
+          modifiers: ['private'],
+          format: ['camelCase'],
+          leadingUnderscore: 'require',
         },
+        {
+          selector: ['classProperty', 'parameterProperty'],
+          modifiers: ['protected'],
+          format: ['camelCase'],
+          leadingUnderscore: 'require',
+        },
+        { selector: 'class', format: ['PascalCase'] },
+        { selector: 'interface', format: ['PascalCase'] },
       ],
 
-      'no-console': 'warn',
+      'no-console': 'error', // use the logger
+      eqeqeq: ['error', 'always', { null: 'ignore' }], // x == null is allowed (null or undefined)
+      'prefer-const': 'error',
+      'no-var': 'error',
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
     },
   },
-{
-  files: ['src/services/**/*.ts', 'src/controllers/**/*.ts'],
-  rules: {
-    'no-restricted-imports': ['error', layerRules],
+  {
+    files: ['src/services/**/*.ts', 'src/controllers/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', layerRules],
+    },
   },
-},
-{
-  files: ['src/services/email.service.ts'],
-  rules: {
-    'no-restricted-imports': 'off',
-  },
-},
 );

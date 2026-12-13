@@ -3,10 +3,10 @@ import { IEmailService } from '../interfaces/ports';
 import { AccountType, OtpPurpose } from '../constants/enums';
 
 export default class NodemailerEmailService implements IEmailService {
-  private readonly transporter: Transporter;
+  private readonly _transporter: Transporter;
 
-  constructor(private readonly user: string, pass: string) {
-    this.transporter = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
+  constructor(private readonly _user: string, pass: string) {
+    this._transporter = nodemailer.createTransport({ service: 'gmail', auth: { user: _user, pass } });
   }
 
   async sendOtp(to: string, otp: string, purpose: OtpPurpose, type: AccountType, expiryMinutes: number): Promise<void> {
@@ -16,8 +16,8 @@ export default class NodemailerEmailService implements IEmailService {
         ? `CareBridge ${who}Email Verification`
         : `CareBridge ${who}Password Reset`;
 
-    await this.transporter.sendMail({
-      from: `"CareBridge" <${this.user}>`,
+    await this._transporter.sendMail({
+      from: `"CareBridge" <${this._user}>`,
       to,
       subject,
       text: `Your CareBridge OTP is ${otp}. It expires in ${expiryMinutes} minutes. Never share this code.`,

@@ -1,4 +1,8 @@
-import api from "./api";
+import api, { openPrivateFile } from "./api";
+import { API_ENDPOINTS } from "../constants/apiEndpoints";
+import type { DataResponse, MessageResponse, PagedResponse } from "../types/api";
+
+const { REVIEW, REVIEW_BASE } = API_ENDPOINTS;
 
 // API calls for reviewing patients' medical requests.
 // The hospital and the admin use the same calls on different URLs (see the two objects at the bottom).
@@ -68,18 +72,7 @@ export interface ReviewStats {
   rejected: number;
 }
 
-export interface ReviewPage {
-  data: ReviewListItem[];
-  pagination: { page: number; limit: number; total: number; totalPages: number };
-}
-
-interface ApiData<T> {
-  message: string;
-  data: T;
-}
-interface MessageResponse {
-  message: string;
-}
+export type ReviewPage = PagedResponse<ReviewListItem>;
 
 // Everything a review screen needs. The hospital and the admin each get one (same shape, other URL).
 export interface ReviewApi {
@@ -93,38 +86,23 @@ export interface ReviewApi {
 
 const createReviewApi = (base: string): ReviewApi => ({
   list: async (page, limit, search, status) =>
-    (await api.get<ReviewPage>(base, { params: { page, limit, search, status } })).data,
+    (await api.get<ReviewPage>(REVIEW.LIST(base), { params: { page, limit, search, status } })).data,
 
-  stats: async () => (await api.get<ApiData<ReviewStats>>(`${base}/stats`)).data.data,
+  stats: async () => (await api.get<DataResponse<ReviewStats>>(REVIEW.STATS(base))).data.data,
 
-  get: async (requestId) => (await api.get<ApiData<ReviewDetail>>(`${base}/${requestId}`)).data.data,
+  get: async (requestId) => (await api.get<DataResponse<ReviewDetail>>(REVIEW.ONE(base, requestId))).data.data,
 
   approve: async (requestId, note = "") =>
-    (await api.patch<MessageResponse>(`${base}/${requestId}/approve`, { note })).data,
+    (await api.patch<MessageResponse>(REVIEW.APPROVE(base, requestId), { note })).data,
 
   reject: async (requestId, reason) =>
-    (await api.patch<MessageResponse>(`${base}/${requestId}/reject`, { reason })).data,
+    (await api.patch<MessageResponse>(REVIEW.REJECT(base, requestId), { reason })).data,
 
-  /**
-   * Documents are private, so they are downloaded through axios (which adds the token)
-   * and shown in a new tab.
-   */
-  openDocument: async (requestId, field) => {
-    const tab = window.open("", "_blank"); // open first: browsers block pop-ups opened after an await
-    try {
-      const response = await api.get<Blob>(`${base}/${requestId}/documents/${field}`, { responseType: "blob" });
-      const url = URL.createObjectURL(response.data);
-      if (tab) tab.location.href = url;
-      else window.location.href = url;
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } catch (error) {
-      tab?.close();
-      throw error;
-    }
-  },
+  // Private document: downloaded with the token, then shown in a new tab
+  openDocument: (requestId, field) => openPrivateFile(REVIEW.DOCUMENT(base, requestId, field)),
 });
 
 // Hospital: only the requests sent to the logged-in hospital
-export const hospitalReviewApi = createReviewApi("/hospital/medical-requests");
+export const hospitalReviewApi = createReviewApi(REVIEW_BASE.HOSPITAL);
 // Admin: every request from every hospital
-export const adminReviewApi = createReviewApi("/admin/medical-requests");
+export const adminReviewApi = createReviewApi(REVIEW_BASE.ADMIN);

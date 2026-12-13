@@ -1,3 +1,4 @@
+import { injectable } from 'tsyringe';
 import { Types } from 'mongoose';
 import HospitalModel from '../models/hospital.model';
 import IHospital from '../interfaces/models/hospital.interface';
@@ -20,6 +21,7 @@ interface HospitalFilter {
   $or?: Array<{ hospitalName: RegExp } | { representativeEmail: RegExp } | { registrationNumber: RegExp }>;
 }
 
+@injectable()
 export default class HospitalRepository implements IHospitalRepository {
   async create(data: Partial<IHospital>): Promise<IHospital> {
     const hospital = await HospitalModel.create(data);

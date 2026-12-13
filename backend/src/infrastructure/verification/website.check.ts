@@ -1,3 +1,4 @@
+import { injectable } from 'tsyringe';
 import { CheckResult, PublicHospitalData } from '../../interfaces/verification.interface';
 import { wordCoverage } from '../../utils/text-match';
 import BaseVerificationCheck from './base.check';
@@ -16,6 +17,7 @@ const pageNames = (html: string): string => {
 };
 
 // Checks: does the website open, and does it show the hospital's name?
+@injectable()
 export default class WebsiteCheck extends BaseVerificationCheck {
   readonly key = 'website' as const;
   readonly label = 'Website';

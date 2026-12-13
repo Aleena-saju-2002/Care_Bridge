@@ -1,3 +1,6 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
+import { IAdminHospitalService } from '../interfaces/services.interface';
 import IHospitalRepository, { HospitalQuery } from '../interfaces/repositories/hospital.repository.interface';
 import IHospital from '../interfaces/models/hospital.interface';
 import { HospitalStatus, HttpStatus } from '../constants/enums';
@@ -20,21 +23,22 @@ export const HOSPITAL_DOCUMENT_FIELDS = [
 type HospitalDocumentField = (typeof HOSPITAL_DOCUMENT_FIELDS)[number];
 
 // Admin side of hospital management: list, review, approve, reject, block.
-export default class AdminHospitalService {
+@injectable()
+export default class AdminHospitalService implements IAdminHospitalService {
   constructor(
-    private readonly hospitals: IHospitalRepository,
-    private readonly verifier: IHospitalVerifier, // interface, not the class (DIP)
-    private readonly sessions: ISessionManager,
+    @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
+    @inject(TOKENS.HospitalVerifier) private readonly _verifier: IHospitalVerifier, // interface, not the class (DIP)
+    @inject(TOKENS.SessionManager) private readonly _sessions: ISessionManager,
   ) {}
 
   async list(query: HospitalQuery) {
     const limit = Math.min(Math.max(query.limit, 1), 50); // cap page size
     const page = Math.max(query.page, 1);
-    return this.hospitals.findPage({ ...query, page, limit, search: query.search?.trim() });
+    return this._hospitals.findPage({ ...query, page, limit, search: query.search?.trim() });
   }
 
   getStats() {
-    return this.hospitals.getStats();
+    return this._hospitals.getStats();
   }
 
   async getDetails(hospitalId: string) {
@@ -49,7 +53,7 @@ export default class AdminHospitalService {
     if (hospital.verificationStatus === HospitalStatus.APPROVED) {
       throw new AppError(MESSAGES.HOSPITAL.ALREADY_APPROVED, HttpStatus.CONFLICT);
     }
-    await this.hospitals.updateVerification(hospitalId, HospitalStatus.APPROVED, '', adminId);
+    await this._hospitals.updateVerification(hospitalId, HospitalStatus.APPROVED, '', adminId);
   }
 
   async reject(hospitalId: string, reason: string, adminId: string): Promise<void> {
@@ -60,25 +64,25 @@ export default class AdminHospitalService {
     if (hospital.verificationStatus === HospitalStatus.REJECTED) {
       throw new AppError(MESSAGES.HOSPITAL.ALREADY_REJECTED, HttpStatus.CONFLICT);
     }
-    await this.hospitals.updateVerification(hospitalId, HospitalStatus.REJECTED, cleanReason, adminId);
+    await this._hospitals.updateVerification(hospitalId, HospitalStatus.REJECTED, cleanReason, adminId);
   }
 
   // A blocked hospital is logged out at once on every device and cannot log in again
   async setBlocked(hospitalId: string, isBlocked: boolean): Promise<void> {
-    const updated = await this.hospitals.setBlocked(hospitalId, isBlocked);
+    const updated = await this._hospitals.setBlocked(hospitalId, isBlocked);
     if (!updated) throw new AppError(MESSAGES.HOSPITAL.NOT_FOUND, HttpStatus.NOT_FOUND);
-    if (isBlocked) await this.sessions.endAllSessions(hospitalId);
+    if (isBlocked) await this._sessions.endAllSessions(hospitalId);
   }
 
   // Admin pressed "Re-run checks"
   async rerunVerification(hospitalId: string): Promise<void> {
     await this.requireHospital(hospitalId);
-    this.verifier.runInBackground(hospitalId);
+    this._verifier.runInBackground(hospitalId);
   }
 
   // Admin pressed "Use suggested value"
   applySuggestion(hospitalId: string, field: string, adminId: string): Promise<void> {
-    return this.verifier.applySuggestion(hospitalId, field, adminId);
+    return this._verifier.applySuggestion(hospitalId, field, adminId);
   }
 
   // Returns the stored file name of one document. The controller sends the file.
@@ -93,7 +97,7 @@ export default class AdminHospitalService {
   }
 
   private async requireHospital(hospitalId: string): Promise<IHospital> {
-    const hospital = await this.hospitals.findById(hospitalId);
+    const hospital = await this._hospitals.findById(hospitalId);
     if (!hospital) throw new AppError(MESSAGES.HOSPITAL.NOT_FOUND, HttpStatus.NOT_FOUND);
     return hospital;
   }

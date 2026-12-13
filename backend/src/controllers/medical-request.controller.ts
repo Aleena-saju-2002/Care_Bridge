@@ -1,15 +1,17 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
 import { Request, Response } from 'express';
-import MedicalRequestService from '../services/medical-request.service';
-import { HttpStatus } from '../constants/enums';
+import { IMedicalRequestService } from '../interfaces/services.interface';
 import { MESSAGES } from '../constants/messages';
 import { removeUploadedFiles } from '../middleware/medical-upload.middleware';
-import { successResponse } from '../utils/response';
+import { ResponseHandler } from '../utils/response';
 import { requireUserId } from '../utils/validate';
 
 type UploadedFiles = Record<string, Express.Multer.File[]> | undefined;
 
+@injectable()
 export default class MedicalRequestController {
-  constructor(private readonly service: MedicalRequestService) {}
+  constructor(@inject(TOKENS.MedicalRequestService) private readonly _service: IMedicalRequestService) {}
 
   // Multer files -> { fieldName: storedFileName }, so the service does not know about Multer
   private toFileMap(files: UploadedFiles): Record<string, string> {
@@ -23,8 +25,8 @@ export default class MedicalRequestController {
   create = async (req: Request, res: Response): Promise<void> => {
     const files = req.files as UploadedFiles;
     try {
-      const request = await this.service.create(requireUserId(req), req.body, this.toFileMap(files));
-      res.status(HttpStatus.CREATED).json(successResponse(MESSAGES.MEDICAL_REQUEST.SUBMITTED, request));
+      const request = await this._service.create(requireUserId(req), req.body, this.toFileMap(files));
+      ResponseHandler.created(res, MESSAGES.MEDICAL_REQUEST.SUBMITTED, request);
     } catch (error) {
       await removeUploadedFiles(files); // validation failed: do not keep the uploaded files
       throw error;
@@ -32,12 +34,12 @@ export default class MedicalRequestController {
   };
 
   listMine = async (req: Request, res: Response): Promise<void> => {
-    const requests = await this.service.listMine(requireUserId(req));
-    res.status(HttpStatus.OK).json(successResponse(MESSAGES.MEDICAL_REQUEST.LIST_FETCHED, requests));
+    const requests = await this._service.listMine(requireUserId(req));
+    ResponseHandler.success(res, MESSAGES.MEDICAL_REQUEST.LIST_FETCHED, requests);
   };
 
   getMine = async (req: Request, res: Response): Promise<void> => {
-    const request = await this.service.getMine(requireUserId(req), String(req.params.requestId));
-    res.status(HttpStatus.OK).json(successResponse(MESSAGES.MEDICAL_REQUEST.DETAILS_FETCHED, request));
+    const request = await this._service.getMine(requireUserId(req), String(req.params.requestId));
+    ResponseHandler.success(res, MESSAGES.MEDICAL_REQUEST.DETAILS_FETCHED, request);
   };
 }

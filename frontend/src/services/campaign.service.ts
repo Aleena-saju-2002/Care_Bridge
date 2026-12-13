@@ -1,4 +1,8 @@
 import api from "./api";
+import { API_ENDPOINTS } from "../constants/apiEndpoints";
+import type { DataResponse, PagedResponse } from "../types/api";
+
+const { CAMPAIGNS } = API_ENDPOINTS;
 
 // An approved patient, as every logged-in user sees it (no contact details or documents)
 export interface Campaign {
@@ -16,17 +20,14 @@ export interface Campaign {
   hasPhoto: boolean;
 }
 
-export interface CampaignPage {
-  data: Campaign[];
-  pagination: { page: number; limit: number; total: number; totalPages: number };
-}
+export type CampaignPage = PagedResponse<Campaign>;
 
 export const getCampaigns = async (page = 1, limit = 12, search = ""): Promise<CampaignPage> =>
-  (await api.get<CampaignPage>("/campaigns", { params: { page, limit, search } })).data;
+  (await api.get<CampaignPage>(CAMPAIGNS.LIST, { params: { page, limit, search } })).data;
 
 export const getCampaign = async (campaignId: string): Promise<Campaign> =>
-  (await api.get<{ data: Campaign }>(`/campaigns/${campaignId}`)).data.data;
+  (await api.get<DataResponse<Campaign>>(CAMPAIGNS.ONE(campaignId))).data.data;
 
 // The photo needs the login token, so it is downloaded as a file (an <img src> cannot send the token)
 export const getCampaignPhoto = async (campaignId: string): Promise<Blob> =>
-  (await api.get<Blob>(`/campaigns/${campaignId}/photo`, { responseType: "blob" })).data;
+  (await api.get<Blob>(CAMPAIGNS.PHOTO(campaignId), { responseType: "blob" })).data;

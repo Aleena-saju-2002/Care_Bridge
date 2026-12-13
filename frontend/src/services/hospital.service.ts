@@ -1,4 +1,8 @@
 import api from "./api";
+import { API_ENDPOINTS } from "../constants/apiEndpoints";
+import type { DataResponse, PagedResponse } from "../types/api";
+
+const { HOSPITALS } = API_ENDPOINTS;
 
 // Hospital API calls for the hospital itself and for users. Admin calls are in admin.service.ts.
 
@@ -30,16 +34,13 @@ export interface VerifiedHospital {
   pincode: string;
 }
 
-export interface VerifiedHospitalsResponse {
-  data: VerifiedHospital[];
-  pagination: { page: number; limit: number; total: number; totalPages: number };
-}
+export type VerifiedHospitalsResponse = PagedResponse<VerifiedHospital>;
 
 export const getVerifiedHospitals = async (page = 1, limit = 12, search = ""): Promise<VerifiedHospitalsResponse> =>
-  (await api.get<VerifiedHospitalsResponse>("/hospitals", { params: { page, limit, search } })).data;
+  (await api.get<VerifiedHospitalsResponse>(HOSPITALS.LIST, { params: { page, limit, search } })).data;
 
-export const registerHospital = (formData: FormData) =>
-  api.post("/hospitals/register", formData);
+// Text fields + document files in one multipart request
+export const registerHospital = (formData: FormData) => api.post(HOSPITALS.REGISTER, formData);
 
 export const getHospitalStatus = async (): Promise<HospitalStatus> =>
-  (await api.get("/hospitals/me/status")).data.data;
+  (await api.get<DataResponse<HospitalStatus>>(HOSPITALS.MY_STATUS)).data.data;

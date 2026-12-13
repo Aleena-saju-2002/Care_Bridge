@@ -1,4 +1,8 @@
-import api from "./api";
+import api, { openPrivateFile } from "./api";
+import { API_ENDPOINTS } from "../constants/apiEndpoints";
+import type { DataResponse, MessageResponse, PagedResponse } from "../types/api";
+
+const { ADMIN } = API_ENDPOINTS;
 
 // ---------- Types ----------
 
@@ -11,20 +15,6 @@ export interface AdminUser {
   isVerified: boolean;
 }
 
-export interface Pagination {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
-}
-
-export interface PagedResponse<T> {
-  success: boolean;
-  message: string;
-  data: T[];
-  pagination: Pagination;
-}
-
 export type UsersResponse = PagedResponse<AdminUser>;
 
 export interface UserStats {
@@ -33,10 +23,6 @@ export interface UserStats {
   active: number;
 }
 
-export interface MessageResponse {
-  success: boolean;
-  message: string;
-}
 export type BlockResponse = MessageResponse;
 
 export type HospitalStatus = "pending" | "approved" | "rejected";
@@ -121,20 +107,14 @@ export interface HospitalDetails {
 
 // ---------- Users ----------
 
-export const getAdminUsers = async (page = 1, limit = 10, search = ""): Promise<UsersResponse> => {
-  const response = await api.get<UsersResponse>("/admin/users", { params: { page, limit, search } });
-  return response.data;
-};
+export const getAdminUsers = async (page = 1, limit = 10, search = ""): Promise<UsersResponse> =>
+  (await api.get<UsersResponse>(ADMIN.USERS, { params: { page, limit, search } })).data;
 
-export const getAdminStats = async (): Promise<UserStats> => {
-  const response = await api.get<{ success: boolean; message: string; data: UserStats }>("/admin/stats");
-  return response.data.data;
-};
+export const getAdminStats = async (): Promise<UserStats> =>
+  (await api.get<DataResponse<UserStats>>(ADMIN.STATS)).data.data;
 
-export const updateUserBlockStatus = async (userId: string, isBlocked: boolean): Promise<BlockResponse> => {
-  const response = await api.patch<BlockResponse>(`/admin/users/${userId}/block`, { isBlocked });
-  return response.data;
-};
+export const updateUserBlockStatus = async (userId: string, isBlocked: boolean): Promise<BlockResponse> =>
+  (await api.patch<BlockResponse>(ADMIN.USER_BLOCK(userId), { isBlocked })).data;
 
 // ---------- Hospitals ----------
 
@@ -143,57 +123,33 @@ export const getAdminHospitals = async (
   limit = 10,
   search = "",
   status?: HospitalStatus
-): Promise<PagedResponse<HospitalListItem>> => {
-  const response = await api.get<PagedResponse<HospitalListItem>>("/admin/hospitals", {
-    params: { page, limit, search, status },
-  });
-  return response.data;
-};
+): Promise<PagedResponse<HospitalListItem>> =>
+  (await api.get<PagedResponse<HospitalListItem>>(ADMIN.HOSPITALS, { params: { page, limit, search, status } })).data;
 
-export const getHospitalStats = async (): Promise<HospitalStats> => {
-  const response = await api.get<{ data: HospitalStats }>("/admin/hospitals/stats");
-  return response.data.data;
-};
+export const getHospitalStats = async (): Promise<HospitalStats> =>
+  (await api.get<DataResponse<HospitalStats>>(ADMIN.HOSPITAL_STATS)).data.data;
 
-export const getHospitalDetails = async (hospitalId: string): Promise<HospitalDetails> => {
-  const response = await api.get<{ data: HospitalDetails }>(`/admin/hospitals/${hospitalId}`);
-  return response.data.data;
-};
+export const getHospitalDetails = async (hospitalId: string): Promise<HospitalDetails> =>
+  (await api.get<DataResponse<HospitalDetails>>(ADMIN.HOSPITAL(hospitalId))).data.data;
 
 export const approveHospital = async (hospitalId: string): Promise<MessageResponse> =>
-  (await api.patch<MessageResponse>(`/admin/hospitals/${hospitalId}/approve`)).data;
+  (await api.patch<MessageResponse>(ADMIN.HOSPITAL_APPROVE(hospitalId))).data;
 
 export const rejectHospital = async (hospitalId: string, rejectionReason: string): Promise<MessageResponse> =>
-  (await api.patch<MessageResponse>(`/admin/hospitals/${hospitalId}/reject`, { rejectionReason })).data;
+  (await api.patch<MessageResponse>(ADMIN.HOSPITAL_REJECT(hospitalId), { rejectionReason })).data;
 
 export const setHospitalBlocked = async (hospitalId: string, isBlocked: boolean): Promise<MessageResponse> =>
-  (await api.patch<MessageResponse>(`/admin/hospitals/${hospitalId}/block`, { isBlocked })).data;
+  (await api.patch<MessageResponse>(ADMIN.HOSPITAL_BLOCK(hospitalId), { isBlocked })).data;
 
 export const rerunHospitalVerification = async (hospitalId: string): Promise<MessageResponse> =>
-  (await api.post<MessageResponse>(`/admin/hospitals/${hospitalId}/verification/rerun`)).data;
+  (await api.post<MessageResponse>(ADMIN.HOSPITAL_VERIFICATION_RERUN(hospitalId))).data;
 
 export const applyVerificationSuggestion = async (
   hospitalId: string,
   field: CorrectableField
 ): Promise<MessageResponse> =>
-  (await api.patch<MessageResponse>(`/admin/hospitals/${hospitalId}/verification/apply`, { field })).data;
+  (await api.patch<MessageResponse>(ADMIN.HOSPITAL_VERIFICATION_APPLY(hospitalId), { field })).data;
 
-/**
- * Documents are private, so a normal <a href> cannot open them (it would not send the token).
- * We download the file through axios (the interceptor adds the token) and show it in a new tab.
- */
-export const openHospitalDocument = async (hospitalId: string, field: string): Promise<void> => {
-  const tab = window.open("", "_blank"); // open first: browsers block pop-ups opened after an await
-  try {
-    const response = await api.get<Blob>(`/admin/hospitals/${hospitalId}/documents/${field}`, {
-      responseType: "blob",
-    });
-    const url = URL.createObjectURL(response.data);
-    if (tab) tab.location.href = url;
-    else window.location.href = url;
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  } catch (error) {
-    tab?.close();
-    throw error;
-  }
-};
+// Private document: downloaded with the token, then shown in a new tab
+export const openHospitalDocument = (hospitalId: string, field: string): Promise<void> =>
+  openPrivateFile(ADMIN.HOSPITAL_DOCUMENT(hospitalId, field));

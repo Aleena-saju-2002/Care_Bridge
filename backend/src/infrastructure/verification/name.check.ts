@@ -1,20 +1,22 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../../di/tokens';
 import IHospitalRepository from '../../interfaces/repositories/hospital.repository.interface';
-import { CheckResult, PublicHospitalData } from '../../interfaces/verification.interface';
+import { CheckResult, IPlaceSearch, PlaceResult, PublicHospitalData } from '../../interfaces/verification.interface';
 import { samePlace, wordCoverage } from '../../utils/text-match';
 import BaseVerificationCheck from './base.check';
-import NominatimClient, { PlaceResult } from './nominatim.client';
 
 // Checks the hospital NAME in two places:
 //  1. our own database: is another hospital already registered with this name?
 //  2. OpenStreetMap: is there a place with this name at this pincode / district?
 // The name is never auto-corrected (it is a legal name), so there is no suggestion.
+@injectable()
 export default class NameCheck extends BaseVerificationCheck {
   readonly key = 'name' as const;
   readonly label = 'Hospital name';
 
   constructor(
-    private readonly hospitals: IHospitalRepository,
-    private readonly places: NominatimClient,
+    @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
+    @inject(TOKENS.PlaceSearch) private readonly _places: IPlaceSearch, // interface, not the OpenStreetMap class (DIP)
   ) {
     super();
   }
@@ -22,15 +24,15 @@ export default class NameCheck extends BaseVerificationCheck {
   protected async check(data: PublicHospitalData): Promise<CheckResult> {
     const entered = `${data.hospitalName}, ${data.pincode}`;
 
-    const duplicate = await this.hospitals.findOtherByName(data.hospitalName, data.id);
+    const duplicate = await this._hospitals.findOtherByName(data.hospitalName, data.id);
     if (duplicate) {
       return this.result('warning', entered, `Already registered: ${duplicate.hospitalName}, ${duplicate.city}`,
         'Another hospital on CareBridge has the same name. Check it is not a duplicate account.');
     }
 
     // Search "name, pincode" first; if nothing, "name, district, state"
-    let results = await this.places.search(`${data.hospitalName}, ${data.pincode}`);
-    if (!results.length) results = await this.places.search(`${data.hospitalName}, ${data.district}, ${data.state}`);
+    let results = await this._places.search(`${data.hospitalName}, ${data.pincode}`);
+    if (!results.length) results = await this._places.search(`${data.hospitalName}, ${data.district}, ${data.state}`);
 
     const sameName = results.filter((place) => wordCoverage(data.hospitalName, place.name) >= 0.6);
     const samePlaceMatch = sameName.find((place) => this.isNear(place, data));

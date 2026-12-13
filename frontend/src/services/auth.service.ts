@@ -1,12 +1,10 @@
 import api from './api';
+import { API_ENDPOINTS } from '../constants/apiEndpoints';
+import type { ApiResponse, DataResponse } from '../types/api';
 import type { Session } from '../types/auth';
 
-// Same shape as the backend's successResponse / errorResponse
-export interface ApiResponse<T = undefined> {
-  success: boolean;
-  message: string;
-  data?: T;
-}
+// Token helpers for AuthContext (so it does not import services/api.ts directly)
+export { setAccessToken, setSessionExpiredHandler } from './api';
 
 export interface SignupData {
   name: string;
@@ -15,32 +13,33 @@ export interface SignupData {
   dob: string;
 }
 
-const data = <T>(response: { data: ApiResponse<T> }): T => response.data.data as T;
-const body = <T = undefined>(response: { data: ApiResponse<T> }): ApiResponse<T> => response.data;
+const { AUTH, USERS } = API_ENDPOINTS;
 
 export const login = async (email: string, password: string): Promise<Session> =>
-  data<Session>(await api.post('/auth/login', { email, password }));
+  (await api.post<DataResponse<Session>>(AUTH.LOGIN, { email, password })).data.data;
 
 export const loginWithGoogle = async (idToken: string): Promise<Session> =>
-  data<Session>(await api.post('/auth/google', { idToken }));
+  (await api.post<DataResponse<Session>>(AUTH.GOOGLE, { idToken })).data.data;
 
 export const refreshSession = async (): Promise<Session> =>
-  data<Session>(await api.post('/auth/refresh'));
+  (await api.post<DataResponse<Session>>(AUTH.REFRESH)).data.data;
 
-export const logout = async () => body(await api.post('/auth/logout'));
+export const logout = async (): Promise<ApiResponse> => (await api.post<ApiResponse>(AUTH.LOGOUT)).data;
 
-export const signup = async (payload: SignupData) => body(await api.post('/users/signup', payload));
+export const signup = async (payload: SignupData): Promise<ApiResponse> =>
+  (await api.post<ApiResponse>(USERS.SIGNUP, payload)).data;
 
-export const verifyOtp = async (email: string, otp: string) =>
-  body(await api.post('/auth/verify-otp', { email, otp }));
+export const verifyOtp = async (email: string, otp: string): Promise<ApiResponse> =>
+  (await api.post<ApiResponse>(AUTH.VERIFY_OTP, { email, otp })).data;
 
-export const resendOtp = async (email: string) =>
-  body<{ resendAfterSeconds: number }>(await api.post('/auth/resend-otp', { email }));
+export const resendOtp = async (email: string): Promise<ApiResponse<{ resendAfterSeconds: number }>> =>
+  (await api.post<ApiResponse<{ resendAfterSeconds: number }>>(AUTH.RESEND_OTP, { email })).data;
 
-export const forgotPassword = async (email: string) => body(await api.post('/auth/forgot-password', { email }));
+export const forgotPassword = async (email: string): Promise<ApiResponse> =>
+  (await api.post<ApiResponse>(AUTH.FORGOT_PASSWORD, { email })).data;
 
-export const verifyForgotPasswordOtp = async (email: string, otp: string) =>
-  body(await api.post('/auth/verify-forgot-password-otp', { email, otp }));
+export const verifyForgotPasswordOtp = async (email: string, otp: string): Promise<ApiResponse> =>
+  (await api.post<ApiResponse>(AUTH.VERIFY_FORGOT_OTP, { email, otp })).data;
 
-export const resetPassword = async (email: string, newPassword: string) =>
-  body(await api.post('/auth/reset-password', { email, newPassword }));
+export const resetPassword = async (email: string, newPassword: string): Promise<ApiResponse> =>
+  (await api.post<ApiResponse>(AUTH.RESET_PASSWORD, { email, newPassword })).data;

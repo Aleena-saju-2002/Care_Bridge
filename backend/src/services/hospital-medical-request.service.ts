@@ -1,3 +1,6 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
+import { IHospitalMedicalRequestService } from '../interfaces/services.interface';
 import IMedicalRequestRepository, {
   MedicalRequestQuery,
 } from '../interfaces/repositories/medical-request.repository.interface';
@@ -11,23 +14,24 @@ import { cleanNote, requireDocumentField, requireReason } from '../validators/me
 
 // Hospital side: see the requests sent to this hospital, check them, approve or reject.
 // The hospital's decision is final: approved requests can be published as campaigns.
-export default class HospitalMedicalRequestService {
+@injectable()
+export default class HospitalMedicalRequestService implements IHospitalMedicalRequestService {
   constructor(
-    private readonly requests: IMedicalRequestRepository,
-    private readonly hospitals: IHospitalRepository,
+    @inject(TOKENS.MedicalRequestRepository) private readonly _requests: IMedicalRequestRepository,
+    @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
   ) {}
 
   async list(hospitalId: string, query: Omit<MedicalRequestQuery, 'hospitalId'>) {
     await this.requireActiveHospital(hospitalId);
     const limit = Math.min(Math.max(query.limit, 1), 50);
     const page = Math.max(query.page, 1);
-    const result = await this.requests.findPage({ ...query, page, limit, hospitalId, search: query.search?.trim() });
+    const result = await this._requests.findPage({ ...query, page, limit, hospitalId, search: query.search?.trim() });
     return { data: result.data.map((r) => MedicalRequestMapper.toReviewListItem(r)), pagination: result.pagination };
   }
 
   async stats(hospitalId: string) {
     await this.requireActiveHospital(hospitalId);
-    return this.requests.countByStatus(hospitalId);
+    return this._requests.countByStatus(hospitalId);
   }
 
   async getDetails(hospitalId: string, requestId: string) {
@@ -37,7 +41,7 @@ export default class HospitalMedicalRequestService {
 
   async approve(hospitalId: string, requestId: string, note: unknown) {
     await this.requireActiveHospital(hospitalId);
-    const updated = await this.requests.recordHospitalReview(requestId, hospitalId, {
+    const updated = await this._requests.recordHospitalReview(requestId, hospitalId, {
       status: MedicalRequestStatus.APPROVED,
       decision: 'approved',
       note: cleanNote(note),
@@ -49,7 +53,7 @@ export default class HospitalMedicalRequestService {
   async reject(hospitalId: string, requestId: string, reason: unknown) {
     await this.requireActiveHospital(hospitalId);
     const text = requireReason(reason);
-    const updated = await this.requests.recordHospitalReview(requestId, hospitalId, {
+    const updated = await this._requests.recordHospitalReview(requestId, hospitalId, {
       status: MedicalRequestStatus.REJECTED,
       decision: 'rejected',
       note: text,
@@ -69,14 +73,14 @@ export default class HospitalMedicalRequestService {
 
   // Only a hospital the admin approved (and did not block) can review patients
   private async requireActiveHospital(hospitalId: string): Promise<void> {
-    const hospital = await this.hospitals.findById(hospitalId);
+    const hospital = await this._hospitals.findById(hospitalId);
     if (!hospital || hospital.verificationStatus !== HospitalStatus.APPROVED || hospital.isBlocked) {
       throw new AppError(MESSAGES.MEDICAL_REVIEW.HOSPITAL_NOT_ACTIVE, HttpStatus.FORBIDDEN);
     }
   }
 
   private async requireRequest(hospitalId: string, requestId: string): Promise<IMedicalRequest> {
-    const request = await this.requests.findByIdForHospital(requestId, hospitalId);
+    const request = await this._requests.findByIdForHospital(requestId, hospitalId);
     if (!request) throw new AppError(MESSAGES.MEDICAL_REQUEST.NOT_FOUND, HttpStatus.NOT_FOUND);
     return request;
   }

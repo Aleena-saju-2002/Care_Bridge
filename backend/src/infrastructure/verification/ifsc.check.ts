@@ -1,3 +1,4 @@
+import { injectable } from 'tsyringe';
 import { CheckResult, PublicHospitalData } from '../../interfaces/verification.interface';
 import { normalize, similarity } from '../../utils/text-match';
 import BaseVerificationCheck from './base.check';
@@ -35,6 +36,7 @@ const expand = (bankName: string): string => {
 };
 
 // Checks: does the IFSC exist, and is it of the bank the hospital typed?
+@injectable()
 export default class IfscCheck extends BaseVerificationCheck {
   readonly key = 'ifsc' as const;
   readonly label = 'Bank IFSC';

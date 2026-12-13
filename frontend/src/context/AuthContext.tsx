@@ -2,7 +2,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react';
 import { toast } from 'react-toastify';
 import * as authService from '../services/auth.service';
-import { setAccessToken, setSessionExpiredHandler } from '../services/api';
 import type { AuthUser, Session } from '../types/auth';
 
 interface AuthContextType {
@@ -28,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   const clearSession = useCallback(() => {
-    setAccessToken(null);
+    authService.setAccessToken(null);
     setUser(null);
   }, []);
 
@@ -36,7 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     restorePromise ??= authService.refreshSession();
     restorePromise
       .then((session) => {
-        setAccessToken(session.accessToken);
+        authService.setAccessToken(session.accessToken);
         setUser(session.user);
       })
       .catch(() => clearSession())
@@ -57,15 +56,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [clearSession]);
 
   useEffect(() => {
-    setSessionExpiredHandler(() => {
+    authService.setSessionExpiredHandler(() => {
       clearSession();
       toast.warning('Your session has expired. Please log in again.');
     });
-    return () => setSessionExpiredHandler(null);
+    return () => authService.setSessionExpiredHandler(null);
   }, [clearSession]);
 
   const login = useCallback((session: Session) => {
-    setAccessToken(session.accessToken);
+    authService.setAccessToken(session.accessToken);
     setUser(session.user);
   }, []);
 

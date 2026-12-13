@@ -1,8 +1,10 @@
+import { injectable } from 'tsyringe';
 import IUserRepository from "../interfaces/repositories/user.repository.interface";
 import IUser from "../interfaces/models/user.interface";
 import UserModel from "../models/user.model";
 import BaseRepository from "./base.repository";
 
+@injectable()
 class UserRepository
   extends BaseRepository<IUser>
   implements IUserRepository
@@ -65,13 +67,13 @@ class UserRepository
     );
   }
 
-
   async updateVerificationStatusById(id: string, isVerified: boolean): Promise<void> {
-  await UserModel.findByIdAndUpdate(id, { isVerified });
-}
-async updatePasswordById(id: string, hashedPassword: string): Promise<void> {
-  await UserModel.findByIdAndUpdate(id, { password: hashedPassword });
-}
+    await UserModel.findByIdAndUpdate(id, { isVerified });
+  }
+
+  async updatePasswordById(id: string, hashedPassword: string): Promise<void> {
+    await UserModel.findByIdAndUpdate(id, { password: hashedPassword });
+  }
 }
 
 export default UserRepository;

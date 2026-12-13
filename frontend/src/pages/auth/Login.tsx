@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import axios from 'axios';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { toast } from 'react-toastify';
 import { useAuth } from '../../context/AuthContext';
 import * as authService from '../../services/auth.service';
-import { getErrorMessage } from '../../utils/getErrorMessage';
+import { getErrorMessage, getErrorStatus } from '../../utils/getErrorMessage';
 import { savePendingEmail } from '../../utils/pendingEmail';
 import { isValidEmail } from '../../utils/validators';
 import { homeForRole, ROUTES } from '../../constants/routes';
@@ -20,13 +19,12 @@ const FORBIDDEN = 403;
 
 // True when the server refused the login because the email is not verified yet
 const isEmailNotVerified = (error: unknown): boolean =>
-  axios.isAxiosError(error) &&
-  error.response?.status === FORBIDDEN &&
+  getErrorStatus(error) === FORBIDDEN &&
   getErrorMessage(error).toLowerCase().includes('verify your email');
 
 function Login() {
   const navigate = useNavigate();
-    const location = useLocation();
+  const location = useLocation();
   // The protected page the user tried to open before logging in (set by ProtectedRoute)
   const from = (location.state as { from?: string } | null)?.from;
   const { login } = useAuth();
@@ -37,8 +35,10 @@ function Login() {
   const finishLogin = (session: Session) => {
     login(session);
     toast.success('Login successful.');
-    navigate(from ?? homeForRole(session.user.role), { replace: true });  };
-//c
+    // replace: the login page is removed from history, so Back does not return to it
+    navigate(from ?? homeForRole(session.user.role), { replace: true });
+  };
+
   // Account exists but the email was never verified: send a new OTP and open the OTP page
   const goToVerifyEmail = async (cleanEmail: string) => {
     await authService.resendOtp(cleanEmail).catch(() => undefined); // may fail if a code was sent < 60 s ago

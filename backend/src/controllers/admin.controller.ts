@@ -1,36 +1,39 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
 import { Request, Response } from 'express';
-import AdminService from '../services/admin.service';
+import { IAdminService } from '../interfaces/services.interface';
 import { HttpStatus } from '../constants/enums';
 import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
-import { successResponse } from '../utils/response';
+import { ResponseHandler } from '../utils/response';
 import { requireUserId } from '../utils/validate';
 
+@injectable()
 export default class AdminController {
-  constructor(private readonly admin: AdminService) {}
+  constructor(@inject(TOKENS.AdminService) private readonly _admin: IAdminService) {}
 
   getAllUsers = async (req: Request, res: Response): Promise<void> => {
     const page = Number(req.query.page ?? 1);
     const limit = Number(req.query.limit ?? 10);
-    const result = await this.admin.getAllUsers(page, limit, String(req.query.search ?? ''));
+    const result = await this._admin.getAllUsers(page, limit, String(req.query.search ?? ''));
 
-    res.status(HttpStatus.OK).json({
-      ...successResponse('Users retrieved successfully', result.users),
+    ResponseHandler.paginated(res, MESSAGES.USER.LIST_FETCHED, {
+      data: result.users,
       pagination: { page, limit, total: result.total, totalPages: Math.ceil(result.total / limit) },
     });
   };
 
   getStats = async (_req: Request, res: Response): Promise<void> => {
-    const stats = await this.admin.getStats();
-    res.status(HttpStatus.OK).json(successResponse('Stats retrieved successfully', stats));
+    const stats = await this._admin.getStats();
+    ResponseHandler.success(res, MESSAGES.USER.STATS_FETCHED, stats);
   };
 
   updateBlockStatus = async (req: Request, res: Response): Promise<void> => {
     const { isBlocked } = req.body;
     if (typeof isBlocked !== 'boolean') {
-      throw new AppError('isBlocked must be true or false', HttpStatus.BAD_REQUEST);
+      throw new AppError(MESSAGES.COMMON.BLOCK_FLAG_INVALID, HttpStatus.BAD_REQUEST);
     }
-    const user = await this.admin.updateBlockStatus(String(req.params.userId), isBlocked, requireUserId(req));
-    res.status(HttpStatus.OK).json(successResponse(isBlocked ? MESSAGES.USER.BLOCKED : MESSAGES.USER.UNBLOCKED, user));
+    const user = await this._admin.updateBlockStatus(String(req.params.userId), isBlocked, requireUserId(req));
+    ResponseHandler.success(res, isBlocked ? MESSAGES.USER.BLOCKED : MESSAGES.USER.UNBLOCKED, user);
   };
 }

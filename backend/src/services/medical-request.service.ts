@@ -1,3 +1,6 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
+import { IMedicalRequestService } from '../interfaces/services.interface';
 import IMedicalRequestRepository from '../interfaces/repositories/medical-request.repository.interface';
 import IHospitalRepository from '../interfaces/repositories/hospital.repository.interface';
 import { HospitalStatus, HttpStatus, MedicalRequestStatus } from '../constants/enums';
@@ -12,10 +15,11 @@ const DOCUMENT_FIELDS = [
   'doctorLetter', 'incomeCertificate', 'insuranceDocument',
 ] as const;
 
-export default class MedicalRequestService {
+@injectable()
+export default class MedicalRequestService implements IMedicalRequestService {
   constructor(
-    private readonly requests: IMedicalRequestRepository,
-    private readonly hospitals: IHospitalRepository,
+    @inject(TOKENS.MedicalRequestRepository) private readonly _requests: IMedicalRequestRepository,
+    @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
   ) {}
 
   // `files` is a plain map { fieldName: storedFileName } built by the controller (no Multer here)
@@ -23,7 +27,7 @@ export default class MedicalRequestService {
     const data = validateMedicalRequest(body, files);
 
     // Only a hospital that is approved, email-verified and not blocked can be chosen
-    const hospital = await this.hospitals.findById(data.hospitalId);
+    const hospital = await this._hospitals.findById(data.hospitalId);
     if (
       !hospital ||
       hospital.verificationStatus !== HospitalStatus.APPROVED ||
@@ -36,7 +40,7 @@ export default class MedicalRequestService {
     const documents: Record<string, string> = {};
     for (const field of DOCUMENT_FIELDS) if (files[field]) documents[field] = files[field];
 
-    const request = await this.requests.create({
+    const request = await this._requests.create({
       ...data,
       ...documents,
       patientId,
@@ -49,12 +53,12 @@ export default class MedicalRequestService {
   }
 
   async listMine(patientId: string) {
-    const requests = await this.requests.findByPatient(patientId);
+    const requests = await this._requests.findByPatient(patientId);
     return requests.map((request) => MedicalRequestMapper.toSummary(request));
   }
 
   async getMine(patientId: string, requestId: string) {
-    const request = await this.requests.findByIdForPatient(requestId, patientId);
+    const request = await this._requests.findByIdForPatient(requestId, patientId);
     if (!request) throw new AppError(MESSAGES.MEDICAL_REQUEST.NOT_FOUND, HttpStatus.NOT_FOUND);
     return MedicalRequestMapper.toDetail(request);
   }

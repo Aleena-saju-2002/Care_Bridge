@@ -24,7 +24,8 @@
     "multer": "^2.4.0",
     "nodemailer": "^10.1.1",
     "redis": "^6.2.1",
-    "sweetalert2": "^11.26.25",
+    "reflect-metadata": "^0.2.2",
+    "tsyringe": "^4.10.0",
     "winston": "^3.19.0"
   },
   "devDependencies": {

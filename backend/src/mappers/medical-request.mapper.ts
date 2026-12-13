@@ -108,3 +108,11 @@ export default class MedicalRequestMapper {
     };
   }
 }
+
+
+// Named shapes of what the mapper returns (used by the service interfaces)
+export type MedicalRequestSummaryDTO = ReturnType<typeof MedicalRequestMapper.toSummary>;
+export type MedicalRequestDetailDTO = ReturnType<typeof MedicalRequestMapper.toDetail>;
+export type ReviewListItemDTO = ReturnType<typeof MedicalRequestMapper.toReviewListItem>;
+export type ReviewDetailDTO = ReturnType<typeof MedicalRequestMapper.toReviewDetail>;
+export type CampaignDTO = ReturnType<typeof MedicalRequestMapper.toCampaign>;

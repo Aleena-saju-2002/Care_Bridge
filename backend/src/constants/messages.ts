@@ -3,6 +3,8 @@ export const MESSAGES = {
     SERVER_ERROR: 'Something went wrong. Please try again.',
     NOT_FOUND: 'The requested resource was not found.',
     DUPLICATE: 'This record already exists.',
+    BLOCK_FLAG_INVALID: 'isBlocked must be true or false.',
+    API_RUNNING: 'CareBridge API is running.',
     INVALID_ID: 'Invalid id.',
   },
   VALIDATION: {
@@ -35,13 +37,15 @@ export const MESSAGES = {
     RESET_NOT_VERIFIED: 'Please verify the OTP first.',
     ALREADY_VERIFIED: 'This email is already verified.',
   },
-    USER: {
+  USER: {
     EMAIL_EXISTS: 'An account with this email already exists.',
     SIGNUP_SUCCESS: 'Signup successful. Check your email for the OTP.',
     NOT_FOUND: 'User not found.',
     SELF_BLOCK: 'You cannot block your own account.',
     BLOCKED: 'User blocked successfully.',
     UNBLOCKED: 'User unblocked successfully.',
+    LIST_FETCHED: 'Users retrieved successfully.',
+    STATS_FETCHED: 'Stats retrieved successfully.',
     INVALID_DOB: 'Please enter a valid date of birth.',
     UNDERAGE: 'You must be at least 18 years old to register.',
   },
@@ -50,6 +54,7 @@ export const MESSAGES = {
     REG_EXISTS: 'This hospital registration number already exists.',
     REGISTERED: 'Hospital registered. Check your email for the OTP.',
     NOT_FOUND: 'Hospital not found.',
+    STATUS_FETCHED: 'Hospital status retrieved successfully.',
     DOC_REQUIRED: (doc: string) => `${doc} document is required.`,
     EMAIL_UNVERIFIED: 'Verify the hospital email before approval.',
     APPROVED: 'Hospital approved successfully.',

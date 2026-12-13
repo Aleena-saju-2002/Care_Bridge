@@ -1,3 +1,5 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
 import { IKeyValueStore, ISessionManager } from '../interfaces/ports';
 import { ACCESS_TOKEN_TTL_SECONDS } from '../constants/session';
 
@@ -11,17 +13,18 @@ const endedKey = (userId: string) => `sessions-ended:${userId}`;
  *   every access token issued before that moment is refused by the auth middleware.
  * The mark only has to live as long as an access token can live (15 min).
  */
+@injectable()
 export default class SessionService implements ISessionManager {
-  constructor(private readonly store: IKeyValueStore) {}
+  constructor(@inject(TOKENS.KeyValueStore) private readonly _store: IKeyValueStore) {}
 
   async endAllSessions(userId: string): Promise<void> {
-    await this.store.del(refreshKey(userId));
-    await this.store.set(endedKey(userId), String(Date.now()), ACCESS_TOKEN_TTL_SECONDS);
+    await this._store.del(refreshKey(userId));
+    await this._store.set(endedKey(userId), String(Date.now()), ACCESS_TOKEN_TTL_SECONDS);
   }
 
   // A token issued at or before the moment the sessions were ended is refused
   async isTokenRevoked(userId: string, issuedAtMs: number): Promise<boolean> {
-    const endedAt = await this.store.get(endedKey(userId));
+    const endedAt = await this._store.get(endedKey(userId));
     return endedAt !== null && issuedAtMs <= Number(endedAt);
   }
 }

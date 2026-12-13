@@ -1,5 +1,19 @@
 import axios from 'axios';
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import { API_ENDPOINTS } from '../constants/apiEndpoints';
+
+/**
+ * HOW AN API CALL WORKS IN THIS APP (one path, always the same):
+ *
+ *   Page / component  ->  services/*.service.ts  ->  this axios instance  ->  backend
+ *   (e.g. AdminHospitals.tsx calls getAdminHospitals() in admin.service.ts)
+ *
+ * - Pages never import axios or this file. They only call functions from src/services
+ *   (ESLint blocks it, see eslint.config.js).
+ * - Every URL comes from constants/apiEndpoints.ts.
+ * - This file adds the access token to each request, and when the token has expired (401)
+ *   it gets a new one with the refresh-token cookie and repeats the request once.
+ */
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api';
 
@@ -26,7 +40,7 @@ let refreshPromise: Promise<string | null> | null = null;
 async function refreshAccessToken(): Promise<string | null> {
   try {
     // plain axios, so this call does not go through the interceptor below
-    const response = await axios.post(`${BASE_URL}/auth/refresh`, {}, { withCredentials: true });
+    const response = await axios.post(`${BASE_URL}${API_ENDPOINTS.AUTH.REFRESH}`, {}, { withCredentials: true });
     const token = response.data.data.accessToken as string;
     setAccessToken(token);
     return token;
@@ -60,5 +74,23 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+
+/**
+ * Private files (documents, photos) need the token, so a normal <a href> cannot open them.
+ * The file is downloaded through axios (the interceptor adds the token) and shown in a new tab.
+ */
+export const openPrivateFile = async (url: string): Promise<void> => {
+  const tab = window.open('', '_blank'); // open first: browsers block pop-ups opened after an await
+  try {
+    const response = await api.get<Blob>(url, { responseType: 'blob' });
+    const objectUrl = URL.createObjectURL(response.data);
+    if (tab) tab.location.href = objectUrl;
+    else window.location.href = objectUrl;
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+  } catch (error) {
+    tab?.close();
+    throw error;
+  }
+};
 
 export default api;

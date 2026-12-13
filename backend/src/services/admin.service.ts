@@ -1,12 +1,16 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
+import { IAdminService } from "../interfaces/services.interface";
 import IAdminRepository, { IUserStats } from "../interfaces/repositories/admin.repository.interface";
 import IUser from "../interfaces/models/user.interface";
 import AppError from "../errors/app.error";
 import { ISessionManager } from "../interfaces/ports";
 
-class AdminService {
+@injectable()
+class AdminService implements IAdminService {
   constructor(
-    private readonly adminRepository: IAdminRepository,
-    private readonly sessions: ISessionManager,
+    @inject(TOKENS.AdminRepository) private readonly _adminRepository: IAdminRepository,
+    @inject(TOKENS.SessionManager) private readonly _sessions: ISessionManager,
   ) {}
 
   async getAllUsers(
@@ -20,11 +24,11 @@ class AdminService {
     if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
       throw new AppError("Limit must be between 1 and 100", 400);
     }
-    return this.adminRepository.getAllUsers(page, limit, search);
+    return this._adminRepository.getAllUsers(page, limit, search);
   }
 
   async getStats(): Promise<IUserStats> {
-    return this.adminRepository.getStats();
+    return this._adminRepository.getStats();
   }
 
   async updateBlockStatus(
@@ -36,9 +40,9 @@ class AdminService {
       throw new AppError("You cannot block your own account", 400);
     }
 
-    const user = await this.adminRepository.updateBlockStatus(userId, isBlocked);
+    const user = await this._adminRepository.updateBlockStatus(userId, isBlocked);
     if (!user) throw new AppError("User not found", 404);
-    if (isBlocked) await this.sessions.endAllSessions(userId); // logged out at once, on every device
+    if (isBlocked) await this._sessions.endAllSessions(userId); // logged out at once, on every device
     return user;
   }
 }

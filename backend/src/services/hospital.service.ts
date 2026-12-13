@@ -1,3 +1,6 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
+import { IHospitalService } from '../interfaces/services.interface';
 import IHospitalRepository, { HospitalQuery } from '../interfaces/repositories/hospital.repository.interface';
 import IUserRepository from '../interfaces/repositories/user.repository.interface';
 import IHospital from '../interfaces/models/hospital.interface';
@@ -10,13 +13,14 @@ import HospitalMapper from '../mappers/hospital.mapper';
 import { normalizeEmail } from '../utils/validate';
 import { pickHospitalFields, validateHospitalRegistration } from '../validators/hospital.validator';
 
-export default class HospitalService {
+@injectable()
+export default class HospitalService implements IHospitalService {
   constructor(
-    private readonly hospitals: IHospitalRepository,
-    private readonly users: IUserRepository,
-    private readonly hasher: IPasswordHasher,
-    private readonly otp: IOtpService,
-    private readonly verifier: IHospitalVerifier,
+    @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
+    @inject(TOKENS.UserRepository) private readonly _users: IUserRepository,
+    @inject(TOKENS.PasswordHasher) private readonly _hasher: IPasswordHasher,
+    @inject(TOKENS.OtpService) private readonly _otp: IOtpService,
+    @inject(TOKENS.HospitalVerifier) private readonly _verifier: IHospitalVerifier,
   ) {}
 
   // `files` is a plain map { fieldName: storedFileName }. The controller builds it,
@@ -30,13 +34,13 @@ export default class HospitalService {
     // Login looks in users first, then hospitals. If a user already has this email,
     // the hospital could never log in, so the email must be free in BOTH collections.
     const [hospitalWithEmail, userWithEmail] = await Promise.all([
-      this.hospitals.findByEmail(email),
-      this.users.findByEmail(email),
+      this._hospitals.findByEmail(email),
+      this._users.findByEmail(email),
     ]);
     if (hospitalWithEmail || userWithEmail) {
       throw new AppError(MESSAGES.HOSPITAL.EMAIL_EXISTS, HttpStatus.CONFLICT);
     }
-    if (await this.hospitals.findByRegistrationNumber(data.registrationNumber)) {
+    if (await this._hospitals.findByRegistrationNumber(data.registrationNumber)) {
       throw new AppError(MESSAGES.HOSPITAL.REG_EXISTS, HttpStatus.CONFLICT);
     }
 
@@ -46,22 +50,22 @@ export default class HospitalService {
       representativeEmail: email,
       yearEstablished: Number(data.yearEstablished),
       accountType: data.accountType as IHospital['accountType'],
-      password: await this.hasher.hash(body.password),
+      password: await this._hasher.hash(body.password),
       verificationStatus: HospitalStatus.PENDING,
       isEmailVerified: false,
       isBlocked: false,
     };
-    const hospital = await this.hospitals.create(newHospital);
+    const hospital = await this._hospitals.create(newHospital);
 
     try {
-      await this.otp.send(email, AccountType.HOSPITAL, OtpPurpose.REGISTRATION);
+      await this._otp.send(email, AccountType.HOSPITAL, OtpPurpose.REGISTRATION);
     } catch (error) {
-      await this.hospitals.delete(String(hospital._id)); // roll back, nothing half-saved
+      await this._hospitals.delete(String(hospital._id)); // roll back, nothing half-saved
       throw error;
     }
 
     // Check the public details on the internet in the background (no waiting)
-    this.verifier.runInBackground(String(hospital._id));
+    this._verifier.runInBackground(String(hospital._id));
     return HospitalMapper.toPublic(hospital);
   }
 
@@ -69,17 +73,17 @@ export default class HospitalService {
   async listApproved(query: HospitalQuery) {
     const limit = Math.min(Math.max(query.limit, 1), 30);
     const page = Math.max(query.page, 1);
-    const result = await this.hospitals.findApprovedPage({ page, limit, search: query.search?.trim() });
+    const result = await this._hospitals.findApprovedPage({ page, limit, search: query.search?.trim() });
     return { data: result.data.map((hospital) => HospitalMapper.toDirectory(hospital)), pagination: result.pagination };
   }
 
   // For the medical request form: every hospital a patient can choose
   listApprovedOptions() {
-    return this.hospitals.findApprovedOptions();
+    return this._hospitals.findApprovedOptions();
   }
 
   async getMyStatus(hospitalId: string) {
-    const hospital = await this.hospitals.findById(hospitalId);
+    const hospital = await this._hospitals.findById(hospitalId);
     if (!hospital) throw new AppError(MESSAGES.HOSPITAL.NOT_FOUND, HttpStatus.NOT_FOUND);
     return {
       hospital: HospitalMapper.toPublic(hospital),

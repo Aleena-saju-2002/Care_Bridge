@@ -1,3 +1,6 @@
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
+import { IAdminMedicalRequestService } from '../interfaces/services.interface';
 import IMedicalRequestRepository, {
   MedicalRequestQuery,
 } from '../interfaces/repositories/medical-request.repository.interface';
@@ -13,18 +16,19 @@ const M = MESSAGES.MEDICAL_REVIEW;
 // Admin side ("Patient management"): every request from every hospital.
 // The admin can approve or reject any request, also one the hospital already decided
 // (for example to stop a fraud case). A rejection always needs a reason.
-export default class AdminMedicalRequestService {
-  constructor(private readonly requests: IMedicalRequestRepository) {}
+@injectable()
+export default class AdminMedicalRequestService implements IAdminMedicalRequestService {
+  constructor(@inject(TOKENS.MedicalRequestRepository) private readonly _requests: IMedicalRequestRepository) {}
 
   async list(query: Omit<MedicalRequestQuery, 'hospitalId'>) {
     const limit = Math.min(Math.max(query.limit, 1), 50);
     const page = Math.max(query.page, 1);
-    const result = await this.requests.findPage({ ...query, page, limit, search: query.search?.trim() });
+    const result = await this._requests.findPage({ ...query, page, limit, search: query.search?.trim() });
     return { data: result.data.map((r) => MedicalRequestMapper.toReviewListItem(r)), pagination: result.pagination };
   }
 
   stats() {
-    return this.requests.countByStatus(); // no hospital id = all hospitals
+    return this._requests.countByStatus(); // no hospital id = all hospitals
   }
 
   async getDetails(requestId: string) {
@@ -32,7 +36,7 @@ export default class AdminMedicalRequestService {
   }
 
   async approve(requestId: string, adminId: string, note: unknown): Promise<void> {
-    const updated = await this.requests.recordAdminReview(requestId, {
+    const updated = await this._requests.recordAdminReview(requestId, {
       status: MedicalRequestStatus.APPROVED,
       decision: 'approved',
       note: cleanNote(note),
@@ -43,7 +47,7 @@ export default class AdminMedicalRequestService {
 
   async reject(requestId: string, adminId: string, reason: unknown): Promise<void> {
     const text = requireReason(reason);
-    const updated = await this.requests.recordAdminReview(requestId, {
+    const updated = await this._requests.recordAdminReview(requestId, {
       status: MedicalRequestStatus.REJECTED,
       decision: 'rejected',
       note: text,
@@ -61,7 +65,7 @@ export default class AdminMedicalRequestService {
   }
 
   private async requireRequest(requestId: string): Promise<IMedicalRequest> {
-    const request = await this.requests.findById(requestId);
+    const request = await this._requests.findById(requestId);
     if (!request) throw new AppError(MESSAGES.MEDICAL_REQUEST.NOT_FOUND, HttpStatus.NOT_FOUND);
     return request;
   }

@@ -3,6 +3,7 @@ import AdminMedicalRequestController from '../controllers/admin-medical-request.
 import { asyncHandler } from '../middleware/async-handler';
 import authorizeRoles from '../middleware/authorize.middleware';
 import { Role } from '../constants/enums';
+import { REVIEW_ROUTES } from '../constants/api-routes';
 
 // /api/admin/medical-requests: "Patient management" for the admin
 export default function createAdminMedicalRequestRoutes(
@@ -12,11 +13,11 @@ export default function createAdminMedicalRequestRoutes(
   const router = Router();
   router.use(authenticate, authorizeRoles(Role.ADMIN));
 
-  router.get('/', asyncHandler(c.list));
-  router.get('/stats', asyncHandler(c.stats)); // before "/:requestId"
-  router.get('/:requestId', asyncHandler(c.details));
-  router.get('/:requestId/documents/:field', asyncHandler(c.document));
-  router.patch('/:requestId/approve', asyncHandler(c.approve));
-  router.patch('/:requestId/reject', asyncHandler(c.reject));
+  router.get(REVIEW_ROUTES.LIST, asyncHandler(c.list));
+  router.get(REVIEW_ROUTES.STATS, asyncHandler(c.stats)); // before ONE
+  router.get(REVIEW_ROUTES.ONE, asyncHandler(c.details));
+  router.get(REVIEW_ROUTES.DOCUMENT, asyncHandler(c.document));
+  router.patch(REVIEW_ROUTES.APPROVE, asyncHandler(c.approve));
+  router.patch(REVIEW_ROUTES.REJECT, asyncHandler(c.reject));
   return router;
 }

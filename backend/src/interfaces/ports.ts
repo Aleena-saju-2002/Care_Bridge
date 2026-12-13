@@ -41,3 +41,12 @@ export interface ISessionManager {
   // true if this access token was issued before the user's sessions were ended
   isTokenRevoked(userId: string, issuedAtMs: number): Promise<boolean>;
 }
+
+// Logging, without knowing which library writes the logs (winston today)
+export interface ILogger {
+  debug(message: string, meta?: Record<string, unknown>): void;
+  info(message: string, meta?: Record<string, unknown>): void;
+  http(message: string, meta?: Record<string, unknown>): void; // one line per API request
+  warn(message: string, meta?: Record<string, unknown>): void;
+  error(message: string, meta?: Record<string, unknown>): void;
+}

@@ -1,3 +1,6 @@
+import { inject, injectAll, injectable } from 'tsyringe';
+import { TOKENS } from '../di/tokens';
+import { IAuthService } from '../interfaces/services.interface';
 import { createHash, randomUUID } from 'crypto';
 import { AccountType, HttpStatus, OtpPurpose, Role } from '../constants/enums';
 import { MESSAGES } from '../constants/messages';
@@ -19,31 +22,32 @@ import { normalizeEmail } from '../utils/validate';
 
 const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
 
-export default class AuthService {
+@injectable()
+export default class AuthService implements IAuthService {
   constructor(
-    private readonly adapters: IAccountAdapter[],
-    private readonly users: IUserRepository,
-    private readonly hasher: IPasswordHasher,
-    private readonly tokens: ITokenService,
-    private readonly otp: IOtpService,
-    private readonly store: IKeyValueStore,
-    private readonly google: IGoogleVerifier,
-    private readonly sessions: ISessionManager,
+    @injectAll(TOKENS.AccountAdapter) private readonly _adapters: IAccountAdapter[],
+    @inject(TOKENS.UserRepository) private readonly _users: IUserRepository,
+    @inject(TOKENS.PasswordHasher) private readonly _hasher: IPasswordHasher,
+    @inject(TOKENS.TokenService) private readonly _tokens: ITokenService,
+    @inject(TOKENS.OtpService) private readonly _otp: IOtpService,
+    @inject(TOKENS.KeyValueStore) private readonly _store: IKeyValueStore,
+    @inject(TOKENS.GoogleVerifier) private readonly _google: IGoogleVerifier,
+    @inject(TOKENS.SessionManager) private readonly _sessions: ISessionManager,
   ) {}
 
   get resendAfterSeconds(): number {
-    return this.otp.resendAfterSeconds;
+    return this._otp.resendAfterSeconds;
   }
 
   private adapterFor(type: AccountType): IAccountAdapter {
-    const adapter = this.adapters.find((a) => a.accountType === type);
+    const adapter = this._adapters.find((a) => a.accountType === type);
     if (!adapter) throw new AppError(MESSAGES.COMMON.SERVER_ERROR, HttpStatus.INTERNAL_SERVER_ERROR);
     return adapter;
   }
 
   private async findByEmail(email: string): Promise<AuthAccount | null> {
     const clean = normalizeEmail(email);
-    for (const adapter of this.adapters) {
+    for (const adapter of this._adapters) {
       const account = await adapter.findByEmail(clean);
       if (account) return account;
     }
@@ -58,9 +62,9 @@ export default class AuthService {
 
   private async issueSession(account: AuthAccount) {
     const payload: IAuthPayload = { userId: account.id, role: account.role };
-    const accessToken = this.tokens.signAccess(payload);
-    const refreshToken = this.tokens.signRefresh(payload);
-    await this.store.set(`refresh:${account.id}`, sha256(refreshToken), REFRESH_TOKEN_TTL_SECONDS);
+    const accessToken = this._tokens.signAccess(payload);
+    const refreshToken = this._tokens.signRefresh(payload);
+    await this._store.set(`refresh:${account.id}`, sha256(refreshToken), REFRESH_TOKEN_TTL_SECONDS);
     return { accessToken, refreshToken, user: { ...account.profile, role: account.role } };
   }
 
@@ -71,7 +75,7 @@ export default class AuthService {
 
   async login(email: string, password: string) {
     const account = await this.findByEmail(email);
-    const matches = account ? await this.hasher.compare(password, account.passwordHash) : false;
+    const matches = account ? await this._hasher.compare(password, account.passwordHash) : false;
     if (!account || !matches) throw new AppError(MESSAGES.AUTH.INVALID_CREDENTIALS, HttpStatus.UNAUTHORIZED);
     this.assertCanLogin(account);
     return this.issueSession(account);
@@ -79,29 +83,29 @@ export default class AuthService {
 
   async verifyEmail(email: string, otp: string): Promise<void> {
     const account = await this.requireAccount(email);
-    await this.otp.verify(account.email, account.accountType, OtpPurpose.REGISTRATION, otp);
+    await this._otp.verify(account.email, account.accountType, OtpPurpose.REGISTRATION, otp);
     await this.adapterFor(account.accountType).markEmailVerified(account.id);
   }
 
   async resendOtp(email: string): Promise<void> {
     const account = await this.requireAccount(email);
     if (account.isEmailVerified) throw new AppError(MESSAGES.OTP.ALREADY_VERIFIED, HttpStatus.BAD_REQUEST);
-    await this.otp.send(account.email, account.accountType, OtpPurpose.REGISTRATION);
+    await this._otp.send(account.email, account.accountType, OtpPurpose.REGISTRATION);
   }
 
   // Always answers the same, so nobody can discover which emails are registered
   async forgotPassword(email: string): Promise<void> {
     const account = await this.findByEmail(email);
     if (account && account.isEmailVerified) {
-      await this.otp.send(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD);
+      await this._otp.send(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD);
     }
   }
 
   async verifyForgotOtp(email: string, otp: string): Promise<void> {
     const account = await this.findByEmail(email);
     if (!account) throw new AppError(MESSAGES.OTP.INVALID, HttpStatus.BAD_REQUEST);
-    await this.otp.verify(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD, otp);
-    await this.otp.allowPasswordReset(account.email, account.accountType);
+    await this._otp.verify(account.email, account.accountType, OtpPurpose.FORGOT_PASSWORD, otp);
+    await this._otp.allowPasswordReset(account.email, account.accountType);
   }
 
   async resetPassword(email: string, newPassword: string): Promise<void> {
@@ -109,20 +113,20 @@ export default class AuthService {
       throw new AppError(MESSAGES.VALIDATION.PASSWORD_SHORT, HttpStatus.BAD_REQUEST);
     }
     const account = await this.requireAccount(email);
-    await this.otp.consumePasswordReset(account.email, account.accountType);
-    await this.adapterFor(account.accountType).updatePassword(account.id, await this.hasher.hash(newPassword));
-    await this.sessions.endAllSessions(account.id); // log out every device, old access tokens stop working too
+    await this._otp.consumePasswordReset(account.email, account.accountType);
+    await this.adapterFor(account.accountType).updatePassword(account.id, await this._hasher.hash(newPassword));
+    await this._sessions.endAllSessions(account.id); // log out every device, old access tokens stop working too
   }
 
   async refresh(refreshToken: string) {
     let payload: IAuthPayload;
     try {
-      payload = this.tokens.verifyRefresh(refreshToken);
+      payload = this._tokens.verifyRefresh(refreshToken);
     } catch {
       throw new AppError(MESSAGES.AUTH.TOKEN_INVALID, HttpStatus.UNAUTHORIZED);
     }
 
-    const saved = await this.store.get(`refresh:${payload.userId}`);
+    const saved = await this._store.get(`refresh:${payload.userId}`);
     if (!saved || saved !== sha256(refreshToken)) {
       throw new AppError(MESSAGES.AUTH.TOKEN_INVALID, HttpStatus.UNAUTHORIZED);
     }
@@ -137,9 +141,9 @@ export default class AuthService {
   async logout(refreshToken?: string): Promise<void> {
     if (!refreshToken) return;
     try {
-      const payload = this.tokens.verifyRefresh(refreshToken);
+      const payload = this._tokens.verifyRefresh(refreshToken);
       // one refresh token per account, so logout ends the session on every device
-      await this.sessions.endAllSessions(payload.userId);
+      await this._sessions.endAllSessions(payload.userId);
     } catch {
       // token already invalid: nothing to remove
     }
@@ -148,7 +152,7 @@ export default class AuthService {
   async googleLogin(idToken: string) {
     let info: { email: string; name: string };
     try {
-      info = await this.google.verify(idToken);
+      info = await this._google.verify(idToken);
     } catch {
       throw new AppError(MESSAGES.AUTH.GOOGLE_FAILED, HttpStatus.UNAUTHORIZED);
     }
@@ -158,7 +162,7 @@ export default class AuthService {
     let account = await userAdapter.findByEmail(email);
 
     if (!account) {
-      await this.users.createGoogleUser(info.name, email, await this.hasher.hash(randomUUID()));
+      await this._users.createGoogleUser(info.name, email, await this._hasher.hash(randomUUID()));
       account = await userAdapter.findByEmail(email);
     }
     if (!account) throw new AppError(MESSAGES.AUTH.GOOGLE_FAILED, HttpStatus.UNAUTHORIZED);

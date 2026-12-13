@@ -67,3 +67,9 @@ export default class HospitalMapper {
     };
   }
 }
+
+
+// Named shapes of what the mapper returns (used by the service interfaces)
+export type HospitalPublicDTO = ReturnType<typeof HospitalMapper.toPublic>;
+export type HospitalDirectoryDTO = ReturnType<typeof HospitalMapper.toDirectory>;
+export type HospitalAdminDTO = ReturnType<typeof HospitalMapper.toAdmin>;

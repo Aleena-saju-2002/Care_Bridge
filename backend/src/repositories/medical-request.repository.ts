@@ -1,3 +1,4 @@
+import { injectable } from 'tsyringe';
 import { Types } from 'mongoose';
 import MedicalRequestModel from '../models/medical-request.model';
 import IMedicalRequest from '../interfaces/models/medical-request.interface';
@@ -30,6 +31,7 @@ const reviewFields = (update: ReviewUpdate, who: 'hospitalReview' | 'adminReview
   };
 };
 
+@injectable()
 export default class MedicalRequestRepository implements IMedicalRequestRepository {
   async create(data: NewMedicalRequest): Promise<IMedicalRequest> {
     const request = await MedicalRequestModel.create({
@@ -39,7 +41,6 @@ export default class MedicalRequestRepository implements IMedicalRequestReposito
     });
     return request.toObject() as IMedicalRequest;
   }
-
 
   // Newest first. A patient has only a few requests, so no paging is needed.
   findByPatient(patientId: string): Promise<IMedicalRequest[]> {

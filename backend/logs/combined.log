@@ -6794,3 +6794,789 @@
 {"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T03:01:51.233Z"}
 {"level":"info","message":"Redis connected","timestamp":"2026-12-07T03:01:53.827Z"}
 {"level":"info","message":"request","method":"POST","ms":7,"status":401,"timestamp":"2026-12-07T03:02:21.042Z","url":"/api/auth/refresh"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-07T03:27:32.058Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T03:27:32.601Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T03:27:32.840Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T03:27:33.022Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T03:27:33.385Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T03:27:33.890Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T03:27:34.876Z"}
+{"level":"info","message":"request","method":"POST","ms":19,"status":401,"timestamp":"2026-12-07T03:27:36.082Z","url":"/api/auth/refresh"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T03:28:38.359Z"}
+{"level":"info","message":"request","method":"POST","ms":2,"status":401,"timestamp":"2026-12-07T03:59:19.586Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"POST","ms":4,"status":401,"timestamp":"2026-12-07T03:59:21.689Z","url":"/api/auth/refresh"}
+{"level":"debug","message":"DEV OTP for sample@gmail.com: 536194","timestamp":"2026-12-07T03:59:59.703Z"}
+{"level":"info","message":"request","method":"POST","ms":4044,"status":201,"timestamp":"2026-12-07T03:59:59.705Z","url":"/api/users/signup"}
+{"level":"info","message":"request","method":"POST","ms":1097,"status":200,"timestamp":"2026-12-07T04:00:08.939Z","url":"/api/auth/verify-otp"}
+{"level":"info","message":"request","method":"POST","ms":627,"status":200,"timestamp":"2026-12-07T04:00:12.951Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":306,"status":200,"timestamp":"2026-12-07T04:00:13.411Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":274,"status":304,"timestamp":"2026-12-07T04:00:13.687Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"POST","ms":537,"status":200,"timestamp":"2026-12-07T04:00:25.914Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":350,"status":200,"timestamp":"2026-12-07T04:00:30.339Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":299,"status":200,"timestamp":"2026-12-07T04:00:30.773Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":301,"status":200,"timestamp":"2026-12-07T04:00:30.774Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":281,"status":304,"timestamp":"2026-12-07T04:00:31.056Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":283,"status":304,"timestamp":"2026-12-07T04:00:31.059Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":293,"status":304,"timestamp":"2026-12-07T04:00:35.382Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":293,"status":304,"timestamp":"2026-12-07T04:00:35.384Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":274,"status":304,"timestamp":"2026-12-07T04:00:35.659Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":280,"status":304,"timestamp":"2026-12-07T04:00:35.668Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":200,"timestamp":"2026-12-07T04:00:48.844Z","url":"/api/admin/hospitals/6af29e9d91c90779f73dc558"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":304,"timestamp":"2026-12-07T04:00:49.114Z","url":"/api/admin/hospitals/6af29e9d91c90779f73dc558"}
+{"level":"info","message":"request","method":"GET","ms":283,"status":200,"timestamp":"2026-12-07T04:01:01.992Z","url":"/api/admin/hospitals/6af29e9d91c90779f73dc558/documents/registrationCertificate"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:01:33.028Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":282,"status":304,"timestamp":"2026-12-07T04:01:33.045Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:01:33.302Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":276,"status":304,"timestamp":"2026-12-07T04:01:33.323Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":200,"timestamp":"2026-12-07T04:01:47.075Z","url":"/api/admin/hospitals/6ad1d774950873c1f96e473e"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":304,"timestamp":"2026-12-07T04:01:47.343Z","url":"/api/admin/hospitals/6ad1d774950873c1f96e473e"}
+{"level":"info","message":"request","method":"PATCH","ms":277,"status":200,"timestamp":"2026-12-07T04:02:01.618Z","url":"/api/admin/hospitals/6ad1d774950873c1f96e473e/reject"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":200,"timestamp":"2026-12-07T04:02:01.898Z","url":"/api/admin/hospitals/6ad1d774950873c1f96e473e"}
+{"level":"info","message":"request","method":"GET","ms":271,"status":304,"timestamp":"2026-12-07T04:02:08.140Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":278,"status":304,"timestamp":"2026-12-07T04:02:08.151Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":273,"status":304,"timestamp":"2026-12-07T04:02:08.416Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":271,"status":304,"timestamp":"2026-12-07T04:02:08.431Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":278,"status":200,"timestamp":"2026-12-07T04:02:25.507Z","url":"/api/admin/medical-requests?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":287,"status":200,"timestamp":"2026-12-07T04:02:25.520Z","url":"/api/admin/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":273,"status":304,"timestamp":"2026-12-07T04:02:25.781Z","url":"/api/admin/medical-requests?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":275,"status":304,"timestamp":"2026-12-07T04:02:25.800Z","url":"/api/admin/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":200,"timestamp":"2026-12-07T04:02:26.659Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":280,"status":200,"timestamp":"2026-12-07T04:02:26.670Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:02:26.944Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":281,"status":304,"timestamp":"2026-12-07T04:02:26.958Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":274,"status":200,"timestamp":"2026-12-07T04:02:31.189Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=rejected"}
+{"level":"info","message":"request","method":"POST","ms":532,"status":200,"timestamp":"2026-12-07T04:02:37.131Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":813,"status":200,"timestamp":"2026-12-07T04:02:45.908Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":200,"timestamp":"2026-12-07T04:02:46.275Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":304,"timestamp":"2026-12-07T04:02:46.547Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"POST","ms":533,"status":200,"timestamp":"2026-12-07T04:02:51.835Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":341,"status":401,"timestamp":"2026-12-07T04:03:01.149Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":445,"status":401,"timestamp":"2026-12-07T04:03:02.894Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":783,"status":200,"timestamp":"2026-12-07T04:03:18.193Z","url":"/api/auth/google"}
+{"level":"info","message":"request","method":"GET","ms":273,"status":304,"timestamp":"2026-12-07T04:03:18.561Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":269,"status":304,"timestamp":"2026-12-07T04:03:18.832Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"POST","ms":528,"status":200,"timestamp":"2026-12-07T04:03:30.064Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":12,"status":401,"timestamp":"2026-12-07T04:04:46.071Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"POST","ms":5,"status":401,"timestamp":"2026-12-07T04:05:29.293Z","url":"/api/auth/login"}
+{"level":"debug","message":"DEV OTP for hospital@gmail.com: 894329","timestamp":"2026-12-07T04:07:04.824Z"}
+{"level":"info","message":"request","method":"POST","ms":3828,"status":201,"timestamp":"2026-12-07T04:07:04.827Z","url":"/api/hospitals/register"}
+{"hospitalId":"6b1630e5bc293a62b25d2890","level":"info","message":"Auto verification completed","timestamp":"2026-12-07T04:07:05.922Z"}
+{"level":"info","message":"request","method":"POST","ms":1066,"status":200,"timestamp":"2026-12-07T04:07:13.040Z","url":"/api/auth/verify-otp"}
+{"level":"info","message":"request","method":"POST","ms":1070,"status":200,"timestamp":"2026-12-07T04:07:27.261Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":200,"timestamp":"2026-12-07T04:07:27.642Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":268,"status":304,"timestamp":"2026-12-07T04:07:27.919Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"POST","ms":530,"status":200,"timestamp":"2026-12-07T04:07:38.257Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":422,"status":200,"timestamp":"2026-12-07T04:07:41.630Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":273,"status":304,"timestamp":"2026-12-07T04:07:41.995Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":270,"status":304,"timestamp":"2026-12-07T04:07:42.002Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:07:42.270Z","url":"/api/admin/users?page=1&limit=10&search="}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:07:42.276Z","url":"/api/admin/stats"}
+{"level":"info","message":"request","method":"GET","ms":277,"status":200,"timestamp":"2026-12-07T04:07:43.526Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":277,"status":200,"timestamp":"2026-12-07T04:07:43.531Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":276,"status":304,"timestamp":"2026-12-07T04:07:43.808Z","url":"/api/admin/hospitals?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":277,"status":304,"timestamp":"2026-12-07T04:07:43.813Z","url":"/api/admin/hospitals/stats"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":200,"timestamp":"2026-12-07T04:07:48.013Z","url":"/api/admin/hospitals/6b1630e5bc293a62b25d2890"}
+{"level":"info","message":"request","method":"GET","ms":268,"status":304,"timestamp":"2026-12-07T04:07:48.284Z","url":"/api/admin/hospitals/6b1630e5bc293a62b25d2890"}
+{"level":"info","message":"request","method":"PATCH","ms":271,"status":200,"timestamp":"2026-12-07T04:07:53.614Z","url":"/api/admin/hospitals/6b1630e5bc293a62b25d2890/approve"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":200,"timestamp":"2026-12-07T04:07:53.892Z","url":"/api/admin/hospitals/6b1630e5bc293a62b25d2890"}
+{"level":"info","message":"request","method":"POST","ms":533,"status":200,"timestamp":"2026-12-07T04:09:29.402Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":605,"status":200,"timestamp":"2026-12-07T04:09:36.929Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":265,"status":200,"timestamp":"2026-12-07T04:09:37.288Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":264,"status":304,"timestamp":"2026-12-07T04:09:37.553Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":271,"status":200,"timestamp":"2026-12-07T04:09:37.839Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":274,"status":200,"timestamp":"2026-12-07T04:09:37.840Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":268,"status":304,"timestamp":"2026-12-07T04:09:38.109Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":270,"status":304,"timestamp":"2026-12-07T04:09:38.112Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"POST","ms":526,"status":200,"timestamp":"2026-12-07T04:09:44.405Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":892,"status":200,"timestamp":"2026-12-07T04:09:48.469Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":200,"timestamp":"2026-12-07T04:09:48.815Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":304,"timestamp":"2026-12-07T04:09:49.083Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":304,"timestamp":"2026-12-07T04:09:49.364Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":273,"status":304,"timestamp":"2026-12-07T04:09:49.365Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":270,"status":304,"timestamp":"2026-12-07T04:09:49.638Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":271,"status":304,"timestamp":"2026-12-07T04:09:49.642Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"POST","ms":534,"status":200,"timestamp":"2026-12-07T04:09:51.772Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":847,"status":200,"timestamp":"2026-12-07T04:09:58.482Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:09:58.866Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":268,"status":304,"timestamp":"2026-12-07T04:09:59.136Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":270,"status":200,"timestamp":"2026-12-07T04:10:05.087Z","url":"/api/hospitals/options"}
+{"level":"info","message":"request","method":"GET","ms":266,"status":304,"timestamp":"2026-12-07T04:10:05.355Z","url":"/api/hospitals/options"}
+{"level":"info","message":"request","method":"POST","ms":374,"status":201,"timestamp":"2026-12-07T04:12:27.422Z","url":"/api/medical-requests"}
+{"level":"info","message":"request","method":"GET","ms":273,"status":200,"timestamp":"2026-12-07T04:12:27.751Z","url":"/api/medical-requests/mine"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":304,"timestamp":"2026-12-07T04:12:28.022Z","url":"/api/medical-requests/mine"}
+{"level":"info","message":"request","method":"POST","ms":522,"status":200,"timestamp":"2026-12-07T04:12:33.129Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":997,"status":200,"timestamp":"2026-12-07T04:12:40.454Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":200,"timestamp":"2026-12-07T04:12:40.839Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":268,"status":304,"timestamp":"2026-12-07T04:12:41.108Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":274,"status":200,"timestamp":"2026-12-07T04:12:41.397Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":277,"status":200,"timestamp":"2026-12-07T04:12:41.407Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":268,"status":304,"timestamp":"2026-12-07T04:12:41.670Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":288,"status":304,"timestamp":"2026-12-07T04:12:41.700Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:12:44.491Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":271,"status":200,"timestamp":"2026-12-07T04:12:44.494Z","url":"/api/hospital/medical-requests?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":304,"timestamp":"2026-12-07T04:12:44.765Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":274,"status":304,"timestamp":"2026-12-07T04:12:44.774Z","url":"/api/hospital/medical-requests?page=1&limit=10&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":275,"status":304,"timestamp":"2026-12-07T04:12:47.332Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":272,"status":304,"timestamp":"2026-12-07T04:12:47.606Z","url":"/api/hospitals/me/status"}
+{"level":"info","message":"request","method":"GET","ms":269,"status":304,"timestamp":"2026-12-07T04:12:47.913Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":274,"status":304,"timestamp":"2026-12-07T04:12:47.922Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":263,"status":304,"timestamp":"2026-12-07T04:12:48.178Z","url":"/api/hospital/medical-requests/stats"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":304,"timestamp":"2026-12-07T04:12:48.191Z","url":"/api/hospital/medical-requests?page=1&limit=5&search=&status=pending"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":200,"timestamp":"2026-12-07T04:12:55.155Z","url":"/api/hospital/medical-requests/6b16322bbc293a62b25d2891"}
+{"level":"info","message":"request","method":"GET","ms":265,"status":304,"timestamp":"2026-12-07T04:12:55.422Z","url":"/api/hospital/medical-requests/6b16322bbc293a62b25d2891"}
+{"level":"info","message":"request","method":"PATCH","ms":275,"status":200,"timestamp":"2026-12-07T04:13:15.663Z","url":"/api/hospital/medical-requests/6b16322bbc293a62b25d2891/approve"}
+{"level":"info","message":"request","method":"GET","ms":265,"status":200,"timestamp":"2026-12-07T04:13:15.941Z","url":"/api/hospital/medical-requests/6b16322bbc293a62b25d2891"}
+{"level":"info","message":"request","method":"POST","ms":522,"status":200,"timestamp":"2026-12-07T04:13:20.768Z","url":"/api/auth/logout"}
+{"level":"info","message":"request","method":"POST","ms":870,"status":200,"timestamp":"2026-12-07T04:13:27.522Z","url":"/api/auth/login"}
+{"level":"info","message":"request","method":"GET","ms":413,"status":200,"timestamp":"2026-12-07T04:13:28.051Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":266,"status":304,"timestamp":"2026-12-07T04:13:28.318Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":268,"status":200,"timestamp":"2026-12-07T04:13:28.626Z","url":"/api/campaigns/6b16322bbc293a62b25d2891/photo"}
+{"level":"info","message":"request","method":"GET","ms":267,"status":200,"timestamp":"2026-12-07T04:13:28.897Z","url":"/api/campaigns/6b16322bbc293a62b25d2891/photo"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:15:53.724Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:15:54.082Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:16:01.055Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:16:01.391Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:16:01.668Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:16:16.893Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:16:17.250Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:16:17.544Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:16:24.883Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:16:38.863Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:16:39.224Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:16:39.532Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:16:59.567Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:17:08.420Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:17:08.707Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:17:09.004Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:17:19.574Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:17:19.871Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:17:20.146Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:17:26.435Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:17:26.769Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:17:27.044Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:18:17.712Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:18:18.066Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:18:18.346Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:18:49.408Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:18:49.757Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:18:50.074Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:19:11.206Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:19:11.562Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:19:11.871Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:19:33.234Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:19:33.591Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:19:33.872Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-07T04:27:41.581Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:27:41.983Z"}
+{"level":"info","message":"request","method":"POST","ms":684,"status":200,"timestamp":"2026-12-07T04:27:45.890Z","url":"/api/auth/refresh"}
+{"level":"info","message":"request","method":"GET","ms":351,"status":304,"timestamp":"2026-12-07T04:27:46.323Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":268,"status":304,"timestamp":"2026-12-07T04:27:46.592Z","url":"/api/campaigns?page=1&limit=3&search="}
+{"level":"info","message":"request","method":"GET","ms":351,"status":200,"timestamp":"2026-12-07T04:27:47.002Z","url":"/api/campaigns/6b16322bbc293a62b25d2891/photo"}
+{"level":"info","message":"request","method":"GET","ms":268,"status":200,"timestamp":"2026-12-07T04:27:47.278Z","url":"/api/campaigns/6b16322bbc293a62b25d2891/photo"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-07T04:41:14.724Z"}
+{"level":"error","message":"Redis error: Error: Connection timeout","timestamp":"2026-12-07T04:41:19.794Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:41:23.756Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:41:41.801Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T04:41:43.691Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T04:41:44.269Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T04:45:19.608Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T11:53:14.334Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T11:53:14.780Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T11:53:15.060Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T13:02:47.077Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T13:02:47.481Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T13:02:47.773Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T13:11:52.401Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T13:11:52.747Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T13:11:53.031Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-07T16:42:27.354Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T16:42:27.462Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T16:42:27.699Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T16:42:27.936Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T16:42:28.306Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T16:42:28.761Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T16:42:29.838Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-07T19:25:02.874Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:25:05.415Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:42:13.061Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:42:13.442Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:42:13.725Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:42:28.614Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:42:28.968Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:42:29.274Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:42:42.028Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:42:42.376Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:42:42.678Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:43:13.031Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:43:30.230Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:43:30.793Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:43:31.135Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:43:46.560Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:43:46.908Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:43:47.204Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:44:01.609Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:44:01.969Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:44:02.272Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:44:13.936Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:44:14.293Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:44:14.584Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:44:23.447Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:44:23.800Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:44:24.088Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:44:33.977Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:44:34.299Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:44:34.597Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:44:45.178Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:44:45.518Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:44:45.800Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:44:56.815Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:44:57.144Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:44:57.436Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:45:06.500Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:45:06.847Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:45:07.152Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:45:23.502Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:45:23.879Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:45:24.194Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:45:39.655Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:45:40.011Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:45:40.326Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:45:56.548Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:45:56.905Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:45:57.202Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:46:10.767Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:46:11.128Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:46:11.434Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:46:37.389Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:46:37.726Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:46:38.014Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:46:46.495Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:46:46.845Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:46:47.131Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:47:07.832Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:47:08.198Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:47:08.511Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:47:24.796Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:47:25.173Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:47:25.477Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:47:43.061Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:47:43.444Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:47:43.781Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:47:53.913Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:47:54.239Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:47:54.531Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:48:05.998Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:48:06.374Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:48:06.683Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:48:16.965Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:48:17.376Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:48:26.943Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:48:27.289Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:48:27.678Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:48:51.910Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:48:52.263Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:48:52.566Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:49:03.319Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:49:03.657Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:49:03.944Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:49:14.017Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:49:14.368Z"}
+{"error":{"message":"TypeInfo not known for \"AuthController\"","name":"Error","stack":"Error: TypeInfo not known for \"AuthController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:131:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:49:14.684Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:49:58.286Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:49:58.646Z"}
+{"error":{"message":"TypeInfo not known for \"UserController\"","name":"Error","stack":"Error: TypeInfo not known for \"UserController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:132:24)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:49:58.953Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:50:09.251Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:50:09.577Z"}
+{"error":{"message":"TypeInfo not known for \"HospitalController\"","name":"Error","stack":"Error: TypeInfo not known for \"HospitalController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:133:28)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:50:09.853Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:50:32.233Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:50:32.607Z"}
+{"error":{"message":"TypeInfo not known for \"AdminHospitalController\"","name":"Error","stack":"Error: TypeInfo not known for \"AdminHospitalController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:135:33)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:50:32.935Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:50:42.164Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:50:42.518Z"}
+{"error":{"message":"TypeInfo not known for \"MedicalRequestController\"","name":"Error","stack":"Error: TypeInfo not known for \"MedicalRequestController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:136:34)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:50:42.855Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:50:55.789Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:51:06.929Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:51:07.326Z"}
+{"error":{"message":"TypeInfo not known for \"CampaignController\"","name":"Error","stack":"Error: TypeInfo not known for \"CampaignController\"\n    at C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:298:27\n    at InternalDependencyContainer.construct (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:303:11)\n    at InternalDependencyContainer.resolveRegistration (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:169:51)\n    at InternalDependencyContainer.resolve (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\tsyringe\\dist\\cjs\\dependency-container.js:112:33)\n    at resolveAppDependencies (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\di\\container.ts:139:28)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:49)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-07T19:51:07.749Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-07T19:51:23.463Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-07T19:51:23.802Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-07T19:51:24.109Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-08T04:51:58.368Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T04:51:58.752Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-08T04:51:59.037Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":1409,"status":200,"timestamp":"2026-12-08T05:21:44.419Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":303,"status":304,"timestamp":"2026-12-08T05:21:45.030Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":276,"status":304,"timestamp":"2026-12-08T05:21:45.308Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":283,"status":200,"timestamp":"2026-12-08T05:21:45.719Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":269,"status":200,"timestamp":"2026-12-08T05:21:45.989Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":542,"status":200,"timestamp":"2026-12-08T05:22:15.856Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":280,"status":304,"timestamp":"2026-12-08T05:22:16.221Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":282,"status":304,"timestamp":"2026-12-08T05:22:16.505Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":269,"status":200,"timestamp":"2026-12-08T05:22:16.788Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":267,"status":200,"timestamp":"2026-12-08T05:22:17.058Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":558,"status":200,"timestamp":"2026-12-08T05:22:51.938Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":633,"status":304,"timestamp":"2026-12-08T05:22:52.595Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":773,"status":304,"timestamp":"2026-12-08T05:22:53.372Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":275,"status":200,"timestamp":"2026-12-08T05:22:53.657Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":266,"status":200,"timestamp":"2026-12-08T05:22:53.925Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":541,"status":200,"timestamp":"2026-12-08T05:22:56.798Z"}
+{"level":"debug","message":"DEV OTP for testt1@gmail.com: 969093","timestamp":"2026-12-08T05:26:21.892Z"}
+{"level":"http","message":"POST /api/users/signup","ms":3920,"status":201,"timestamp":"2026-12-08T05:26:21.894Z"}
+{"level":"http","message":"POST /api/auth/verify-otp","ms":794,"status":400,"timestamp":"2026-12-08T05:26:40.408Z"}
+{"level":"http","message":"POST /api/auth/verify-otp","ms":1212,"status":200,"timestamp":"2026-12-08T05:26:45.756Z"}
+{"level":"http","message":"POST /api/auth/login","ms":596,"status":200,"timestamp":"2026-12-08T05:26:49.694Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":283,"status":304,"timestamp":"2026-12-08T05:26:50.017Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":270,"status":304,"timestamp":"2026-12-08T05:26:50.290Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":272,"status":200,"timestamp":"2026-12-08T05:26:50.579Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":273,"status":200,"timestamp":"2026-12-08T05:26:50.854Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891","ms":324,"status":200,"timestamp":"2026-12-08T05:26:59.760Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891","ms":290,"status":304,"timestamp":"2026-12-08T05:27:00.052Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":273,"status":200,"timestamp":"2026-12-08T05:27:00.361Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":316,"status":200,"timestamp":"2026-12-08T05:27:00.678Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":275,"status":304,"timestamp":"2026-12-08T05:27:13.320Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":381,"status":304,"timestamp":"2026-12-08T05:27:13.703Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":265,"status":200,"timestamp":"2026-12-08T05:27:13.976Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":273,"status":200,"timestamp":"2026-12-08T05:27:14.250Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":279,"status":200,"timestamp":"2026-12-08T05:27:18.217Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":326,"status":304,"timestamp":"2026-12-08T05:27:18.546Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":386,"status":200,"timestamp":"2026-12-08T05:27:18.942Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":288,"status":200,"timestamp":"2026-12-08T05:27:19.231Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":335,"status":304,"timestamp":"2026-12-08T05:27:21.236Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":267,"status":304,"timestamp":"2026-12-08T05:27:21.505Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":273,"status":200,"timestamp":"2026-12-08T05:27:21.786Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":313,"status":200,"timestamp":"2026-12-08T05:27:22.101Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":287,"status":200,"timestamp":"2026-12-08T05:27:23.477Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":282,"status":304,"timestamp":"2026-12-08T05:27:23.760Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":302,"status":304,"timestamp":"2026-12-08T05:27:27.702Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":286,"status":304,"timestamp":"2026-12-08T05:27:27.992Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":330,"status":200,"timestamp":"2026-12-08T05:27:28.331Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":282,"status":200,"timestamp":"2026-12-08T05:27:28.615Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":266,"status":304,"timestamp":"2026-12-08T05:27:33.040Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":298,"status":304,"timestamp":"2026-12-08T05:27:33.340Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":280,"status":200,"timestamp":"2026-12-08T05:27:33.629Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":268,"status":200,"timestamp":"2026-12-08T05:27:33.899Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":275,"status":304,"timestamp":"2026-12-08T05:27:36.441Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":269,"status":304,"timestamp":"2026-12-08T05:27:36.711Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":307,"status":200,"timestamp":"2026-12-08T05:27:37.030Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":316,"status":200,"timestamp":"2026-12-08T05:27:37.347Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":268,"status":200,"timestamp":"2026-12-08T05:27:47.681Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":266,"status":304,"timestamp":"2026-12-08T05:27:47.949Z"}
+{"level":"http","message":"GET /api/hospitals/options","ms":270,"status":304,"timestamp":"2026-12-08T05:27:49.939Z"}
+{"level":"http","message":"GET /api/hospitals/options","ms":276,"status":304,"timestamp":"2026-12-08T05:27:50.217Z"}
+{"level":"http","message":"POST /api/medical-requests","ms":339,"status":201,"timestamp":"2026-12-08T05:32:44.633Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":267,"status":200,"timestamp":"2026-12-08T05:32:44.932Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":282,"status":304,"timestamp":"2026-12-08T05:32:45.215Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":300,"status":304,"timestamp":"2026-12-08T05:32:55.382Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":267,"status":304,"timestamp":"2026-12-08T05:32:55.652Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":286,"status":304,"timestamp":"2026-12-08T05:32:59.432Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":543,"status":200,"timestamp":"2026-12-08T05:33:09.903Z"}
+{"level":"http","message":"POST /api/auth/login","ms":713,"status":200,"timestamp":"2026-12-08T05:33:18.606Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":282,"status":200,"timestamp":"2026-12-08T05:33:18.945Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":280,"status":304,"timestamp":"2026-12-08T05:33:19.229Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=5&search=&status=pending","ms":344,"status":200,"timestamp":"2026-12-08T05:33:19.593Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":345,"status":200,"timestamp":"2026-12-08T05:33:19.595Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":275,"status":304,"timestamp":"2026-12-08T05:33:19.872Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=5&search=&status=pending","ms":277,"status":304,"timestamp":"2026-12-08T05:33:19.873Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/6b17967caf7d8b051a0240d0","ms":283,"status":200,"timestamp":"2026-12-08T05:33:32.947Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/6b17967caf7d8b051a0240d0","ms":269,"status":304,"timestamp":"2026-12-08T05:33:33.219Z"}
+{"level":"http","message":"PATCH /api/hospital/medical-requests/6b17967caf7d8b051a0240d0/approve","ms":288,"status":200,"timestamp":"2026-12-08T05:33:55.256Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/6b17967caf7d8b051a0240d0","ms":277,"status":200,"timestamp":"2026-12-08T05:33:55.549Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":582,"status":200,"timestamp":"2026-12-08T05:33:59.150Z"}
+{"level":"http","message":"POST /api/auth/login","ms":642,"status":200,"timestamp":"2026-12-08T05:34:18.336Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":311,"status":200,"timestamp":"2026-12-08T05:34:18.713Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":310,"status":304,"timestamp":"2026-12-08T05:34:19.025Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":270,"status":200,"timestamp":"2026-12-08T05:34:19.306Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":274,"status":200,"timestamp":"2026-12-08T05:34:19.315Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":298,"status":200,"timestamp":"2026-12-08T05:34:19.606Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":291,"status":200,"timestamp":"2026-12-08T05:34:19.607Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0","ms":314,"status":200,"timestamp":"2026-12-08T05:34:26.649Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0","ms":269,"status":304,"timestamp":"2026-12-08T05:34:26.920Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":273,"status":200,"timestamp":"2026-12-08T05:34:27.204Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":277,"status":200,"timestamp":"2026-12-08T05:34:27.483Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":543,"status":200,"timestamp":"2026-12-08T05:34:40.601Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":2,"status":401,"timestamp":"2026-12-08T05:39:37.407Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":1,"status":401,"timestamp":"2026-12-08T05:40:42.284Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":1,"status":401,"timestamp":"2026-12-08T05:41:10.064Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":1,"status":401,"timestamp":"2026-12-08T05:41:34.116Z"}
+{"level":"debug","message":"DEV OTP for lisie@gmail.com: 378684","timestamp":"2026-12-08T05:44:12.287Z"}
+{"level":"http","message":"POST /api/hospitals/register","ms":3839,"status":201,"timestamp":"2026-12-08T05:44:12.289Z"}
+{"hospitalId":"6b179928af7d8b051a0240d1","level":"info","message":"Auto verification completed","timestamp":"2026-12-08T05:44:13.639Z"}
+{"level":"http","message":"POST /api/auth/verify-otp","ms":1071,"status":200,"timestamp":"2026-12-08T05:44:27.646Z"}
+{"level":"http","message":"POST /api/auth/login","ms":614,"status":200,"timestamp":"2026-12-08T05:44:40.578Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":280,"status":200,"timestamp":"2026-12-08T05:44:40.924Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":288,"status":304,"timestamp":"2026-12-08T05:44:41.213Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":558,"status":200,"timestamp":"2026-12-08T05:44:48.800Z"}
+{"level":"http","message":"POST /api/auth/login","ms":376,"status":200,"timestamp":"2026-12-08T05:44:52.365Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":295,"status":200,"timestamp":"2026-12-08T05:44:52.767Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":314,"status":200,"timestamp":"2026-12-08T05:44:52.786Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":281,"status":304,"timestamp":"2026-12-08T05:44:53.050Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":277,"status":304,"timestamp":"2026-12-08T05:44:53.067Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":278,"status":200,"timestamp":"2026-12-08T05:44:55.549Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":279,"status":200,"timestamp":"2026-12-08T05:44:55.553Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":268,"status":304,"timestamp":"2026-12-08T05:44:55.824Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":276,"status":304,"timestamp":"2026-12-08T05:44:55.831Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b179928af7d8b051a0240d1","ms":288,"status":200,"timestamp":"2026-12-08T05:45:01.031Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b179928af7d8b051a0240d1","ms":277,"status":304,"timestamp":"2026-12-08T05:45:01.310Z"}
+{"adminId":"6ad0870861e9ef08b5169d3d","field":"state","from":"ernakulam","hospitalId":"6b179928af7d8b051a0240d1","level":"info","message":"Hospital field corrected from verification","timestamp":"2026-12-08T05:45:11.359Z","to":"Kerala"}
+{"level":"http","message":"PATCH /api/admin/hospitals/6b179928af7d8b051a0240d1/verification/apply","ms":287,"status":200,"timestamp":"2026-12-08T05:45:11.362Z"}
+{"hospitalId":"6b179928af7d8b051a0240d1","level":"info","message":"Auto verification completed","timestamp":"2026-12-08T05:45:12.493Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b179928af7d8b051a0240d1","ms":274,"status":200,"timestamp":"2026-12-08T05:45:13.154Z"}
+{"level":"http","message":"POST /api/admin/hospitals/6b179928af7d8b051a0240d1/verification/rerun","ms":286,"status":200,"timestamp":"2026-12-08T05:46:20.895Z"}
+{"hospitalId":"6b179928af7d8b051a0240d1","level":"info","message":"Auto verification completed","timestamp":"2026-12-08T05:46:21.893Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b179928af7d8b051a0240d1","ms":282,"status":200,"timestamp":"2026-12-08T05:46:22.693Z"}
+{"adminId":"6ad0870861e9ef08b5169d3d","field":"district","from":"kerala","hospitalId":"6b179928af7d8b051a0240d1","level":"info","message":"Hospital field corrected from verification","timestamp":"2026-12-08T05:46:26.520Z","to":"Ernakulam"}
+{"level":"http","message":"PATCH /api/admin/hospitals/6b179928af7d8b051a0240d1/verification/apply","ms":276,"status":200,"timestamp":"2026-12-08T05:46:26.523Z"}
+{"hospitalId":"6b179928af7d8b051a0240d1","level":"info","message":"Auto verification completed","timestamp":"2026-12-08T05:46:27.382Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b179928af7d8b051a0240d1","ms":268,"status":200,"timestamp":"2026-12-08T05:46:28.304Z"}
+{"level":"http","message":"PATCH /api/admin/hospitals/6b179928af7d8b051a0240d1/approve","ms":278,"status":200,"timestamp":"2026-12-08T05:46:58.211Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b179928af7d8b051a0240d1","ms":268,"status":200,"timestamp":"2026-12-08T05:46:58.493Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":274,"status":403,"timestamp":"2026-12-08T05:47:02.999Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":274,"status":403,"timestamp":"2026-12-08T05:47:02.999Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":292,"status":403,"timestamp":"2026-12-08T05:47:03.292Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":291,"status":403,"timestamp":"2026-12-08T05:47:03.292Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=approved","ms":273,"status":403,"timestamp":"2026-12-08T05:47:08.924Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=pending","ms":271,"status":403,"timestamp":"2026-12-08T05:48:21.800Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":278,"status":403,"timestamp":"2026-12-08T05:48:22.921Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":264,"status":403,"timestamp":"2026-12-08T05:48:29.606Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":263,"status":403,"timestamp":"2026-12-08T05:48:29.607Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=pending","ms":265,"status":403,"timestamp":"2026-12-08T05:48:37.877Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":281,"status":304,"timestamp":"2026-12-08T05:48:39.592Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":289,"status":304,"timestamp":"2026-12-08T05:48:39.596Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":271,"status":304,"timestamp":"2026-12-08T05:48:39.869Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":272,"status":304,"timestamp":"2026-12-08T05:48:39.873Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":287,"status":200,"timestamp":"2026-12-08T05:48:46.401Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":294,"status":200,"timestamp":"2026-12-08T05:48:46.404Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":282,"status":304,"timestamp":"2026-12-08T05:48:46.687Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":282,"status":304,"timestamp":"2026-12-08T05:48:46.690Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":281,"status":403,"timestamp":"2026-12-08T05:48:47.706Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":1263,"status":403,"timestamp":"2026-12-08T05:48:48.694Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":987,"status":403,"timestamp":"2026-12-08T05:48:48.694Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":265,"status":403,"timestamp":"2026-12-08T05:48:48.961Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":269,"status":304,"timestamp":"2026-12-08T05:48:54.780Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":273,"status":304,"timestamp":"2026-12-08T05:48:54.784Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":274,"status":304,"timestamp":"2026-12-08T05:48:55.060Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":273,"status":304,"timestamp":"2026-12-08T05:48:55.062Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":275,"status":304,"timestamp":"2026-12-08T05:48:56.707Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":281,"status":304,"timestamp":"2026-12-08T05:48:56.711Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":272,"status":304,"timestamp":"2026-12-08T05:48:56.984Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":271,"status":304,"timestamp":"2026-12-08T05:48:56.986Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":267,"status":403,"timestamp":"2026-12-08T05:48:57.599Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":265,"status":403,"timestamp":"2026-12-08T05:48:57.600Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":263,"status":403,"timestamp":"2026-12-08T05:48:57.865Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":263,"status":403,"timestamp":"2026-12-08T05:48:57.867Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":272,"status":304,"timestamp":"2026-12-08T05:48:58.513Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":272,"status":304,"timestamp":"2026-12-08T05:48:58.515Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":271,"status":304,"timestamp":"2026-12-08T05:48:58.797Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":275,"status":304,"timestamp":"2026-12-08T05:48:58.799Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=approved","ms":270,"status":200,"timestamp":"2026-12-08T05:49:07.569Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":276,"status":304,"timestamp":"2026-12-08T05:49:15.972Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":280,"status":304,"timestamp":"2026-12-08T05:49:15.980Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":275,"status":304,"timestamp":"2026-12-08T05:49:16.251Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":275,"status":304,"timestamp":"2026-12-08T05:49:16.258Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":276,"status":304,"timestamp":"2026-12-08T05:49:18.042Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":283,"status":304,"timestamp":"2026-12-08T05:49:18.047Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":270,"status":304,"timestamp":"2026-12-08T05:49:18.318Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":267,"status":304,"timestamp":"2026-12-08T05:49:18.320Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":265,"status":403,"timestamp":"2026-12-08T05:49:20.618Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":263,"status":403,"timestamp":"2026-12-08T05:49:20.619Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":278,"status":403,"timestamp":"2026-12-08T05:49:20.900Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":276,"status":403,"timestamp":"2026-12-08T05:49:20.901Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=pending","ms":265,"status":403,"timestamp":"2026-12-08T05:49:22.204Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=approved","ms":278,"status":403,"timestamp":"2026-12-08T05:49:46.474Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=rejected","ms":276,"status":403,"timestamp":"2026-12-08T05:49:47.197Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":276,"status":304,"timestamp":"2026-12-08T05:49:49.496Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":282,"status":304,"timestamp":"2026-12-08T05:49:49.500Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":288,"status":304,"timestamp":"2026-12-08T05:49:49.789Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":287,"status":304,"timestamp":"2026-12-08T05:49:49.791Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":275,"status":304,"timestamp":"2026-12-08T05:49:52.382Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":280,"status":304,"timestamp":"2026-12-08T05:49:52.385Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":269,"status":304,"timestamp":"2026-12-08T05:49:52.656Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":268,"status":304,"timestamp":"2026-12-08T05:49:52.657Z"}
+{"level":"http","message":"PATCH /api/admin/users/6b1794faaf7d8b051a0240cf/block","ms":813,"status":200,"timestamp":"2026-12-08T05:50:01.885Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":270,"status":200,"timestamp":"2026-12-08T05:50:02.178Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":276,"status":200,"timestamp":"2026-12-08T05:50:02.180Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":531,"status":200,"timestamp":"2026-12-08T05:50:10.596Z"}
+{"level":"http","message":"POST /api/auth/login","ms":324,"status":403,"timestamp":"2026-12-08T05:50:16.960Z"}
+{"level":"http","message":"POST /api/auth/login","ms":366,"status":200,"timestamp":"2026-12-08T05:50:24.212Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":280,"status":304,"timestamp":"2026-12-08T05:50:24.542Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":1247,"status":304,"timestamp":"2026-12-08T05:50:25.513Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":971,"status":304,"timestamp":"2026-12-08T05:50:25.514Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":265,"status":304,"timestamp":"2026-12-08T05:50:25.780Z"}
+{"level":"http","message":"PATCH /api/admin/users/6b1794faaf7d8b051a0240cf/block","ms":297,"status":200,"timestamp":"2026-12-08T05:50:28.041Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":271,"status":200,"timestamp":"2026-12-08T05:50:28.324Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":276,"status":200,"timestamp":"2026-12-08T05:50:28.326Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":566,"status":200,"timestamp":"2026-12-08T05:50:32.070Z"}
+{"level":"http","message":"POST /api/auth/login","ms":622,"status":200,"timestamp":"2026-12-08T05:50:40.539Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":277,"status":304,"timestamp":"2026-12-08T05:50:40.893Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":282,"status":304,"timestamp":"2026-12-08T05:50:41.176Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":280,"status":200,"timestamp":"2026-12-08T05:50:41.498Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":283,"status":200,"timestamp":"2026-12-08T05:50:41.499Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":294,"status":200,"timestamp":"2026-12-08T05:50:41.795Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":293,"status":200,"timestamp":"2026-12-08T05:50:41.796Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":273,"status":200,"timestamp":"2026-12-08T05:50:54.847Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":285,"status":304,"timestamp":"2026-12-08T05:50:55.136Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":283,"status":200,"timestamp":"2026-12-08T05:50:57.085Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":272,"status":304,"timestamp":"2026-12-08T05:50:57.358Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":276,"status":200,"timestamp":"2026-12-08T05:50:57.643Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":279,"status":200,"timestamp":"2026-12-08T05:50:57.644Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":276,"status":200,"timestamp":"2026-12-08T05:50:57.922Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":277,"status":200,"timestamp":"2026-12-08T05:50:57.924Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":276,"status":304,"timestamp":"2026-12-08T05:50:58.718Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":279,"status":304,"timestamp":"2026-12-08T05:50:59.000Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":271,"status":200,"timestamp":"2026-12-08T05:50:59.294Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":276,"status":200,"timestamp":"2026-12-08T05:50:59.296Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":272,"status":200,"timestamp":"2026-12-08T05:50:59.569Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":270,"status":200,"timestamp":"2026-12-08T05:50:59.571Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":275,"status":304,"timestamp":"2026-12-08T05:51:00.141Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":265,"status":304,"timestamp":"2026-12-08T05:51:00.408Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":273,"status":200,"timestamp":"2026-12-08T05:51:00.687Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":275,"status":200,"timestamp":"2026-12-08T05:51:00.688Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":271,"status":200,"timestamp":"2026-12-08T05:51:00.960Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":277,"status":200,"timestamp":"2026-12-08T05:51:00.967Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":278,"status":304,"timestamp":"2026-12-08T05:51:01.353Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":277,"status":304,"timestamp":"2026-12-08T05:51:01.633Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":279,"status":200,"timestamp":"2026-12-08T05:51:01.922Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":281,"status":200,"timestamp":"2026-12-08T05:51:01.923Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":281,"status":200,"timestamp":"2026-12-08T05:51:02.206Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":278,"status":200,"timestamp":"2026-12-08T05:51:02.207Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":278,"status":304,"timestamp":"2026-12-08T05:51:03.016Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":277,"status":304,"timestamp":"2026-12-08T05:51:03.297Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":272,"status":304,"timestamp":"2026-12-08T05:51:03.770Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":298,"status":304,"timestamp":"2026-12-08T05:51:04.070Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":272,"status":200,"timestamp":"2026-12-08T05:51:04.361Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":271,"status":200,"timestamp":"2026-12-08T05:51:04.362Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":273,"status":200,"timestamp":"2026-12-08T05:51:04.637Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":272,"status":200,"timestamp":"2026-12-08T05:51:04.638Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":270,"status":304,"timestamp":"2026-12-08T05:51:05.778Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":272,"status":304,"timestamp":"2026-12-08T05:51:06.053Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":281,"status":200,"timestamp":"2026-12-08T05:51:06.344Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":279,"status":200,"timestamp":"2026-12-08T05:51:06.345Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":278,"status":200,"timestamp":"2026-12-08T05:51:06.625Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":278,"status":200,"timestamp":"2026-12-08T05:51:06.626Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":307,"status":304,"timestamp":"2026-12-08T05:51:06.803Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=12&search=","ms":274,"status":304,"timestamp":"2026-12-08T05:51:07.080Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":319,"status":200,"timestamp":"2026-12-08T05:51:07.404Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":319,"status":200,"timestamp":"2026-12-08T05:51:07.405Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":288,"status":304,"timestamp":"2026-12-08T05:51:07.699Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":298,"status":200,"timestamp":"2026-12-08T05:51:07.706Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":301,"status":200,"timestamp":"2026-12-08T05:51:07.708Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":280,"status":304,"timestamp":"2026-12-08T05:51:07.981Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":559,"status":200,"timestamp":"2026-12-08T05:51:15.330Z"}
+{"level":"http","message":"POST /api/auth/login","ms":664,"status":200,"timestamp":"2026-12-08T05:51:23.412Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":269,"status":304,"timestamp":"2026-12-08T05:51:23.734Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":268,"status":304,"timestamp":"2026-12-08T05:51:24.005Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":266,"status":200,"timestamp":"2026-12-08T05:51:29.435Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":311,"status":304,"timestamp":"2026-12-08T05:51:29.748Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":276,"status":304,"timestamp":"2026-12-08T05:51:39.562Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":307,"status":304,"timestamp":"2026-12-08T05:51:41.658Z"}
+{"level":"http","message":"GET /api/hospitals?page=1&limit=12&search=","ms":270,"status":304,"timestamp":"2026-12-08T05:51:41.929Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":536,"status":200,"timestamp":"2026-12-08T05:51:47.360Z"}
+{"level":"http","message":"POST /api/auth/login","ms":366,"status":200,"timestamp":"2026-12-08T05:51:51.242Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":278,"status":304,"timestamp":"2026-12-08T05:51:51.592Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":282,"status":304,"timestamp":"2026-12-08T05:51:51.594Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":309,"status":304,"timestamp":"2026-12-08T05:51:51.904Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":308,"status":304,"timestamp":"2026-12-08T05:51:51.906Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":272,"status":403,"timestamp":"2026-12-08T05:51:52.521Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":272,"status":403,"timestamp":"2026-12-08T05:51:52.522Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":297,"status":403,"timestamp":"2026-12-08T05:51:52.822Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":295,"status":403,"timestamp":"2026-12-08T05:51:52.823Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=pending","ms":273,"status":403,"timestamp":"2026-12-08T05:51:54.260Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":279,"status":304,"timestamp":"2026-12-08T05:52:07.881Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":280,"status":304,"timestamp":"2026-12-08T05:52:07.883Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":285,"status":304,"timestamp":"2026-12-08T05:52:08.176Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":293,"status":304,"timestamp":"2026-12-08T05:52:08.179Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":290,"status":304,"timestamp":"2026-12-08T05:52:09.281Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":298,"status":304,"timestamp":"2026-12-08T05:52:09.284Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":270,"status":304,"timestamp":"2026-12-08T05:52:09.559Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":275,"status":304,"timestamp":"2026-12-08T05:52:09.560Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":270,"status":304,"timestamp":"2026-12-08T05:52:11.330Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":272,"status":304,"timestamp":"2026-12-08T05:52:11.334Z"}
+{"level":"http","message":"GET /api/admin/hospitals/stats","ms":274,"status":304,"timestamp":"2026-12-08T05:52:11.612Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":278,"status":304,"timestamp":"2026-12-08T05:52:11.613Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=approved","ms":309,"status":304,"timestamp":"2026-12-08T05:52:14.120Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=pending","ms":267,"status":304,"timestamp":"2026-12-08T05:52:20.501Z"}
+{"level":"http","message":"GET /api/admin/hospitals?page=1&limit=10&search=&status=approved","ms":276,"status":304,"timestamp":"2026-12-08T05:52:25.745Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b1630e5bc293a62b25d2890","ms":265,"status":304,"timestamp":"2026-12-08T05:52:30.929Z"}
+{"level":"http","message":"GET /api/admin/hospitals/6b1630e5bc293a62b25d2890","ms":285,"status":304,"timestamp":"2026-12-08T05:52:31.217Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":269,"status":304,"timestamp":"2026-12-08T05:52:42.456Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":274,"status":304,"timestamp":"2026-12-08T05:52:42.464Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":268,"status":304,"timestamp":"2026-12-08T05:52:42.727Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":266,"status":304,"timestamp":"2026-12-08T05:52:42.733Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":265,"status":403,"timestamp":"2026-12-08T05:52:43.346Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":264,"status":403,"timestamp":"2026-12-08T05:52:43.346Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":267,"status":403,"timestamp":"2026-12-08T05:52:43.615Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":266,"status":403,"timestamp":"2026-12-08T05:52:43.615Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":568,"status":200,"timestamp":"2026-12-08T05:54:41.740Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":298,"status":304,"timestamp":"2026-12-08T05:54:42.175Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":303,"status":304,"timestamp":"2026-12-08T05:54:42.179Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":295,"status":304,"timestamp":"2026-12-08T05:54:42.475Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":296,"status":304,"timestamp":"2026-12-08T05:54:42.477Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":525,"status":200,"timestamp":"2026-12-08T05:54:43.734Z"}
+{"level":"http","message":"POST /api/auth/login","ms":344,"status":200,"timestamp":"2026-12-08T05:54:46.392Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":264,"status":304,"timestamp":"2026-12-08T05:54:46.693Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":270,"status":304,"timestamp":"2026-12-08T05:54:46.702Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":281,"status":304,"timestamp":"2026-12-08T05:54:46.976Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":272,"status":304,"timestamp":"2026-12-08T05:54:46.977Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":269,"status":403,"timestamp":"2026-12-08T05:54:47.812Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":268,"status":403,"timestamp":"2026-12-08T05:54:47.812Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":263,"status":403,"timestamp":"2026-12-08T05:54:48.078Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":263,"status":403,"timestamp":"2026-12-08T05:54:48.079Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-08T05:57:16.157Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T05:57:16.490Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-08T05:57:16.794Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-08T05:57:20.923Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T05:57:21.330Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-08T05:57:21.618Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":594,"status":200,"timestamp":"2026-12-08T05:57:29.292Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":285,"status":403,"timestamp":"2026-12-08T05:57:29.603Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":283,"status":403,"timestamp":"2026-12-08T05:57:29.604Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":313,"status":403,"timestamp":"2026-12-08T05:57:29.919Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":313,"status":403,"timestamp":"2026-12-08T05:57:29.920Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-08T05:58:27.718Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T05:58:28.070Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-08T05:58:28.374Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-08T06:00:08.060Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T06:00:08.405Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-08T06:00:08.685Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":583,"status":200,"timestamp":"2026-12-08T06:00:15.386Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":275,"status":403,"timestamp":"2026-12-08T06:00:15.691Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":273,"status":403,"timestamp":"2026-12-08T06:00:15.692Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":279,"status":403,"timestamp":"2026-12-08T06:00:15.971Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":277,"status":403,"timestamp":"2026-12-08T06:00:15.972Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":266,"status":403,"timestamp":"2026-12-08T06:00:17.535Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":263,"status":403,"timestamp":"2026-12-08T06:00:17.537Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-08T06:05:43.463Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T06:05:43.796Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-08T06:05:44.094Z"}
+{"level":"http","message":"POST /api/auth/login","ms":429,"status":200,"timestamp":"2026-12-08T06:05:46.671Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":305,"status":200,"timestamp":"2026-12-08T06:05:47.044Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":302,"status":200,"timestamp":"2026-12-08T06:05:47.045Z"}
+{"level":"http","message":"GET /api/admin/medical-requests/stats","ms":263,"status":304,"timestamp":"2026-12-08T06:05:47.311Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":267,"status":304,"timestamp":"2026-12-08T06:05:47.313Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=pending","ms":272,"status":200,"timestamp":"2026-12-08T06:05:56.609Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=approved","ms":262,"status":200,"timestamp":"2026-12-08T06:05:57.389Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=rejected","ms":269,"status":200,"timestamp":"2026-12-08T06:05:58.068Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=approved","ms":275,"status":304,"timestamp":"2026-12-08T06:05:59.141Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=&status=pending","ms":270,"status":304,"timestamp":"2026-12-08T06:05:59.946Z"}
+{"level":"http","message":"GET /api/admin/medical-requests?page=1&limit=10&search=","ms":267,"status":304,"timestamp":"2026-12-08T06:06:01.116Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":266,"status":304,"timestamp":"2026-12-08T06:06:03.252Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":270,"status":304,"timestamp":"2026-12-08T06:06:03.254Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":271,"status":304,"timestamp":"2026-12-08T06:06:03.525Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":272,"status":304,"timestamp":"2026-12-08T06:06:03.527Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":590,"status":200,"timestamp":"2026-12-08T06:34:54.901Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":309,"status":304,"timestamp":"2026-12-08T06:34:55.409Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":308,"status":304,"timestamp":"2026-12-08T06:34:55.411Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":264,"status":304,"timestamp":"2026-12-08T06:34:55.677Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":269,"status":304,"timestamp":"2026-12-08T06:34:55.680Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":658,"status":200,"timestamp":"2026-12-08T06:48:31.309Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":321,"status":304,"timestamp":"2026-12-08T06:48:31.813Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":320,"status":304,"timestamp":"2026-12-08T06:48:31.815Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":260,"status":304,"timestamp":"2026-12-08T06:48:32.077Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":263,"status":304,"timestamp":"2026-12-08T06:48:32.079Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":523,"status":200,"timestamp":"2026-12-08T06:50:34.617Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":261,"status":304,"timestamp":"2026-12-08T06:50:34.944Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":265,"status":304,"timestamp":"2026-12-08T06:50:34.945Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":291,"status":304,"timestamp":"2026-12-08T06:50:35.239Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":292,"status":304,"timestamp":"2026-12-08T06:50:35.240Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":626,"status":200,"timestamp":"2026-12-08T07:11:07.781Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":264,"status":304,"timestamp":"2026-12-08T07:11:08.203Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":276,"status":304,"timestamp":"2026-12-08T07:11:08.207Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":265,"status":304,"timestamp":"2026-12-08T07:11:08.474Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":266,"status":304,"timestamp":"2026-12-08T07:11:08.475Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":587,"status":200,"timestamp":"2026-12-08T07:35:04.859Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":330,"status":304,"timestamp":"2026-12-08T07:35:05.324Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":333,"status":304,"timestamp":"2026-12-08T07:35:05.327Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":270,"status":304,"timestamp":"2026-12-08T07:35:05.602Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":275,"status":304,"timestamp":"2026-12-08T07:35:05.607Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-08T08:28:04.897Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T08:28:05.381Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":686,"status":200,"timestamp":"2026-12-08T08:29:43.831Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":336,"status":304,"timestamp":"2026-12-08T08:29:44.389Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":360,"status":304,"timestamp":"2026-12-08T08:29:44.406Z"}
+{"level":"http","message":"GET /api/admin/stats","ms":281,"status":304,"timestamp":"2026-12-08T08:29:44.691Z"}
+{"level":"http","message":"GET /api/admin/users?page=1&limit=10&search=","ms":278,"status":304,"timestamp":"2026-12-08T08:29:44.694Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":544,"status":200,"timestamp":"2026-12-08T08:29:45.874Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":17,"status":401,"timestamp":"2026-12-08T08:29:53.010Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-08T09:41:07.949Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T09:41:08.029Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T09:41:08.115Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T09:41:08.353Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T09:41:08.629Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T09:41:09.135Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T09:41:10.019Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T09:41:11.736Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T10:10:46.388Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T10:10:48.628Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T10:10:50.663Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-08T10:10:54.505Z"}
+{"level":"error","message":"Redis error: Error: Connection timeout","timestamp":"2026-12-08T10:11:02.192Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T10:11:04.670Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-08T11:15:08.720Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-08T11:15:09.263Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":25,"status":401,"timestamp":"2026-12-08T11:27:35.078Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-10T05:27:57.511Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-10T05:27:57.974Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-10T05:27:58.328Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-10T10:52:32.665Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-10T10:52:33.109Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-10T11:40:39.243Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-10T11:40:39.712Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-10T13:03:55.249Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-10T13:03:55.722Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-10T14:15:09.207Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-10T14:15:09.595Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-10T15:43:56.964Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-10T15:43:57.324Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-10T18:04:55.498Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-10T18:04:55.852Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-10T18:04:56.087Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-10T18:04:56.334Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-10T18:04:56.605Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-10T18:04:57.077Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-10T18:04:58.036Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-10T18:04:59.692Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:49:12.544Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:49:14.589Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:49:16.767Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:49:18.809Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:49:20.901Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:49:22.943Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:49:26.963Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:51:40.514Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:51:42.604Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T07:51:44.615Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T07:51:47.315Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T09:44:10.484Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T09:44:10.924Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T10:26:47.486Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T10:26:47.883Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T10:43:20.250Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T10:43:20.641Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T10:44:35.667Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T10:44:36.272Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T10:48:34.168Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:34.447Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:34.697Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:35.004Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:35.374Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:35.872Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:36.876Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:38.524Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:40.600Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T10:48:42.686Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T10:48:46.781Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T10:59:47.728Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T10:59:48.367Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T11:22:59.428Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:22:59.465Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:22:59.739Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:23:00.013Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:23:00.377Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:23:00.885Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:23:01.773Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:23:03.436Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:59:35.051Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:59:37.212Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T11:59:39.765Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T14:53:35.085Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-11T14:53:35.685Z"}

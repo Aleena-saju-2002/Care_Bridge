@@ -1,3 +1,4 @@
+import { injectable } from 'tsyringe';
 import { CheckResult, PublicHospitalData, Suggestion } from '../../interfaces/verification.interface';
 import { samePlace } from '../../utils/text-match';
 import BaseVerificationCheck from './base.check';
@@ -13,6 +14,7 @@ interface PostOffice {
 type PincodeResponse = Array<{ Status: string; PostOffice: PostOffice[] | null }>;
 
 // Checks: is the pincode real, and do district / state / city match it?
+@injectable()
 export default class PincodeCheck extends BaseVerificationCheck {
   readonly key = 'pincode' as const;
   readonly label = 'Pincode & location';
