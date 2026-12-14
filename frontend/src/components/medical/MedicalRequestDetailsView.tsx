@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import Button from '../common/Button';
-import { TREATMENT_OPTIONS, formatRupees } from '../../pages/user/medical/medicalForm';
+
+import { treatmentLabel } from '../../pages/user/medical/medicalForm';
+import { formatDate, formatRupees } from '../../utils/format';
 import type { MedicalDocuments, ReviewDecision, ReviewDetail } from '../../services/medicalReview.service';
 
 const DOCUMENT_LABELS: { field: keyof MedicalDocuments; label: string }[] = [
@@ -13,9 +15,7 @@ const DOCUMENT_LABELS: { field: keyof MedicalDocuments; label: string }[] = [
   { field: 'insuranceDocument', label: 'Insurance document' },
 ];
 
-const treatmentLabel = (value: string) => TREATMENT_OPTIONS.find((option) => option.value === value)?.label ?? value;
-const formatDate = (value?: string) =>
-  value ? new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+
 
 function Row({ label, value }: { label: string; value?: ReactNode }) {
   return (

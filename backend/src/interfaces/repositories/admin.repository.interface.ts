@@ -1,3 +1,4 @@
+import IBaseRepository from "./base.repository.interface";
 import IUser from "../models/user.interface";
 
 export interface IUserStats {
@@ -6,15 +7,10 @@ export interface IUserStats {
   active: number;
 }
 
-interface IAdminRepository {
-  getAllUsers(
-    page: number,
-    limit: number,
-    search: string
-  ): Promise<{ users: IUser[]; total: number }>;
-
+// The admin's view of the users collection (base methods come from IBaseRepository)
+interface IAdminRepository extends IBaseRepository<IUser> {
+  getAllUsers(page: number, limit: number, search: string): Promise<{ users: IUser[]; total: number }>;
   updateBlockStatus(userId: string, isBlocked: boolean): Promise<IUser | null>;
-
   getStats(): Promise<IUserStats>;
 }
 

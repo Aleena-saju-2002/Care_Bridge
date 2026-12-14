@@ -5,31 +5,28 @@ import { IHospitalService } from '../interfaces/services.interface';
 import { MESSAGES } from '../constants/messages';
 import { ResponseHandler } from '../utils/response';
 import { requireUserId } from '../utils/validate';
+import { readListQuery } from '../utils/list-query';
+import { removeUploadedFiles, toFileMap, UploadedFiles } from '../middleware/upload.factory';
 
 // Hospital list for users + the hospital's own actions. Admin actions are in admin-hospital.controller.ts.
 @injectable()
 export default class HospitalController {
   constructor(@inject(TOKENS.HospitalService) private readonly _hospitals: IHospitalService) {}
 
-  // Turns Multer files into a plain map so the service does not know about Multer
-  private toFileMap(files: Record<string, Express.Multer.File[]> | undefined): Record<string, string> {
-    const map: Record<string, string> = {};
-    for (const [field, list] of Object.entries(files ?? {})) {
-      if (list[0]) map[field] = list[0].filename;
-    }
-    return map;
-  }
-
   register = async (req: Request, res: Response): Promise<void> => {
-    const files = req.files as Record<string, Express.Multer.File[]> | undefined;
-    const hospital = await this._hospitals.register(req.body, this.toFileMap(files));
-    ResponseHandler.created(res, MESSAGES.HOSPITAL.REGISTERED, { hospital });
+    const files = req.files as UploadedFiles;
+    try {
+      const hospital = await this._hospitals.register(req.body, toFileMap(files));
+      ResponseHandler.created(res, MESSAGES.HOSPITAL.REGISTERED, { hospital });
+    } catch (error) {
+      await removeUploadedFiles(files); // registration failed: do not keep the uploaded files
+      throw error;
+    }
   };
 
   // GET /api/hospitals?page=1&limit=12&search=kochi
   listApproved = async (req: Request, res: Response): Promise<void> => {
-    const { page = '1', limit = '12', search } = req.query as Record<string, string | undefined>;
-    const result = await this._hospitals.listApproved({ page: Number(page) || 1, limit: Number(limit) || 12, search });
+    const result = await this._hospitals.listApproved(readListQuery(req.query, 12, 30));
     ResponseHandler.paginated(res, MESSAGES.HOSPITAL.DIRECTORY_FETCHED, result);
   };
 

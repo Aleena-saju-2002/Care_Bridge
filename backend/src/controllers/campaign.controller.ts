@@ -6,6 +6,7 @@ import { MESSAGES } from '../constants/messages';
 import { MEDICAL_UPLOAD_DIR } from '../middleware/medical-upload.middleware';
 import { ResponseHandler } from '../utils/response';
 import { sendPrivateFile } from '../utils/send-private-file';
+import { readListQuery } from '../utils/list-query';
 
 @injectable()
 export default class CampaignController {
@@ -13,8 +14,7 @@ export default class CampaignController {
 
   // GET /api/campaigns?page=1&limit=12&search=heart
   list = async (req: Request, res: Response): Promise<void> => {
-    const { page = '1', limit = '12', search } = req.query as Record<string, string | undefined>;
-    const result = await this._service.list({ page: Number(page) || 1, limit: Number(limit) || 12, search });
+    const result = await this._service.list(readListQuery(req.query, 12, 30));
     ResponseHandler.paginated(res, MESSAGES.CAMPAIGN.LIST_FETCHED, result);
   };
 

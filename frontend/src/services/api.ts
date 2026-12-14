@@ -2,6 +2,7 @@ import axios from 'axios';
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { API_ENDPOINTS } from '../constants/apiEndpoints';
 
+
 /**
  * HOW AN API CALL WORKS IN THIS APP (one path, always the same):
  *

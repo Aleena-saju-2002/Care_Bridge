@@ -24,7 +24,10 @@ export default class NominatimClient implements IPlaceSearch {
   // the promise is cached, so the same search running twice at once calls the API only once
   private readonly _cache = new Map<string, { at: number; data: Promise<PlaceResult[]> }>();
 
-  constructor(private readonly _userAgent: string) {}
+    constructor(
+    private readonly _baseUrl: string, // NOMINATIM_API_URL in .env
+    private readonly _userAgent: string,
+  ) {}
 
   search(query: string): Promise<PlaceResult[]> {
     const key = query.toLowerCase();
@@ -44,7 +47,7 @@ export default class NominatimClient implements IPlaceSearch {
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       this._lastCall = Date.now();
 
-      const url = new URL('https://nominatim.openstreetmap.org/search');
+            const url = new URL(this._baseUrl);
       url.search = new URLSearchParams({
         q: query, countrycodes: 'in', format: 'jsonv2', addressdetails: '1', limit: '5',
       }).toString();

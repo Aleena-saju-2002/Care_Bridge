@@ -1,7 +1,7 @@
 import { inject, injectable } from 'tsyringe';
 import { TOKENS } from '../di/tokens';
 import { IKeyValueStore, ISessionManager } from '../interfaces/ports';
-import { ACCESS_TOKEN_TTL_SECONDS } from '../constants/session';
+import { AuthSettings } from '../interfaces/settings.interface';
 
 const refreshKey = (userId: string) => `refresh:${userId}`;
 const endedKey = (userId: string) => `sessions-ended:${userId}`;
@@ -15,11 +15,14 @@ const endedKey = (userId: string) => `sessions-ended:${userId}`;
  */
 @injectable()
 export default class SessionService implements ISessionManager {
-  constructor(@inject(TOKENS.KeyValueStore) private readonly _store: IKeyValueStore) {}
+  constructor(
+    @inject(TOKENS.KeyValueStore) private readonly _store: IKeyValueStore,
+    @inject(TOKENS.AuthSettings) private readonly _settings: AuthSettings,
+  ) {}
 
   async endAllSessions(userId: string): Promise<void> {
     await this._store.del(refreshKey(userId));
-    await this._store.set(endedKey(userId), String(Date.now()), ACCESS_TOKEN_TTL_SECONDS);
+    await this._store.set(endedKey(userId), String(Date.now()), this._settings.accessTokenTtlSeconds);
   }
 
   // A token issued at or before the moment the sessions were ended is refused

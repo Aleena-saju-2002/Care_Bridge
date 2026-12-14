@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
+import ListStatus from '../../components/common/ListStatus';
+import StatCard from '../../components/common/StatCard';
 import StatusBadge from '../../components/medical/StatusBadge';
 import { useFetch } from '../../hooks/useFetch';
 import { ROUTES, hospitalMedicalRequestPath } from '../../constants/routes';
 import { HOSPITAL_STATUS_LABEL, REVIEW_STATUS_BADGE } from '../../constants/medicalStatus';
-import { TREATMENT_OPTIONS, formatRupees } from '../user/medical/medicalForm';
+import { treatmentLabel } from '../user/medical/medicalForm';
+import { formatDate, formatRupees } from '../../utils/format';
 import { hospitalReviewApi } from '../../services/medicalReview.service';
 import '../../components/medical/MedicalReview.css';
 
 const LATEST_COUNT = 5;
-const treatmentLabel = (value: string) => TREATMENT_OPTIONS.find((option) => option.value === value)?.label ?? value;
-const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // Dashboard part for an approved hospital: request counts + the newest requests waiting for review.
 // Shown only for approved hospitals (the API refuses other hospitals).
@@ -18,7 +18,6 @@ export default function HospitalRequestsOverview() {
   const stats = useFetch(hospitalReviewApi.stats, 'dashboard-stats');
   const waiting = useFetch(() => hospitalReviewApi.list(1, LATEST_COUNT, '', 'pending'), 'dashboard-pending');
   const list = waiting.data?.data ?? [];
-  const error = stats.error || waiting.error;
 
   return (
     <section className="hd-requests">
@@ -31,15 +30,20 @@ export default function HospitalRequestsOverview() {
       </div>
 
       <div className="mv-stats">
-        <div className="mv-stat"><span className="mv-stat-icon" aria-hidden="true">⏳</span><div><p>To review</p><strong>{stats.data?.pending ?? '—'}</strong></div></div>
-        <div className="mv-stat"><span className="mv-stat-icon" aria-hidden="true">✓</span><div><p>Approved</p><strong>{stats.data?.approved ?? '—'}</strong></div></div>
-        <div className="mv-stat"><span className="mv-stat-icon" aria-hidden="true">✕</span><div><p>Rejected</p><strong>{stats.data?.rejected ?? '—'}</strong></div></div>
-        <div className="mv-stat"><span className="mv-stat-icon" aria-hidden="true">📋</span><div><p>All requests</p><strong>{stats.data?.total ?? '—'}</strong></div></div>
+        <StatCard classPrefix="mv" icon="⏳" label="To review" value={stats.data?.pending} />
+        <StatCard classPrefix="mv" icon="✓" label="Approved" value={stats.data?.approved} />
+        <StatCard classPrefix="mv" icon="✕" label="Rejected" value={stats.data?.rejected} />
+        <StatCard classPrefix="mv" icon="📋" label="All requests" value={stats.data?.total} />
       </div>
 
-      {error && <div className="cb-alert">{error}</div>}
-      {waiting.loading && !waiting.data && !error && <p className="mv-empty">Loading requests...</p>}
-      {waiting.data && list.length === 0 && <p className="mv-empty">No requests are waiting for review. 🎉</p>}
+      <ListStatus
+        className="mv-empty"
+        error={stats.error || waiting.error}
+        loading={waiting.loading && !waiting.data}
+        isEmpty={Boolean(waiting.data) && list.length === 0}
+        loadingText="Loading requests..."
+        emptyText="No requests are waiting for review. 🎉"
+      />
 
       {list.length > 0 && (
         <div className="mv-table-wrap">

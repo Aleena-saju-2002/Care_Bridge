@@ -4,76 +4,44 @@ import IUser from "../interfaces/models/user.interface";
 import UserModel from "../models/user.model";
 import BaseRepository from "./base.repository";
 
+const cleanEmail = (email: string) => email.trim().toLowerCase();
+
+// findById, findAll, create, updateById, deleteById, count: inherited from BaseRepository
 @injectable()
-class UserRepository
-  extends BaseRepository<IUser>
-  implements IUserRepository
-{
+export default class UserRepository extends BaseRepository<IUser> implements IUserRepository {
   constructor() {
     super(UserModel);
   }
 
-  // Find user by email
-  async findByEmail(email: string): Promise<IUser | null> {
-    return UserModel.findOne({
-      email: email.trim().toLowerCase(),
-    }).lean<IUser>();
+  findByEmail(email: string): Promise<IUser | null> {
+    return this.findOne({ email: cleanEmail(email) });
   }
 
-  // Create a normal user
-  async createUser(
-    userData: Omit<IUser, "_id" | "role" | "isBlocked">
-  ): Promise<IUser> {
-    const user = await UserModel.create(userData);
-    return user.toObject() as IUser;
+  createUser(userData: Omit<IUser, "_id" | "role" | "isBlocked">): Promise<IUser> {
+    return this.create(userData);
   }
 
-  // Update email verification status
-  async updateVerificationStatus(
-    email: string,
-    isVerified: boolean
-  ): Promise<IUser | null> {
-    return UserModel.findOneAndUpdate(
-      { email: email.trim().toLowerCase() },
-      { isVerified },
-      { new: true }
-    ).lean<IUser>();
-  }
-
-  // Create Google user
-  async createGoogleUser(
-    name: string,
-    email: string,
-    passwordHash: string
-  ): Promise<IUser> {
-    const user = await UserModel.create({
-      name,
-      email: email.trim().toLowerCase(),
-      password: passwordHash,
-      isVerified: true,
-    });
-
-    return user.toObject() as IUser;
-  }
-
-  // Update password
-  async updatePassword(
-    email: string,
-    hashedPassword: string
-  ): Promise<void> {
-    await UserModel.findOneAndUpdate(
-      { email: email.trim().toLowerCase() },
-      { password: hashedPassword }
-    );
+  // Google accounts are verified by Google, so isVerified is true at once
+  createGoogleUser(name: string, email: string, passwordHash: string): Promise<IUser> {
+    return this.create({ name, email: cleanEmail(email), password: passwordHash, isVerified: true });
   }
 
   async updateVerificationStatusById(id: string, isVerified: boolean): Promise<void> {
-    await UserModel.findByIdAndUpdate(id, { isVerified });
+    await this.updateById(id, { isVerified });
   }
 
   async updatePasswordById(id: string, hashedPassword: string): Promise<void> {
-    await UserModel.findByIdAndUpdate(id, { password: hashedPassword });
+    await this.updateById(id, { password: hashedPassword });
+  }
+
+  updateVerificationStatus(email: string, isVerified: boolean): Promise<IUser | null> {
+    return this._model
+      .findOneAndUpdate({ email: cleanEmail(email) }, { isVerified }, { returnDocument: "after" })
+      .lean<IUser>()
+      .exec();
+  }
+
+  async updatePassword(email: string, hashedPassword: string): Promise<void> {
+    await this._model.updateOne({ email: cleanEmail(email) }, { password: hashedPassword }).exec();
   }
 }
-
-export default UserRepository;

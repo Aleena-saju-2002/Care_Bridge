@@ -12,7 +12,8 @@ export const TOKENS = {
   GoogleVerifier: Symbol.for('IGoogleVerifier'),
   SessionManager: Symbol.for('ISessionManager'),
   OtpService: Symbol.for('IOtpService'),
-  ShowOtpInLogs: Symbol.for('ShowOtpInLogs'), // a plain true/false value
+    AuthSettings: Symbol.for('AuthSettings'), // token lifetimes from .env
+  OtpSettings: Symbol.for('OtpSettings'), // OTP rules from .env
 
   // hospital verification
   PlaceSearch: Symbol.for('IPlaceSearch'),

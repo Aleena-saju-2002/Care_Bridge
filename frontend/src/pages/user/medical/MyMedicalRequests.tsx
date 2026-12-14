@@ -5,8 +5,7 @@ import { useFetch } from '../../../hooks/useFetch';
 import { ROUTES } from '../../../constants/routes';
 import { getMyMedicalRequests } from '../../../services/medicalRequest.service';
 import type { MedicalRequestStatus } from '../../../services/medicalRequest.service';
-import { formatRupees } from './medicalForm';
-import './Medical.css';
+import { formatDate, formatRupees } from '../../../utils/format';import './Medical.css';
 
 const STATUS: Record<MedicalRequestStatus, { label: string; badge: string; text: string }> = {
   pending: {
@@ -26,8 +25,6 @@ const STATUS: Record<MedicalRequestStatus, { label: string; badge: string; text:
   },
 };
 
-const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // User: list of their own medical fund requests and their status
 function MyMedicalRequests() {

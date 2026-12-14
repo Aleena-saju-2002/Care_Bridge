@@ -1,41 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLayout from '../../components/admin/AdminLayout';
 import Button from '../../components/common/Button';
+import ListStatus from '../../components/common/ListStatus';
+import Pagination from '../../components/common/Pagination';
+import SearchInput from '../../components/common/SearchInput';
+import StatCard from '../../components/common/StatCard';
+import Tabs from '../../components/common/Tabs';
+import type { TabItem } from '../../components/common/Tabs';
 import { useFetch } from '../../hooks/useFetch';
+import { useSearchPaging } from '../../hooks/useSearchPaging';
 import { adminHospitalDetailsPath } from '../../constants/routes';
 import { scoreBadge, STATUS_BADGE } from '../../constants/hospitalStatus';
 import { getAdminHospitals, getHospitalStats } from '../../services/admin.service';
 import type { HospitalStatus } from '../../services/admin.service';
+import { formatDate } from '../../utils/format';
 import './AdminHospitals.css';
 
 const PAGE_SIZE = 10;
 
 type Tab = HospitalStatus | 'all';
-const TABS: { value: Tab; label: string }[] = [
+const TABS: TabItem<Tab>[] = [
   { value: 'pending', label: 'Pending' },
   { value: 'approved', label: 'Approved' },
   { value: 'rejected', label: 'Rejected' },
   { value: 'all', label: 'All' },
 ];
 
-const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-
 // Admin: list of hospital registration requests
 function AdminHospitals() {
   const [tab, setTab] = useState<Tab>('pending');
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      setDebouncedSearch(search);
-      setPage(1);
-    }, 400);
-    return () => window.clearTimeout(id);
-  }, [search]);
+  const { page, setPage, search, setSearch, debouncedSearch } = useSearchPaging();
 
   const status = tab === 'all' ? undefined : tab;
   const hospitals = useFetch(
@@ -60,22 +55,10 @@ function AdminHospitals() {
       </div>
 
       <div className="admin-stats admin-stats--4">
-        <div className="admin-stat">
-          <div className="admin-stat-icon admin-stat-icon--amber">⏳</div>
-          <div><p>Pending</p><h2>{stats.data?.pending ?? '—'}</h2></div>
-        </div>
-        <div className="admin-stat">
-          <div className="admin-stat-icon admin-stat-icon--green">✓</div>
-          <div><p>Approved</p><h2>{stats.data?.approved ?? '—'}</h2></div>
-        </div>
-        <div className="admin-stat">
-          <div className="admin-stat-icon admin-stat-icon--red">✕</div>
-          <div><p>Rejected</p><h2>{stats.data?.rejected ?? '—'}</h2></div>
-        </div>
-        <div className="admin-stat">
-          <div className="admin-stat-icon admin-stat-icon--blue">⛔</div>
-          <div><p>Blocked</p><h2>{stats.data?.blocked ?? '—'}</h2></div>
-        </div>
+        <StatCard classPrefix="admin" tone="amber" icon="⏳" label="Pending" value={stats.data?.pending} />
+        <StatCard classPrefix="admin" tone="green" icon="✓" label="Approved" value={stats.data?.approved} />
+        <StatCard classPrefix="admin" tone="red" icon="✕" label="Rejected" value={stats.data?.rejected} />
+        <StatCard classPrefix="admin" tone="blue" icon="⛔" label="Blocked" value={stats.data?.blocked} />
       </div>
 
       <section className="admin-panel">
@@ -90,26 +73,20 @@ function AdminHospitals() {
           </Button>
         </div>
 
-        {(hospitals.error || stats.error) && (
-          <div className="cb-alert admin-error">{hospitals.error || stats.error}</div>
-        )}
-
         <div className="admin-toolbar">
-          <div className="admin-tabs" role="tablist">
-            {TABS.map((item) => (
-              <button key={item.value} type="button" role="tab" aria-selected={tab === item.value}
-                className={`admin-tab ${tab === item.value ? 'admin-tab--active' : ''}`}
-                onClick={() => changeTab(item.value)}>
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <input className="admin-search" type="search" placeholder="Search name, email or reg. number"
-            value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Tabs classPrefix="admin" tabs={TABS} value={tab} onChange={changeTab} />
+          <SearchInput className="admin-search" placeholder="Search name, email or reg. number"
+            value={search} onChange={setSearch} />
         </div>
 
-        {hospitals.loading && !hospitals.data && <div className="admin-message">Loading hospitals...</div>}
-        {hospitals.data && list.length === 0 && <div className="admin-message">No hospitals found.</div>}
+        <ListStatus
+          className="admin-message"
+          error={hospitals.error || stats.error}
+          loading={hospitals.loading && !hospitals.data}
+          isEmpty={Boolean(hospitals.data) && list.length === 0}
+          loadingText="Loading hospitals..."
+          emptyText="No hospitals found."
+        />
 
         {list.length > 0 && (
           <div className="admin-table-wrap">
@@ -166,17 +143,8 @@ function AdminHospitals() {
           </div>
         )}
 
-        <div className="admin-pagination">
-          <Button variant="secondary" size="sm" disabled={page <= 1 || hospitals.loading}
-            onClick={() => setPage(page - 1)}>
-            Previous
-          </Button>
-          <span>Page {page} of {totalPages}</span>
-          <Button variant="secondary" size="sm" disabled={page >= totalPages || hospitals.loading}
-            onClick={() => setPage(page + 1)}>
-            Next
-          </Button>
-        </div>
+        <Pagination className="admin-pagination" alwaysShow page={page} totalPages={totalPages}
+          disabled={hospitals.loading} onPageChange={setPage} />
       </section>
     </AdminLayout>
   );

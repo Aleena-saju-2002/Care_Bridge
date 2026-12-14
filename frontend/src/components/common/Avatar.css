@@ -1,0 +1,11 @@
+.cb-avatar { display: inline-block; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.cb-avatar--initials {
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid var(--color-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  user-select: none;
+}

@@ -60,7 +60,7 @@ export default class HospitalService implements IHospitalService {
     try {
       await this._otp.send(email, AccountType.HOSPITAL, OtpPurpose.REGISTRATION);
     } catch (error) {
-      await this._hospitals.delete(String(hospital._id)); // roll back, nothing half-saved
+            await this._hospitals.deleteById(String(hospital._id)); // roll back, nothing half-saved
       throw error;
     }
 

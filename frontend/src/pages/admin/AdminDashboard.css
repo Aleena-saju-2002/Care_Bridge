@@ -85,7 +85,7 @@
 .admin-stat-icon--green { background: var(--color-success-soft); color: var(--color-success); }
 .admin-stat-icon--red { background: var(--color-danger-soft); color: var(--color-danger); }
 .admin-stat p { margin-bottom: 4px; color: var(--color-muted); font-size: 13px; font-weight: 500; }
-.admin-stat h2 { font-size: 26px; }
+.admin-stat strong { display: block; color: var(--color-text); font-size: 26px; font-weight: 700; line-height: 1.2; }
 
 /* Users panel */
 .admin-panel {

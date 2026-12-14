@@ -15,7 +15,7 @@ import {
   ISessionManager,
   ITokenService,
 } from '../interfaces/ports';
-import { REFRESH_TOKEN_TTL_SECONDS } from '../constants/session';
+import { AuthSettings } from '../interfaces/settings.interface';
 import AppError from '../errors/app.error';
 import { MIN_PASSWORD_LENGTH } from '../validators/hospital.validator';
 import { normalizeEmail } from '../utils/validate';
@@ -33,6 +33,8 @@ export default class AuthService implements IAuthService {
     @inject(TOKENS.KeyValueStore) private readonly _store: IKeyValueStore,
     @inject(TOKENS.GoogleVerifier) private readonly _google: IGoogleVerifier,
     @inject(TOKENS.SessionManager) private readonly _sessions: ISessionManager,
+    @inject(TOKENS.AuthSettings) private readonly _settings: AuthSettings,
+  
   ) {}
 
   get resendAfterSeconds(): number {
@@ -64,7 +66,7 @@ export default class AuthService implements IAuthService {
     const payload: IAuthPayload = { userId: account.id, role: account.role };
     const accessToken = this._tokens.signAccess(payload);
     const refreshToken = this._tokens.signRefresh(payload);
-    await this._store.set(`refresh:${account.id}`, sha256(refreshToken), REFRESH_TOKEN_TTL_SECONDS);
+        await this._store.set(`refresh:${account.id}`, sha256(refreshToken), this._settings.refreshTokenTtlSeconds);
     return { accessToken, refreshToken, user: { ...account.profile, role: account.role } };
   }
 

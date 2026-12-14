@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
 import UserLayout from '../../../components/user/UserLayout';
 import CampaignCard from '../../../components/user/CampaignCard';
-import Button from '../../../components/common/Button';
+import ListStatus from '../../../components/common/ListStatus';
+import Pagination from '../../../components/common/Pagination';
+import SearchInput from '../../../components/common/SearchInput';
 import { useFetch } from '../../../hooks/useFetch';
+import { useSearchPaging } from '../../../hooks/useSearchPaging';
 import { getCampaigns } from '../../../services/campaign.service';
 import './Campaigns.css';
 
@@ -10,17 +12,7 @@ const PAGE_SIZE = 12;
 
 // User: every patient whose request was approved (verified by the hospital)
 function Campaigns() {
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      setDebouncedSearch(search);
-      setPage(1);
-    }, 400);
-    return () => window.clearTimeout(id);
-  }, [search]);
+  const { page, setPage, search, setSearch, debouncedSearch } = useSearchPaging();
 
   const campaigns = useFetch(() => getCampaigns(page, PAGE_SIZE, debouncedSearch), `${page}|${debouncedSearch}`);
   const list = campaigns.data?.data ?? [];
@@ -33,29 +25,25 @@ function Campaigns() {
           <h1>Patients who need your help</h1>
           <p>Every patient here was verified before being shown.</p>
         </div>
-        <input className="cp-search" type="search" placeholder="Search by disease, title or hospital"
-          value={search} onChange={(e) => setSearch(e.target.value)} />
+        <SearchInput className="cp-search" placeholder="Search by disease, title or hospital"
+          value={search} onChange={setSearch} />
       </div>
 
-      {campaigns.error && <div className="cb-alert">{campaigns.error}</div>}
-      {campaigns.loading && !campaigns.data && <div className="ud-empty">Loading patients...</div>}
-      {campaigns.data && list.length === 0 && (
-        <div className="ud-empty">
-          {debouncedSearch ? `No patients match “${debouncedSearch}”.` : 'No verified patients yet.'}
-        </div>
-      )}
+      <ListStatus
+        className="ud-empty"
+        error={campaigns.error}
+        loading={campaigns.loading && !campaigns.data}
+        isEmpty={Boolean(campaigns.data) && list.length === 0}
+        loadingText="Loading patients..."
+        emptyText={debouncedSearch ? `No patients match “${debouncedSearch}”.` : 'No verified patients yet.'}
+      />
 
       <div className="cp-grid">
         {list.map((campaign) => <CampaignCard key={campaign._id} campaign={campaign} />)}
       </div>
 
-      {totalPages > 1 && (
-        <div className="cp-pagination">
-          <Button variant="secondary" size="sm" disabled={page <= 1 || campaigns.loading} onClick={() => setPage(page - 1)}>Previous</Button>
-          <span>Page {page} of {totalPages}</span>
-          <Button variant="secondary" size="sm" disabled={page >= totalPages || campaigns.loading} onClick={() => setPage(page + 1)}>Next</Button>
-        </div>
-      )}
+      <Pagination className="cp-pagination" page={page} totalPages={totalPages}
+        disabled={campaigns.loading} onPageChange={setPage} />
     </UserLayout>
   );
 }

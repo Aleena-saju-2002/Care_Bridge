@@ -3,8 +3,9 @@ import { CheckResult, PublicHospitalData } from '../../interfaces/verification.i
 import { normalize, similarity } from '../../utils/text-match';
 import BaseVerificationCheck from './base.check';
 import { getJson } from './safe-http';
+import { config } from '../../config/env';
 
-// Answer of https://ifsc.razorpay.com/{IFSC}
+// Answer of {IFSC_API_URL}/{IFSC} (Razorpay, https://ifsc.razorpay.com)
 interface IfscResponse {
   BANK: string;
   BRANCH: string;
@@ -48,7 +49,7 @@ export default class IfscCheck extends BaseVerificationCheck {
       return this.result('fail', entered, '—', 'IFSC format is wrong (example: SBIN0001234).');
     }
 
-    const bank = await getJson<IfscResponse>(`https://ifsc.razorpay.com/${data.ifscCode}`);
+        const bank = await getJson<IfscResponse>(`${config.externalApis.ifscUrl}/${data.ifscCode}`);
     if (!bank) return this.result('fail', entered, 'IFSC not found', 'This IFSC code does not exist.');
 
     const found = `${bank.BANK}, ${bank.BRANCH}, ${bank.CITY}`;

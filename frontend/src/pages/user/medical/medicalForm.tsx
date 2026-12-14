@@ -1,7 +1,7 @@
 // Everything about the medical request form that is not UI:
 // the fields, the dropdown options, the checks for each step, and building the FormData.
 // The rules match backend/src/validators/medical-request.validator.ts.
-
+import { formatRupees } from '../../../utils/format';
 export const GENDER_OPTIONS = [
   { value: 'male', label: 'Male' },
   { value: 'female', label: 'Female' },
@@ -125,8 +125,10 @@ export const countWords = (text: string): number => text.trim().split(/\s+/).fil
 
 export const toAmount = (value: string): number => (value.trim() === '' ? 0 : Number(value));
 
-export const formatRupees = (value: number): string =>
-  `₹${(Number.isFinite(value) ? value : 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+
+
+// Kept here for the form files; the helper itself lives in utils/format.ts (one copy for the whole app)
+export { formatRupees };
 
 const isIndianMobile = (phone: string): boolean => {
   let digits = phone.replace(/\D/g, '');

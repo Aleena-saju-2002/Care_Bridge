@@ -1,7 +1,9 @@
 import { promises as dns } from 'dns';
-import net from 'net';
 
-const TIMEOUT_MS = 6000;
+import net from 'net';
+import { config } from '../../config/env';
+
+const TIMEOUT_MS = config.externalApis.timeoutMs; // EXTERNAL_API_TIMEOUT_MS in .env
 const MAX_REDIRECTS = 3;
 const MAX_HTML_CHARS = 200_000;
 

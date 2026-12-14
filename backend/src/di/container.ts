@@ -3,8 +3,6 @@ import { TOKENS } from './tokens';
 import { config } from '../config/env';
 import redisClient from '../config/redis';
 
-
-
 import BcryptPasswordHasher from '../infrastructure/bcrypt-hasher';
 import JwtTokenService from '../infrastructure/jwt-token.service';
 import RedisKeyValueStore from '../infrastructure/redis-store';
@@ -49,6 +47,7 @@ import AdminMedicalRequestController from '../controllers/admin-medical-request.
 import CampaignController from '../controllers/campaign.controller';
 import { createAuthMiddleware } from '../middleware/auth.middleware';
 import { ILogger, ISessionManager, ITokenService } from '../interfaces/ports';
+import { AuthSettings, OtpSettings } from '../interfaces/settings.interface';
 
 /**
  * The DI container (tsyringe). This is the ONLY file that knows the real classes.
@@ -57,15 +56,29 @@ import { ILogger, ISessionManager, ITokenService } from '../interfaces/ports';
  * To swap a tool (winston, Redis, OpenStreetMap...), change one line here.
  */
 export function registerDependencies(di: DependencyContainer = container): DependencyContainer {
-  // 1. tools that need config values: built once by a factory (instanceCachingFactory = singleton)
+  // 1. settings from .env (config/env.ts), given to the classes that need them
+  const authSettings: AuthSettings = {
+    accessTokenTtlSeconds: config.jwt.accessTtlSeconds,
+    refreshTokenTtlSeconds: config.jwt.refreshTtlSeconds,
+  };
+  const otpSettings: OtpSettings = { ...config.otp };
+  di.register(TOKENS.AuthSettings, { useValue: authSettings });
+  di.register(TOKENS.OtpSettings, { useValue: otpSettings });
+
+  // 2. tools that need .env values: built once by a factory (instanceCachingFactory = singleton)
   di.register(TOKENS.TokenService, {
-    useFactory: instanceCachingFactory(() => new JwtTokenService(config.jwtSecret, config.jwtRefreshSecret)),
+    useFactory: instanceCachingFactory(
+      () => new JwtTokenService(config.jwt.accessSecret, config.jwt.refreshSecret, authSettings),
+    ),
+  });
+  di.register(TOKENS.PasswordHasher, {
+    useFactory: instanceCachingFactory(() => new BcryptPasswordHasher(config.bcryptSaltRounds)),
   });
   di.register(TOKENS.KeyValueStore, {
     useFactory: instanceCachingFactory(() => new RedisKeyValueStore(redisClient)),
   });
   di.register(TOKENS.EmailService, {
-    useFactory: instanceCachingFactory(() => new NodemailerEmailService(config.emailUser, config.emailPassword)),
+    useFactory: instanceCachingFactory(() => new NodemailerEmailService(config.email.user, config.email.password)),
   });
   di.register(TOKENS.GoogleVerifier, {
     useFactory: instanceCachingFactory(() => new GoogleTokenVerifier(config.googleClientId)),
@@ -73,24 +86,26 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   // OpenStreetMap asks every app to send its name and a contact in the User-Agent
   di.register(TOKENS.PlaceSearch, {
     useFactory: instanceCachingFactory(
-      () => new NominatimClient(`CareBridge/1.0 (hospital verification; contact: ${config.emailUser})`),
+      () =>
+        new NominatimClient(
+          config.externalApis.nominatimUrl,
+          `CareBridge/1.0 (hospital verification; contact: ${config.externalApis.nominatimContact})`,
+        ),
     ),
   });
-  di.register(TOKENS.ShowOtpInLogs, { useValue: !config.isProduction }); // OTP in logs only in development
 
-  // 2. tools without settings
+  // 3. tools without settings
   di.registerSingleton(TOKENS.Logger, WinstonLogger);
-  di.registerSingleton(TOKENS.PasswordHasher, BcryptPasswordHasher);
   di.registerSingleton(TOKENS.SessionManager, SessionService);
   di.registerSingleton(TOKENS.OtpService, OtpService);
 
-  // 3. repositories
+  // 4. repositories
   di.registerSingleton(TOKENS.UserRepository, UserRepository);
   di.registerSingleton(TOKENS.AdminRepository, AdminRepository);
   di.registerSingleton(TOKENS.HospitalRepository, HospitalRepository);
   di.registerSingleton(TOKENS.MedicalRequestRepository, MedicalRequestRepository);
 
-  // 4. lists: register many classes under one token, the service gets them all (@injectAll)
+  // 5. lists: register many classes under one token, the service gets them all (@injectAll)
   //    To add a public-data check: write the class and add one line here.
   di.registerSingleton(TOKENS.VerificationCheck, NameCheck);
   di.registerSingleton(TOKENS.VerificationCheck, PincodeCheck);
@@ -101,7 +116,7 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   di.registerSingleton(TOKENS.AccountAdapter, UserAccountAdapter);
   di.registerSingleton(TOKENS.AccountAdapter, HospitalAccountAdapter);
 
-  // 5. services
+  // 6. services
   di.registerSingleton(TOKENS.HospitalVerifier, HospitalVerificationService);
   di.registerSingleton(TOKENS.AuthService, AuthService);
   di.registerSingleton(TOKENS.UserService, UserService);
@@ -113,7 +128,7 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   di.registerSingleton(TOKENS.AdminMedicalRequestService, AdminMedicalRequestService);
   di.registerSingleton(TOKENS.CampaignService, CampaignService);
 
-  // 6. controllers (the class itself is the token)
+  // 7. controllers (the class itself is the token)
   di.registerSingleton(AuthController);
   di.registerSingleton(UserController);
   di.registerSingleton(AdminController);

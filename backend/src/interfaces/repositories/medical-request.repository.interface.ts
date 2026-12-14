@@ -1,6 +1,6 @@
 import IMedicalRequest from '../models/medical-request.interface';
 import { MedicalRequestStatus } from '../../constants/enums';
-import { PaginatedResult } from './hospital.repository.interface';
+import IBaseRepository, { PaginatedResult } from './base.repository.interface';
 
 // What the service passes in to create a request: ids are plain strings,
 // the repository turns them into database ids (services never touch Mongoose).
@@ -34,8 +34,9 @@ export interface ReviewUpdate {
   rejectionReason?: string;
 }
 
-export default interface IMedicalRequestRepository {
-  create(data: NewMedicalRequest): Promise<IMedicalRequest>;
+// Medical request queries. findById, findAll, updateById, deleteById and count come from IBaseRepository.
+export default interface IMedicalRequestRepository extends IBaseRepository<IMedicalRequest> {
+  createRequest(data: NewMedicalRequest): Promise<IMedicalRequest>;
   findByPatient(patientId: string): Promise<IMedicalRequest[]>;
   findByIdForPatient(id: string, patientId: string): Promise<IMedicalRequest | null>;
   findByIdForHospital(id: string, hospitalId: string): Promise<IMedicalRequest | null>;
@@ -43,9 +44,6 @@ export default interface IMedicalRequestRepository {
   countByStatus(hospitalId?: string): Promise<MedicalRequestStats>;
   // Only changes the request if it is still pending (null = it was not, or it is not this hospital's)
   recordHospitalReview(id: string, hospitalId: string, update: ReviewUpdate): Promise<IMedicalRequest | null>;
-
-  // Admin
-  findById(id: string): Promise<IMedicalRequest | null>;
   // Only changes the request if its status is different (null = not found, or already that status)
   recordAdminReview(id: string, update: ReviewUpdate): Promise<IMedicalRequest | null>;
 

@@ -7,15 +7,15 @@ import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import { ResponseHandler } from '../utils/response';
 import { requireUserId } from '../utils/validate';
+import { readListQuery } from '../utils/list-query';
 
 @injectable()
 export default class AdminController {
   constructor(@inject(TOKENS.AdminService) private readonly _admin: IAdminService) {}
 
   getAllUsers = async (req: Request, res: Response): Promise<void> => {
-    const page = Number(req.query.page ?? 1);
-    const limit = Number(req.query.limit ?? 10);
-    const result = await this._admin.getAllUsers(page, limit, String(req.query.search ?? ''));
+    const { page, limit, search } = readListQuery(req.query, 10, 100);
+    const result = await this._admin.getAllUsers(page, limit, search ?? '');
 
     ResponseHandler.paginated(res, MESSAGES.USER.LIST_FETCHED, {
       data: result.users,

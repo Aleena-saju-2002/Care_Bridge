@@ -9,7 +9,7 @@ const connectDB = async (): Promise<void> => {
 
     logger.info("MongoDB connected successfully");
   } catch (error) {
-    logger.error("MongoDB connection failed", error);
+    logger.error("MongoDB connection failed", { error });
     process.exit(1);
   }
 };

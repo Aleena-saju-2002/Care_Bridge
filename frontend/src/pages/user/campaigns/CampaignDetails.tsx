@@ -4,11 +4,9 @@ import AuthImage from '../../../components/common/AuthImage';
 import { useFetch } from '../../../hooks/useFetch';
 import { ROUTES } from '../../../constants/routes';
 import { getCampaign, getCampaignPhoto } from '../../../services/campaign.service';
-import { formatRupees, treatmentLabel } from '../medical/medicalForm';
-import './Campaigns.css';
+import { treatmentLabel } from '../medical/medicalForm';
+import { formatDate, formatRupees } from '../../../utils/format';import './Campaigns.css';
 
-const formatDate = (value?: string) =>
-  value ? new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 
 // User: one approved patient — photo, story, disease details and the hospital's review only
 function CampaignDetails() {

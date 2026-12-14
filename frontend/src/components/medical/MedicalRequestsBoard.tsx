@@ -1,10 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../common/Button';
+import ListStatus from '../common/ListStatus';
+import Pagination from '../common/Pagination';
+import SearchInput from '../common/SearchInput';
+import StatCard from '../common/StatCard';
+import Tabs from '../common/Tabs';
+import type { TabItem } from '../common/Tabs';
 import StatusBadge from './StatusBadge';
 import { useFetch } from '../../hooks/useFetch';
+import { useSearchPaging } from '../../hooks/useSearchPaging';
 import { REVIEW_STATUS_BADGE } from '../../constants/medicalStatus';
-import { TREATMENT_OPTIONS, formatRupees } from '../../pages/user/medical/medicalForm';
+import { treatmentLabel } from '../../pages/user/medical/medicalForm';
+import { formatDate, formatRupees } from '../../utils/format';
 import type { ReviewApi, ReviewStats, ReviewStatus } from '../../services/medicalReview.service';
 import './MedicalReview.css';
 
@@ -15,30 +23,16 @@ interface Props {
   api: ReviewApi; // hospitalReviewApi or adminReviewApi
   showHospital?: boolean; // admin sees requests of every hospital
   defaultTab: Tab;
-  tabs: { value: Tab; label: string }[];
+  tabs: TabItem<Tab>[];
   stats: { key: keyof ReviewStats; label: string; icon: string }[];
   statusLabels: Record<ReviewStatus, string>;
   detailsPath: (requestId: string) => string;
 }
 
-const treatmentLabel = (value: string) => TREATMENT_OPTIONS.find((option) => option.value === value)?.label ?? value;
-const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-
 // Stats + tabs + search + table of medical requests (used by the hospital and the admin)
 export default function MedicalRequestsBoard({ api, showHospital = false, defaultTab, tabs, stats, statusLabels, detailsPath }: Props) {
   const [tab, setTab] = useState<Tab>(defaultTab);
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      setDebouncedSearch(search);
-      setPage(1);
-    }, 400);
-    return () => window.clearTimeout(id);
-  }, [search]);
+  const { page, setPage, search, setSearch, debouncedSearch } = useSearchPaging();
 
   const requests = useFetch(
     () => api.list(page, PAGE_SIZE, debouncedSearch, tab === 'all' ? undefined : tab),
@@ -48,36 +42,25 @@ export default function MedicalRequestsBoard({ api, showHospital = false, defaul
 
   const list = requests.data?.data ?? [];
   const totalPages = Math.max(requests.data?.pagination.totalPages ?? 1, 1);
-  const error = requests.error || counts.error;
+
+  const changeTab = (value: Tab) => {
+    setTab(value);
+    setPage(1);
+  };
 
   return (
     <>
       <div className="mv-stats">
         {stats.map((stat) => (
-          <div key={stat.key} className="mv-stat">
-            <span className="mv-stat-icon" aria-hidden="true">{stat.icon}</span>
-            <div>
-              <p>{stat.label}</p>
-              <strong>{counts.data?.[stat.key] ?? '—'}</strong>
-            </div>
-          </div>
+          <StatCard key={stat.key} classPrefix="mv" icon={stat.icon} label={stat.label} value={counts.data?.[stat.key]} />
         ))}
       </div>
 
       <section className="mv-card">
         <div className="mv-toolbar">
-          <div className="mv-tabs" role="tablist">
-            {tabs.map((item) => (
-              <button key={item.value} type="button" role="tab" aria-selected={tab === item.value}
-                className={`mv-tab ${tab === item.value ? 'mv-tab--active' : ''}`}
-                onClick={() => { setTab(item.value); setPage(1); }}>
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <Tabs classPrefix="mv" tabs={tabs} value={tab} onChange={changeTab} />
           <div className="mv-toolbar-right">
-            <input className="mv-search" type="search" placeholder="Search patient, condition..."
-              value={search} onChange={(e) => setSearch(e.target.value)} />
+            <SearchInput className="mv-search" placeholder="Search patient, condition..." value={search} onChange={setSearch} />
             <Button variant="secondary" size="sm" disabled={requests.loading}
               onClick={() => { requests.reload(); counts.reload(); }}>
               ↻
@@ -85,9 +68,14 @@ export default function MedicalRequestsBoard({ api, showHospital = false, defaul
           </div>
         </div>
 
-        {error && <div className="cb-alert">{error}</div>}
-        {requests.loading && !requests.data && !error && <p className="mv-empty">Loading requests...</p>}
-        {requests.data && list.length === 0 && <p className="mv-empty">No medical requests here.</p>}
+        <ListStatus
+          className="mv-empty"
+          error={requests.error || counts.error}
+          loading={requests.loading && !requests.data}
+          isEmpty={Boolean(requests.data) && list.length === 0}
+          loadingText="Loading requests..."
+          emptyText="No medical requests here."
+        />
 
         {list.length > 0 && (
           <div className="mv-table-wrap">
@@ -123,13 +111,8 @@ export default function MedicalRequestsBoard({ api, showHospital = false, defaul
           </div>
         )}
 
-        {totalPages > 1 && (
-          <div className="mv-pagination">
-            <Button variant="secondary" size="sm" disabled={page <= 1 || requests.loading} onClick={() => setPage(page - 1)}>Previous</Button>
-            <span>Page {page} of {totalPages}</span>
-            <Button variant="secondary" size="sm" disabled={page >= totalPages || requests.loading} onClick={() => setPage(page + 1)}>Next</Button>
-          </div>
-        )}
+        <Pagination className="mv-pagination" page={page} totalPages={totalPages}
+          disabled={requests.loading} onPageChange={setPage} />
       </section>
     </>
   );

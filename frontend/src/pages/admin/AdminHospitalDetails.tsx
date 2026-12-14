@@ -8,6 +8,7 @@ import ConfirmModal from '../../components/common/ConfirmModal';
 import ReasonModal from '../../components/common/ReasonModal';
 import AutoVerificationPanel from '../../components/admin/AutoVerificationPanel';
 import { useFetch } from '../../hooks/useFetch';
+import { formatDate } from '../../utils/format';
 import { ROUTES } from '../../constants/routes';
 import {
   applyVerificationSuggestion,
@@ -159,7 +160,7 @@ function AdminHospitalDetails() {
               <Row label="Phone" value={hospital.phone} />
               <Row label="Website" value={hospital.website} />
               <Row label="Address" value={`${hospital.address}, ${hospital.city}, ${hospital.district}, ${hospital.state} ${hospital.pincode}`} />
-              <Row label="Registered on" value={new Date(hospital.createdAt).toLocaleDateString('en-IN')} />
+              <Row label="Registered on" value={formatDate(hospital.createdAt)} />
             </section>
 
             <section className="admin-panel">

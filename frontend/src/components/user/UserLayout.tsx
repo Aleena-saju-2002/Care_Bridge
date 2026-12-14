@@ -3,10 +3,9 @@ import type { ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { ROUTES } from '../../constants/routes';
+import Avatar from '../common/Avatar';
 import '../../pages/user/UserDashboard.css';
 
-const DEFAULT_AVATAR =
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80';
 
 const MENU_ITEMS = [
   { to: '/profile', icon: '👤', label: 'My Profile' },
@@ -68,7 +67,7 @@ function UserLayout({ children }: { children: ReactNode }) {
 
           <div className="ud-profile" ref={menuRef}>
             <button type="button" className="ud-avatar-btn" onClick={() => setMenuOpen((open) => !open)}>
-              <img src={user?.avatar ?? DEFAULT_AVATAR} alt={user?.name ?? 'User avatar'} className="ud-avatar" />
+<Avatar name={user?.name} src={user?.avatar} className="ud-avatar" />
               <span className={`ud-arrow ${menuOpen ? 'ud-arrow--open' : ''}`}>▾</span>
             </button>
 

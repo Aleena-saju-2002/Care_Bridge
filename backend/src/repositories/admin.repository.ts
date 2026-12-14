@@ -1,63 +1,39 @@
 import { injectable } from 'tsyringe';
-import { Types } from "mongoose";
 import IUser from "../interfaces/models/user.interface";
 import IAdminRepository, { IUserStats } from "../interfaces/repositories/admin.repository.interface";
 import UserModel from "../models/user.model";
 import BaseRepository from "./base.repository";
 
+const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Users, as the admin manages them. Paging and counting come from BaseRepository.
 @injectable()
-class AdminRepository
-  extends BaseRepository<IUser>
-  implements IAdminRepository
-{
+export default class AdminRepository extends BaseRepository<IUser> implements IAdminRepository {
   constructor() {
     super(UserModel);
   }
 
-  async getAllUsers(
-    page: number,
-    limit: number,
-    search: string
-  ): Promise<{ users: IUser[]; total: number }> {
-    const filter = search.trim()
-      ? {
-          $or: [
-            { name: { $regex: search.trim(), $options: "i" } },
-            { email: { $regex: search.trim(), $options: "i" } },
-          ],
-        }
-      : {};
+  async getAllUsers(page: number, limit: number, search: string): Promise<{ users: IUser[]; total: number }> {
+    const text = search.trim();
+    const pattern = new RegExp(escapeRegex(text), "i");
+    const filter = text ? { $or: [{ name: pattern }, { email: pattern }] } : {};
 
-    const skip = (page - 1) * limit;
-
-    const [users, total] = await Promise.all([
-      UserModel.find(filter)
-        .select("-password")
-        .sort({ createdAt: -1 })
-        .skip(skip)
-        .limit(limit)
-        .lean<IUser[]>(),
-      UserModel.countDocuments(filter),
-    ]);
-
-    return { users, total };
+    // select: the password hash never leaves the repository
+    const result = await this.paginate(filter, { page, limit, select: "-password" });
+    return { users: result.data, total: result.pagination.total };
   }
 
-  async updateBlockStatus(userId: string, isBlocked: boolean): Promise<IUser | null> {
-    if (!Types.ObjectId.isValid(userId)) return null;
-    return UserModel.findByIdAndUpdate(userId, { isBlocked }, { returnDocument: "after", runValidators: true })
+  updateBlockStatus(userId: string, isBlocked: boolean): Promise<IUser | null> {
+    if (!this.isValidId(userId)) return Promise.resolve(null);
+    return this._model
+      .findByIdAndUpdate(userId, { isBlocked }, { returnDocument: "after", runValidators: true })
       .select("-password")
-      .lean<IUser>();
+      .lean<IUser>()
+      .exec();
   }
 
-  // This method was missing: /api/admin/stats crashed with "getStats is not a function"
   async getStats(): Promise<IUserStats> {
-    const [total, blocked] = await Promise.all([
-      UserModel.countDocuments(),
-      UserModel.countDocuments({ isBlocked: true }),
-    ]);
+    const [total, blocked] = await Promise.all([this.count(), this.count({ isBlocked: true })]);
     return { total, blocked, active: total - blocked };
   }
 }
-
-export default AdminRepository;

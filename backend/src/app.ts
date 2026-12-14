@@ -23,7 +23,7 @@ import createCampaignRoutes from './routes/campaign.routes';
 export default function createApp(d: AppDependencies): Application {
   const app = express();
 
-  app.set('trust proxy', 1); // needed on Render for secure cookies
+    app.set('trust proxy', config.trustProxy); // TRUST_PROXY in .env (needed on Render for secure cookies)
   app.use(helmet());
   app.use(cors({ origin: config.clientUrl, credentials: true })); // credentials: cookie
   app.use(express.json());

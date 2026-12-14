@@ -8,15 +8,16 @@ import { config } from '../config/env';
 import AppError from '../errors/app.error';
 import { ResponseHandler } from '../utils/response';
 import { requireFields } from '../utils/validate';
+import { BASE_ROUTES } from '../constants/api-routes';
 
 const REFRESH_COOKIE = 'refreshToken';
+// Cookie settings come from .env (COOKIE_SECURE, COOKIE_SAME_SITE, REFRESH_TOKEN_TTL_SECONDS)
 const refreshCookieOptions = {
   httpOnly: true,
-  secure: config.isProduction,
-  // Vercel and Render are different sites, so production needs 'none' (and secure)
-  sameSite: config.isProduction ? ('none' as const) : ('lax' as const),
-  path: '/api/auth',
-  maxAge: 7 * 24 * 60 * 60 * 1000,
+  secure: config.cookie.secure,
+  sameSite: config.cookie.sameSite,
+  path: BASE_ROUTES.AUTH, // the cookie is only sent to /api/auth
+  maxAge: config.jwt.refreshTtlSeconds * 1000,
 };
 
 interface Session {

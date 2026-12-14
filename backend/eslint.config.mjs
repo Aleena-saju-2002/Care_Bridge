@@ -70,6 +70,15 @@ export default tseslint.config(
       ],
 
       'no-console': 'error', // use the logger
+
+
+      // .env values are read in ONE place: src/config/env.ts
+      'no-restricted-properties': [
+        'error',
+        { object: 'process', property: 'env', message: 'Use config from src/config/env.ts (values come from .env).' },
+      ],
+
+
       eqeqeq: ['error', 'always', { null: 'ignore' }], // x == null is allowed (null or undefined)
       'prefer-const': 'error',
       'no-var': 'error',

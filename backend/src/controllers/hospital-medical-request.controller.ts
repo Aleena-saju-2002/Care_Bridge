@@ -8,6 +8,7 @@ import { MEDICAL_UPLOAD_DIR } from '../middleware/medical-upload.middleware';
 import { ResponseHandler } from '../utils/response';
 import { sendPrivateFile } from '../utils/send-private-file';
 import { requireUserId } from '../utils/validate';
+import { readEnum, readListQuery } from '../utils/list-query';
 
 const M = MESSAGES.MEDICAL_REVIEW;
 
@@ -17,12 +18,9 @@ export default class HospitalMedicalRequestController {
   constructor(@inject(TOKENS.HospitalMedicalRequestService) private readonly _service: IHospitalMedicalRequestService) {}
 
   list = async (req: Request, res: Response): Promise<void> => {
-    const { page = '1', limit = '10', search, status } = req.query as Record<string, string | undefined>;
     const result = await this._service.list(requireUserId(req), {
-      page: Number(page) || 1,
-      limit: Number(limit) || 10,
-      search,
-      status: Object.values(MedicalRequestStatus).includes(status as MedicalRequestStatus) ? (status as MedicalRequestStatus) : undefined,
+      ...readListQuery(req.query),
+      status: readEnum(req.query.status, Object.values(MedicalRequestStatus)),
     });
     ResponseHandler.paginated(res, M.LIST_FETCHED, result);
   };

@@ -40,7 +40,7 @@ export default class MedicalRequestService implements IMedicalRequestService {
     const documents: Record<string, string> = {};
     for (const field of DOCUMENT_FIELDS) if (files[field]) documents[field] = files[field];
 
-    const request = await this._requests.create({
+          const request = await this._requests.createRequest({
       ...data,
       ...documents,
       patientId,

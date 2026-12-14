@@ -6,8 +6,11 @@ import { config } from '../config/env';
 //
 // Levels (most to least important): error > warn > info > http > debug
 //   production  -> info and above
-//   development -> everything (debug), or set LOG_LEVEL in .env
-const level = process.env.LOG_LEVEL ?? (config.isProduction ? 'info' : 'debug');
+
+
+//   development -> everything (debug)
+// Set LOG_LEVEL in .env to change it.
+const level = config.logLevel;
 
 // An Error object prints as {} in JSON, so turn errors inside meta into { name, message, stack }
 const serializeErrors = winston.format((info) => {

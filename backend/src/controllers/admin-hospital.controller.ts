@@ -1,6 +1,5 @@
 import { inject, injectable } from 'tsyringe';
 import { TOKENS } from '../di/tokens';
-import path from 'path';
 import { Request, Response } from 'express';
 import { IAdminHospitalService } from '../interfaces/services.interface';
 import { HospitalStatus, HttpStatus } from '../constants/enums';
@@ -8,21 +7,18 @@ import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import { ResponseHandler } from '../utils/response';
 import { requireUserId } from '../utils/validate';
-
-// Same folder the upload middleware saves hospital documents into
-const HOSPITAL_UPLOAD_DIR = path.resolve(process.cwd(), 'private-uploads', 'hospitals');
+import { readEnum, readListQuery } from '../utils/list-query';
+import { sendPrivateFile } from '../utils/send-private-file';
+import { HOSPITAL_UPLOAD_DIR } from '../middleware/hospital-upload.middleware';
 
 @injectable()
 export default class AdminHospitalController {
   constructor(@inject(TOKENS.AdminHospitalService) private readonly _service: IAdminHospitalService) {}
 
   list = async (req: Request, res: Response): Promise<void> => {
-    const { page = '1', limit = '10', search, status } = req.query as Record<string, string | undefined>;
     const result = await this._service.list({
-      page: Number(page) || 1,
-      limit: Number(limit) || 10,
-      search,
-      status: Object.values(HospitalStatus).includes(status as HospitalStatus) ? (status as HospitalStatus) : undefined,
+      ...readListQuery(req.query),
+      status: readEnum(req.query.status, Object.values(HospitalStatus)),
     });
     // Same response shape as the users list: { success, message, data, pagination }
     ResponseHandler.paginated(res, MESSAGES.HOSPITAL.LIST_FETCHED, result);
@@ -71,11 +67,6 @@ export default class AdminHospitalController {
   // Uploaded documents are private, so they are only sent through this admin-only route
   document = async (req: Request, res: Response): Promise<void> => {
     const fileName = await this._service.getDocumentFileName(String(req.params.hospitalId), String(req.params.field));
-    res.setHeader('Cache-Control', 'private, no-store');
-    res.sendFile(path.join(HOSPITAL_UPLOAD_DIR, path.basename(fileName)), (error) => {
-      if (error && !res.headersSent) {
-        ResponseHandler.error(res, HttpStatus.NOT_FOUND, MESSAGES.HOSPITAL.DOCUMENT_NOT_FOUND);
-      }
-    });
+    sendPrivateFile(res, HOSPITAL_UPLOAD_DIR, fileName, MESSAGES.HOSPITAL.DOCUMENT_NOT_FOUND);
   };
 }

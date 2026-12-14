@@ -3,8 +3,9 @@ import { CheckResult, PublicHospitalData, Suggestion } from '../../interfaces/ve
 import { samePlace } from '../../utils/text-match';
 import BaseVerificationCheck from './base.check';
 import { getJson } from './safe-http';
+import { config } from '../../config/env';
 
-// Answer of https://api.postalpincode.in/pincode/{pincode}
+// Answer of {PINCODE_API_URL}/{pincode} (India Post, https://api.postalpincode.in/pincode)
 interface PostOffice {
   Name: string;
   Block: string;
@@ -26,7 +27,7 @@ export default class PincodeCheck extends BaseVerificationCheck {
       return this.result('fail', entered, '—', 'Pincode must be 6 digits.');
     }
 
-    const response = await getJson<PincodeResponse>(`https://api.postalpincode.in/pincode/${data.pincode}`);
+        const response = await getJson<PincodeResponse>(`${config.externalApis.pincodeUrl}/${data.pincode}`);
     const offices = response?.[0]?.Status === 'Success' ? response[0].PostOffice ?? [] : [];
     if (!offices.length) {
       return this.result('fail', entered, 'Pincode not found', 'This pincode does not exist in India Post records.');

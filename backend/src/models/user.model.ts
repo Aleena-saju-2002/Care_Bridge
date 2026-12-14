@@ -1,6 +1,8 @@
-import mongoose, { Schema } from "mongoose";
+import { model, Schema } from "mongoose";
+import IUser from "../interfaces/models/user.interface";
 
-const userSchema = new Schema(
+// Typed with IUser, so the repositories get IUser back (not an unknown type)
+const userSchema = new Schema<IUser>(
   {
     name: {
       type: String,
@@ -22,7 +24,6 @@ const userSchema = new Schema(
 
     dob: {
       type: Date,
-      
     },
 
     role: {
@@ -44,6 +45,6 @@ const userSchema = new Schema(
   { timestamps: true },
 );
 
-const User = mongoose.model("User", userSchema);
+const UserModel = model<IUser>("User", userSchema);
 
-export default User;
+export default UserModel;

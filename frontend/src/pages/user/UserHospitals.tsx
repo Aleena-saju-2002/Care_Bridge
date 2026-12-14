@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
 import UserLayout from '../../components/user/UserLayout';
-import Button from '../../components/common/Button';
+import ListStatus from '../../components/common/ListStatus';
+import Pagination from '../../components/common/Pagination';
+import SearchInput from '../../components/common/SearchInput';
 import { useFetch } from '../../hooks/useFetch';
+import { useSearchPaging } from '../../hooks/useSearchPaging';
 import { getVerifiedHospitals } from '../../services/hospital.service';
 import type { VerifiedHospital } from '../../services/hospital.service';
 import './UserHospitals.css';
@@ -55,18 +57,7 @@ function HospitalCard({ hospital }: { hospital: VerifiedHospital }) {
 
 // User: list of hospitals approved by the admin
 function UserHospitals() {
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-
-  // Search 400 ms after the user stops typing
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      setDebouncedSearch(search);
-      setPage(1);
-    }, 400);
-    return () => window.clearTimeout(id);
-  }, [search]);
+  const { page, setPage, search, setSearch, debouncedSearch } = useSearchPaging();
 
   const hospitals = useFetch(
     () => getVerifiedHospitals(page, PAGE_SIZE, debouncedSearch),
@@ -83,22 +74,18 @@ function UserHospitals() {
           <h1>Verified hospitals</h1>
           <p>Every hospital here was checked and approved by the CareBridge team.</p>
         </div>
-        <input
-          className="uh-search"
-          type="search"
-          placeholder="Search by name, city, district or state"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <SearchInput className="uh-search" placeholder="Search by name, city, district or state"
+          value={search} onChange={setSearch} />
       </div>
 
-      {hospitals.error && <div className="cb-alert">{hospitals.error}</div>}
-      {hospitals.loading && !hospitals.data && <div className="ud-empty">Loading hospitals...</div>}
-      {hospitals.data && list.length === 0 && (
-        <div className="ud-empty">
-          {debouncedSearch ? `No verified hospitals match “${debouncedSearch}”.` : 'No verified hospitals yet.'}
-        </div>
-      )}
+      <ListStatus
+        className="ud-empty"
+        error={hospitals.error}
+        loading={hospitals.loading && !hospitals.data}
+        isEmpty={Boolean(hospitals.data) && list.length === 0}
+        loadingText="Loading hospitals..."
+        emptyText={debouncedSearch ? `No verified hospitals match “${debouncedSearch}”.` : 'No verified hospitals yet.'}
+      />
 
       {list.length > 0 && (
         <>
@@ -111,17 +98,8 @@ function UserHospitals() {
         </>
       )}
 
-      {totalPages > 1 && (
-        <div className="uh-pagination">
-          <Button variant="secondary" size="sm" disabled={page <= 1 || hospitals.loading} onClick={() => setPage(page - 1)}>
-            Previous
-          </Button>
-          <span>Page {page} of {totalPages}</span>
-          <Button variant="secondary" size="sm" disabled={page >= totalPages || hospitals.loading} onClick={() => setPage(page + 1)}>
-            Next
-          </Button>
-        </div>
-      )}
+      <Pagination className="uh-pagination" page={page} totalPages={totalPages}
+        disabled={hospitals.loading} onPageChange={setPage} />
     </UserLayout>
   );
 }
