@@ -7654,3 +7654,106 @@
 {"level":"http","message":"POST /api/auth/refresh","ms":559,"status":200,"timestamp":"2026-12-14T04:03:58.858Z"}
 {"level":"http","message":"GET /api/medical-requests/mine","ms":267,"status":304,"timestamp":"2026-12-14T04:03:59.213Z"}
 {"level":"http","message":"GET /api/medical-requests/mine","ms":260,"status":304,"timestamp":"2026-12-14T04:03:59.477Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T05:18:31.181Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T05:18:31.755Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T06:30:36.808Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T06:30:37.379Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-14T06:33:38.808Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T06:33:39.133Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-14T06:33:39.407Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T08:26:27.330Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T08:26:27.843Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-12-14T08:51:21.883Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T08:51:22.236Z"}
+{"level":"info","message":"Server running on port 5000","timestamp":"2026-12-14T08:51:22.574Z"}
+{"level":"http","message":"POST /api/auth/refresh","ms":737,"status":200,"timestamp":"2026-12-14T08:51:52.060Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":340,"status":304,"timestamp":"2026-12-14T08:51:52.728Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":391,"status":304,"timestamp":"2026-12-14T08:51:53.176Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":345,"status":200,"timestamp":"2026-12-14T08:51:53.722Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":368,"status":200,"timestamp":"2026-12-14T08:51:53.728Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":356,"status":200,"timestamp":"2026-12-14T08:51:54.106Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":367,"status":200,"timestamp":"2026-12-14T08:51:54.110Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":379,"status":304,"timestamp":"2026-12-14T08:52:06.449Z"}
+{"level":"http","message":"GET /api/campaigns?page=1&limit=3&search=","ms":288,"status":304,"timestamp":"2026-12-14T08:52:06.740Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":326,"status":200,"timestamp":"2026-12-14T08:52:07.114Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":327,"status":200,"timestamp":"2026-12-14T08:52:07.127Z"}
+{"level":"http","message":"GET /api/campaigns/6b17967caf7d8b051a0240d0/photo","ms":309,"status":200,"timestamp":"2026-12-14T08:52:07.446Z"}
+{"level":"http","message":"GET /api/campaigns/6b16322bbc293a62b25d2891/photo","ms":320,"status":200,"timestamp":"2026-12-14T08:52:07.453Z"}
+{"level":"http","message":"GET /api/hospitals/options","ms":291,"status":200,"timestamp":"2026-12-14T08:52:14.175Z"}
+{"level":"http","message":"GET /api/hospitals/options","ms":275,"status":304,"timestamp":"2026-12-14T08:52:14.456Z"}
+{"level":"http","message":"POST /api/medical-requests","ms":602,"status":201,"timestamp":"2026-12-14T08:55:26.043Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":273,"status":200,"timestamp":"2026-12-14T08:55:26.439Z"}
+{"level":"http","message":"GET /api/medical-requests/mine","ms":282,"status":304,"timestamp":"2026-12-14T08:55:26.724Z"}
+{"level":"http","message":"POST /api/auth/logout","ms":527,"status":200,"timestamp":"2026-12-14T08:55:39.195Z"}
+{"level":"http","message":"POST /api/auth/login","ms":1535,"status":200,"timestamp":"2026-12-14T08:55:47.419Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":270,"status":304,"timestamp":"2026-12-14T08:55:47.810Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":270,"status":304,"timestamp":"2026-12-14T08:55:48.085Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":335,"status":200,"timestamp":"2026-12-14T08:55:48.480Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=5&search=&status=pending","ms":346,"status":200,"timestamp":"2026-12-14T08:55:48.498Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":282,"status":304,"timestamp":"2026-12-14T08:55:48.787Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=5&search=&status=pending","ms":323,"status":304,"timestamp":"2026-12-14T08:55:48.841Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":305,"status":304,"timestamp":"2026-12-14T08:55:50.177Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=&status=pending","ms":309,"status":200,"timestamp":"2026-12-14T08:55:50.186Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=&status=pending","ms":282,"status":304,"timestamp":"2026-12-14T08:55:50.478Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":293,"status":304,"timestamp":"2026-12-14T08:55:50.482Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=a&status=pending","ms":369,"status":200,"timestamp":"2026-12-14T08:55:59.479Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=am&status=pending","ms":336,"status":200,"timestamp":"2026-12-14T08:55:59.994Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=am&status=pending","ms":297,"status":304,"timestamp":"2026-12-14T08:56:06.190Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":304,"status":304,"timestamp":"2026-12-14T08:56:06.212Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=am&status=pending","ms":286,"status":304,"timestamp":"2026-12-14T08:56:07.519Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":287,"status":304,"timestamp":"2026-12-14T08:56:07.525Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":280,"status":304,"timestamp":"2026-12-14T08:56:09.291Z"}
+{"level":"http","message":"GET /api/hospitals/me/status","ms":289,"status":304,"timestamp":"2026-12-14T08:56:09.587Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":273,"status":304,"timestamp":"2026-12-14T08:56:09.891Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=5&search=&status=pending","ms":321,"status":304,"timestamp":"2026-12-14T08:56:09.949Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":274,"status":304,"timestamp":"2026-12-14T08:56:10.171Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=5&search=&status=pending","ms":277,"status":304,"timestamp":"2026-12-14T08:56:10.230Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=&status=pending","ms":286,"status":304,"timestamp":"2026-12-14T08:56:14.755Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":287,"status":304,"timestamp":"2026-12-14T08:56:14.760Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=&status=pending","ms":307,"status":304,"timestamp":"2026-12-14T08:56:15.071Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests/stats","ms":316,"status":304,"timestamp":"2026-12-14T08:56:15.096Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=y&status=pending","ms":282,"status":200,"timestamp":"2026-12-14T08:56:17.914Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=&status=pending","ms":294,"status":304,"timestamp":"2026-12-14T08:56:24.648Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=a&status=pending","ms":306,"status":304,"timestamp":"2026-12-14T08:56:25.464Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=&status=pending","ms":378,"status":304,"timestamp":"2026-12-14T08:56:27.678Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=b&status=pending","ms":1044,"status":200,"timestamp":"2026-12-14T08:56:29.457Z"}
+{"level":"http","message":"GET /api/hospital/medical-requests?page=1&limit=10&search=&status=pending","ms":334,"status":304,"timestamp":"2026-12-14T08:56:31.895Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T09:14:10.460Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T09:14:10.922Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T13:01:44.604Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T13:01:45.319Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T13:26:49.798Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T13:26:50.209Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T13:37:37.024Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.148Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.361Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.662Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.970Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T13:37:38.793Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T14:05:37.641Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T14:05:38.140Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T14:35:48.902Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T14:35:49.290Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T15:17:21.203Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T15:17:21.519Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T16:32:47.627Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:47.719Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:47.894Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:48.129Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:48.360Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:48.917Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:49.772Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-14T16:32:51.728Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T18:03:56.822Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:56.890Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:57.091Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:57.260Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:57.590Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:58.024Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:59.008Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:04:00.692Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T23:24:24.531Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T23:24:26.541Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-15T03:45:46.397Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-15T03:45:48.435Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-15T03:45:51.345Z"}

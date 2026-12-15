@@ -5254,3 +5254,50 @@
 {"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:59:35.051Z"}
 {"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-11T11:59:37.208Z"}
 {"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-11T14:53:35.019Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-13T17:56:25.099Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T17:56:25.188Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T17:56:25.422Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T17:56:25.613Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T17:56:25.869Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T17:56:26.332Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T17:56:27.344Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T17:56:29.094Z"}
+{"error":{"message":"","name":"Error","stack":"Error: \n    at AbortSignal.<anonymous> (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\node_modules\\@redis\\client\\lib\\client\\commands-queue.ts:298:13)\n    at AbortSignal.[nodejs.internal.kHybridDispatch] (node:internal/event_target:827:20)\n    at AbortSignal.dispatchEvent (node:internal/event_target:762:26)\n    at runAbort (node:internal/abort_controller:424:10)\n    at abortSignal (node:internal/abort_controller:410:3)\n    at Timeout._onTimeout (node:internal/abort_controller:139:7)\n    at listOnTimeout (node:internal/timers:594:17)\n    at processTimers (node:internal/timers:529:7)"},"level":"error","message":"Unhandled error","path":"/api/auth/refresh","timestamp":"2026-12-13T21:42:38.567Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T21:42:38.602Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-13T21:42:40.818Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T04:03:45.055Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T04:03:47.260Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T04:03:49.283Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T05:18:31.168Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T06:30:36.807Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T08:26:27.309Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T09:14:10.409Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T13:01:44.579Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T13:26:49.790Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T13:37:37.000Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.147Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.361Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.661Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T13:37:37.970Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T14:05:37.634Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T14:35:48.901Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T15:17:21.202Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T16:32:47.624Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:47.719Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:47.894Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:48.128Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:48.360Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:48.917Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T16:32:49.771Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-14T18:03:56.809Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:56.890Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:57.091Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:57.259Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:57.589Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:58.024Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:03:59.007Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T18:04:00.691Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T23:24:24.490Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-14T23:24:26.541Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-15T03:45:46.396Z"}
+{"level":"error","message":"Redis error: Error: getaddrinfo ENOTFOUND cracker-content-hypersleek-98990.db.redis.io","timestamp":"2026-12-15T03:45:48.435Z"}
