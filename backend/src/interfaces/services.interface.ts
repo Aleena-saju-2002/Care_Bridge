@@ -97,7 +97,10 @@ export interface IHospitalMedicalRequestService {
   approve(hospitalId: string, requestId: string, note: unknown): Promise<void>;
   reject(hospitalId: string, requestId: string, reason: unknown): Promise<void>;
   getDocumentFileName(hospitalId: string, requestId: string, field: string): Promise<string>;
+  rerunAiVerification(hospitalId: string, requestId: string): Promise<void>;
 }
+
+
 
 export interface IAdminMedicalRequestService {
   list(query: ReviewQuery): Promise<PaginatedResult<ReviewListItemDTO>>;
@@ -106,7 +109,11 @@ export interface IAdminMedicalRequestService {
   approve(requestId: string, adminId: string, note: unknown): Promise<void>;
   reject(requestId: string, adminId: string, reason: unknown): Promise<void>;
   getDocumentFileName(requestId: string, field: string): Promise<string>;
+  rerunAiVerification(requestId: string): Promise<void>;
 }
+
+
+
 
 export interface ICampaignService {
   list(query: CampaignQuery): Promise<PaginatedResult<CampaignDTO>>;

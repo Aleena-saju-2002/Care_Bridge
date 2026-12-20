@@ -47,4 +47,10 @@ export default class AdminMedicalRequestController {
     const fileName = await this._service.getDocumentFileName(String(req.params.requestId), String(req.params.field));
     sendPrivateFile(res, MEDICAL_UPLOAD_DIR, fileName, M.DOCUMENT_NOT_FOUND);
   };
+  
+  // POST /:requestId/ai-verification/rerun
+  rerunAi = async (req: Request, res: Response): Promise<void> => {
+    await this._service.rerunAiVerification(String(req.params.requestId));
+    ResponseHandler.success(res, MESSAGES.AI.STARTED);
+  };
 }

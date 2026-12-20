@@ -16,11 +16,14 @@ import IfscCheck from '../infrastructure/verification/ifsc.check';
 import WebsiteCheck from '../infrastructure/verification/website.check';
 import EmailDomainCheck from '../infrastructure/verification/email-domain.check';
 import PhoneCheck from '../infrastructure/verification/phone.check';
+import GeminiClient from '../infrastructure/ai/gemini.client';
+import LocalFileReader from '../infrastructure/local-file-reader';
 
 import UserRepository from '../repositories/user.repository';
 import AdminRepository from '../repositories/admin.repository';
 import HospitalRepository from '../repositories/hospital.repository';
 import MedicalRequestRepository from '../repositories/medical-request.repository';
+import DocumentChunkRepository from '../repositories/document-chunk.repository';
 
 import OtpService from '../services/otp.service';
 import SessionService from '../services/session.service';
@@ -34,6 +37,7 @@ import MedicalRequestService from '../services/medical-request.service';
 import HospitalMedicalRequestService from '../services/hospital-medical-request.service';
 import AdminMedicalRequestService from '../services/admin-medical-request.service';
 import CampaignService from '../services/campaign.service';
+import MedicalDocumentVerificationService from '../services/medical-document-verification.service';
 import { HospitalAccountAdapter, UserAccountAdapter } from '../services/account-adapters';
 
 import AuthController from '../controllers/auth.controller';
@@ -47,7 +51,8 @@ import AdminMedicalRequestController from '../controllers/admin-medical-request.
 import CampaignController from '../controllers/campaign.controller';
 import { createAuthMiddleware } from '../middleware/auth.middleware';
 import { ILogger, ISessionManager, ITokenService } from '../interfaces/ports';
-import { AuthSettings, OtpSettings } from '../interfaces/settings.interface';
+import { AiSettings, AuthSettings, OtpSettings } from '../interfaces/settings.interface';
+import path from 'path';
 
 /**
  * The DI container (tsyringe). This is the ONLY file that knows the real classes.
@@ -63,7 +68,9 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   };
   const otpSettings: OtpSettings = { ...config.otp };
   di.register(TOKENS.AuthSettings, { useValue: authSettings });
-  di.register(TOKENS.OtpSettings, { useValue: otpSettings });
+    di.register(TOKENS.OtpSettings, { useValue: otpSettings });
+  const aiSettings: AiSettings = { enabled: Boolean(config.ai.apiKey) };
+  di.register(TOKENS.AiSettings, { useValue: aiSettings });
 
   // 2. tools that need .env values: built once by a factory (instanceCachingFactory = singleton)
   di.register(TOKENS.TokenService, {
@@ -93,8 +100,18 @@ export function registerDependencies(di: DependencyContainer = container): Depen
         ),
     ),
   });
+    // AI document check: ONE Gemini object is both the language model and the embedding service
+  di.register(TOKENS.LanguageModel, {
+    useFactory: instanceCachingFactory(() => new GeminiClient(config.ai)),
+  });
+  di.register(TOKENS.EmbeddingService, { useToken: TOKENS.LanguageModel });
+  di.register(TOKENS.UploadedFileReader, {
+    useFactory: instanceCachingFactory(() => new LocalFileReader(path.resolve(process.cwd(), config.uploads.dir))),
+  });
+
 
   // 3. tools without settings
+
   di.registerSingleton(TOKENS.Logger, WinstonLogger);
   di.registerSingleton(TOKENS.SessionManager, SessionService);
   di.registerSingleton(TOKENS.OtpService, OtpService);
@@ -103,7 +120,8 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   di.registerSingleton(TOKENS.UserRepository, UserRepository);
   di.registerSingleton(TOKENS.AdminRepository, AdminRepository);
   di.registerSingleton(TOKENS.HospitalRepository, HospitalRepository);
-  di.registerSingleton(TOKENS.MedicalRequestRepository, MedicalRequestRepository);
+    di.registerSingleton(TOKENS.MedicalRequestRepository, MedicalRequestRepository);
+  di.registerSingleton(TOKENS.DocumentChunkRepository, DocumentChunkRepository);
 
   // 5. lists: register many classes under one token, the service gets them all (@injectAll)
   //    To add a public-data check: write the class and add one line here.
@@ -117,7 +135,8 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   di.registerSingleton(TOKENS.AccountAdapter, HospitalAccountAdapter);
 
   // 6. services
-  di.registerSingleton(TOKENS.HospitalVerifier, HospitalVerificationService);
+    di.registerSingleton(TOKENS.HospitalVerifier, HospitalVerificationService);
+  di.registerSingleton(TOKENS.MedicalDocumentVerifier, MedicalDocumentVerificationService);
   di.registerSingleton(TOKENS.AuthService, AuthService);
   di.registerSingleton(TOKENS.UserService, UserService);
   di.registerSingleton(TOKENS.AdminService, AdminService);

@@ -15,6 +15,12 @@ export const TOKENS = {
     AuthSettings: Symbol.for('AuthSettings'), // token lifetimes from .env
   OtpSettings: Symbol.for('OtpSettings'), // OTP rules from .env
 
+  AiSettings: Symbol.for('AiSettings'),
+  LanguageModel: Symbol.for('ILanguageModel'),
+  EmbeddingService: Symbol.for('IEmbeddingService'),
+  UploadedFileReader: Symbol.for('IUploadedFileReader'),
+  MedicalDocumentVerifier: Symbol.for('IMedicalDocumentVerifier'),
+
   // hospital verification
   PlaceSearch: Symbol.for('IPlaceSearch'),
   VerificationCheck: Symbol.for('IVerificationCheck'), // many classes, injected as a list
@@ -26,6 +32,7 @@ export const TOKENS = {
   AdminRepository: Symbol.for('IAdminRepository'),
   HospitalRepository: Symbol.for('IHospitalRepository'),
   MedicalRequestRepository: Symbol.for('IMedicalRequestRepository'),
+    DocumentChunkRepository: Symbol.for('IDocumentChunkRepository'),
 
   // services
   AuthService: Symbol.for('IAuthService'),

@@ -11,6 +11,9 @@ import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import MedicalRequestMapper from '../mappers/medical-request.mapper';
 import { cleanNote, requireDocumentField, requireReason } from '../validators/medical-review.validator';
+import { IMedicalDocumentVerifier } from '../interfaces/ai.interface';
+
+
 
 // Hospital side: see the requests sent to this hospital, check them, approve or reject.
 // The hospital's decision is final: approved requests can be published as campaigns.
@@ -18,8 +21,12 @@ import { cleanNote, requireDocumentField, requireReason } from '../validators/me
 export default class HospitalMedicalRequestService implements IHospitalMedicalRequestService {
   constructor(
     @inject(TOKENS.MedicalRequestRepository) private readonly _requests: IMedicalRequestRepository,
-    @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
+        @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
+    @inject(TOKENS.MedicalDocumentVerifier) private readonly _aiVerifier: IMedicalDocumentVerifier,
   ) {}
+
+
+
 
   async list(hospitalId: string, query: Omit<MedicalRequestQuery, 'hospitalId'>) {
     await this.requireActiveHospital(hospitalId);
@@ -70,6 +77,14 @@ export default class HospitalMedicalRequestService implements IHospitalMedicalRe
     if (!fileName) throw new AppError(MESSAGES.MEDICAL_REVIEW.DOCUMENT_NOT_FOUND, HttpStatus.NOT_FOUND);
     return fileName;
   }
+
+  // "Re-run AI check": only for a request sent to THIS hospital
+  async rerunAiVerification(hospitalId: string, requestId: string): Promise<void> {
+    await this.requireActiveHospital(hospitalId);
+    await this.requireRequest(hospitalId, requestId);
+    await this._aiVerifier.rerun(requestId);
+  }
+
 
   // Only a hospital the admin approved (and did not block) can review patients
   private async requireActiveHospital(hospitalId: string): Promise<void> {

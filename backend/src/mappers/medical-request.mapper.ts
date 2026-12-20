@@ -1,5 +1,6 @@
 import IMedicalRequest, { IReviewDecision } from '../interfaces/models/medical-request.interface';
 import { MEDICAL_DOCUMENT_FIELDS } from '../constants/medical';
+import { AiVerificationReport } from '../interfaces/ai.interface';
 
 const ageToday = (birth: Date): number => {
   const b = new Date(birth);
@@ -19,6 +20,22 @@ const documentFlags = (r: IMedicalRequest) =>
 // A review without the reviewer's database id
 const review = (decision?: IReviewDecision) =>
   decision ? { decision: decision.decision, note: decision.note, reviewedAt: decision.reviewedAt } : null;
+
+// The AI report for the hospital and admin (null = not checked yet)
+const aiReport = (report?: AiVerificationReport) =>
+  report
+    ? {
+        status: report.status,
+        score: report.score,
+        summary: report.summary,
+        flags: report.flags,
+        checks: report.checks,
+        documentsRead: report.documentsRead,
+        model: report.model,
+        error: report.error,
+        checkedAt: report.checkedAt,
+      }
+    : null;
 
 export default class MedicalRequestMapper {
   // One row in the patient's "My medical requests"
@@ -85,6 +102,7 @@ export default class MedicalRequestMapper {
       patientAge: ageToday(r.dateOfBirth),
       hospitalReview: review(r.hospitalReview),
       adminReview: review(r.adminReview),
+      aiVerification: aiReport(r.aiVerification),
     };
   }
 
@@ -108,7 +126,6 @@ export default class MedicalRequestMapper {
     };
   }
 }
-
 
 // Named shapes of what the mapper returns (used by the service interfaces)
 export type MedicalRequestSummaryDTO = ReturnType<typeof MedicalRequestMapper.toSummary>;

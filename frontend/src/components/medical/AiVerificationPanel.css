@@ -1,0 +1,58 @@
+/* AI document check panel (ai- = AI verification) */
+.ai-panel { margin-bottom: 20px; }
+.ai-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.ai-head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.ai-head p { max-width: 640px; }
+
+.ai-message {
+  padding: 14px 16px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.ai-summary {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-softer);
+  font-size: 14px;
+}
+.ai-summary strong { display: block; margin-bottom: 4px; color: var(--color-primary); font-size: 13px; }
+.ai-summary p { color: var(--color-text-soft); line-height: 1.6; }
+
+.ai-flags { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.ai-flags li {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ai-table td { vertical-align: top; }
+.ai-table td:nth-child(2),
+.ai-table td:nth-child(3) { min-width: 180px; overflow-wrap: anywhere; }
+.ai-table td:last-child { white-space: nowrap; }
+.ai-explain { display: block; margin-top: 4px; color: var(--color-muted); font-size: 12px; }
+
+.ai-sources { margin-top: 6px; font-size: 12px; }
+.ai-sources summary { color: var(--color-primary); font-weight: 600; cursor: pointer; }
+.ai-sources blockquote {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--color-primary-soft);
+  background: var(--color-bg);
+  color: var(--color-text-soft);
+}
+
+.ai-badge--muted { background: #f1f5f9; color: var(--color-muted); }
+.ai-foot { margin-top: 12px; font-size: 12px; }
+
+@media (max-width: 560px) {
+  .ai-table td:nth-child(2),
+  .ai-table td:nth-child(3) { min-width: 140px; }
+}

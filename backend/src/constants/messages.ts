@@ -120,6 +120,15 @@ export const MESSAGES = {
     ALREADY_APPROVED: 'This request is already approved.',
     ALREADY_REJECTED: 'This request is already rejected.',
   },
+  AI: {
+    DISABLED: 'The AI document check is turned off. Add GEMINI_API_KEY in the backend .env file.',
+    ALREADY_RUNNING: 'The AI check is already running. Please wait a minute.',
+    STARTED: 'AI document check started. The result appears in about a minute.',
+    NO_TEXT: 'No readable text was found in the uploaded documents.',
+    FAILED: 'The AI check could not finish. Please try "Re-run AI check" later.',
+  },
+
+
   CAMPAIGN: {
     LIST_FETCHED: 'Patients loaded successfully.',
     DETAILS_FETCHED: 'Patient loaded successfully.',

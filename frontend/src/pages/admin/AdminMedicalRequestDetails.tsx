@@ -6,6 +6,7 @@ import Button from '../../components/common/Button';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import ReasonModal from '../../components/common/ReasonModal';
 import MedicalRequestDetailsView from '../../components/medical/MedicalRequestDetailsView';
+import AiVerificationPanel from '../../components/medical/AiVerificationPanel';
 import StatusBadge from '../../components/medical/StatusBadge';
 import { useFetch } from '../../hooks/useFetch';
 import { ROUTES } from '../../constants/routes';
@@ -78,6 +79,11 @@ function AdminMedicalRequestDetails() {
               )}
             </div>
           </div>
+             <AiVerificationPanel
+            report={request.aiVerification}
+            onRerun={() => adminReviewApi.rerunAi(requestId)}
+            onRefresh={details.reload}
+          />
 
           <MedicalRequestDetailsView request={request} openingDoc={openingDoc} onOpenDocument={(field) => void openDocument(field)} />
 

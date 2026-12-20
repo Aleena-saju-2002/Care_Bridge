@@ -30,6 +30,32 @@ export type MedicalDocuments = Record<
   "medicalReport" | "hospitalEstimate" | "idProof" | "patientPhoto" | "doctorLetter" | "incomeCertificate" | "insuranceDocument",
   boolean
 >;
+// ---------- AI document check (RAG) ----------
+
+export type AiStatus = "running" | "completed" | "failed" | "disabled";
+export type AiVerdict = "match" | "partial" | "mismatch" | "not_found";
+
+export interface AiCheck {
+  key: string;
+  label: string;
+  claimed: string; // what the patient typed
+  found: string; // what the documents say
+  verdict: AiVerdict;
+  explanation: string;
+  sources: { document: string; excerpt: string }[];
+}
+
+export interface AiVerification {
+  status: AiStatus;
+  score: number | null;
+  summary: string;
+  flags: string[];
+  checks: AiCheck[];
+  documentsRead: { field: string; label: string; characters: number }[];
+  model: string;
+  error: string;
+  checkedAt: string;
+}
 
 export interface ReviewDetail {
   _id: string;
@@ -61,6 +87,7 @@ export interface ReviewDetail {
   rejectionReason?: string;
   hospitalReview: ReviewDecision | null;
   adminReview: ReviewDecision | null;
+    aiVerification: AiVerification | null; // null = the AI has not checked it yet
   documents: MedicalDocuments;
   createdAt: string;
 }
@@ -82,6 +109,8 @@ export interface ReviewApi {
   approve(requestId: string, note?: string): Promise<MessageResponse>;
   reject(requestId: string, reason: string): Promise<MessageResponse>;
   openDocument(requestId: string, field: string): Promise<void>;
+    rerunAi(requestId: string): Promise<MessageResponse>;
+
 }
 
 const createReviewApi = (base: string): ReviewApi => ({
@@ -100,6 +129,8 @@ const createReviewApi = (base: string): ReviewApi => ({
 
   // Private document: downloaded with the token, then shown in a new tab
   openDocument: (requestId, field) => openPrivateFile(REVIEW.DOCUMENT(base, requestId, field)),
+    // Starts the AI document check again (it runs in the background on the server)
+  rerunAi: async (requestId) => (await api.post<MessageResponse>(REVIEW.AI_RERUN(base, requestId))).data,
 });
 
 // Hospital: only the requests sent to the logged-in hospital

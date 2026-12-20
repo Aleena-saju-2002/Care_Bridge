@@ -2,12 +2,40 @@ import { Schema, model } from 'mongoose';
 import IMedicalRequest from '../interfaces/models/medical-request.interface';
 import { MedicalRequestStatus } from '../constants/enums';
 
+
 const reviewSchema = new Schema(
   {
     decision: { type: String, enum: ['approved', 'rejected'], required: true },
     note: { type: String, default: '' },
     reviewedBy: { type: Schema.Types.ObjectId, required: true },
     reviewedAt: { type: Date, required: true },
+  },
+  { _id: false },
+);
+
+// AI document check report (see services/medical-document-verification.service.ts)
+const aiVerificationSchema = new Schema(
+  {
+    status: { type: String, enum: ['running', 'completed', 'failed', 'disabled'], required: true },
+    score: { type: Number, default: null },
+    summary: { type: String, default: '' },
+    flags: { type: [String], default: [] },
+    checks: [
+      {
+        _id: false,
+        key: String,
+        label: String,
+        claimed: String,
+        found: String,
+        verdict: { type: String, enum: ['match', 'partial', 'mismatch', 'not_found'] },
+        explanation: String,
+        sources: [{ _id: false, document: String, excerpt: String }],
+      },
+    ],
+    documentsRead: [{ _id: false, field: String, label: String, characters: Number }],
+    model: { type: String, default: '' },
+    error: { type: String, default: '' },
+    checkedAt: { type: Date, required: true },
   },
   { _id: false },
 );
@@ -64,6 +92,7 @@ const medicalRequestSchema = new Schema<IMedicalRequest>(
     adminReview: reviewSchema,
     rejectionReason: { type: String, default: '' },
     reviewedAt: Date,
+    aiVerification: aiVerificationSchema,
   },
   { timestamps: true },
 );

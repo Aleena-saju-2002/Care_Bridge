@@ -3,12 +3,13 @@ import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import { config } from '../config/env';
 import { createUploader } from './upload.factory';
+import { UPLOAD_FOLDERS } from '../constants/uploads';
 
 const DOCUMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png']);
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png']);
 
 const { directory, upload } = createUploader({
-  folder: 'medical-requests',
+    folder: UPLOAD_FOLDERS.MEDICAL_REQUESTS,
   maxFileBytes: config.uploads.medicalMaxFileBytes, // MEDICAL_DOC_MAX_MB in .env
   maxFiles: 7,
   fileFilter: (file) => {

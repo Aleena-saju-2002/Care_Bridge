@@ -58,5 +58,9 @@ export const API_ENDPOINTS = {
     DOCUMENT: (base: string, requestId: string, field: string) => `${base}/${requestId}/documents/${field}`,
     APPROVE: (base: string, requestId: string) => `${base}/${requestId}/approve`,
     REJECT: (base: string, requestId: string) => `${base}/${requestId}/reject`,
+    AI_RERUN: (base: string, requestId: string) => `${base}/${requestId}/ai-verification/rerun`,
   },
+
+
+   
 } as const;

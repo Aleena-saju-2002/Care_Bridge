@@ -19,5 +19,6 @@ export default function createHospitalMedicalRequestRoutes(
   router.get(REVIEW_ROUTES.DOCUMENT, asyncHandler(c.document));
   router.patch(REVIEW_ROUTES.APPROVE, asyncHandler(c.approve));
   router.patch(REVIEW_ROUTES.REJECT, asyncHandler(c.reject));
+    router.post(REVIEW_ROUTES.AI_RERUN, asyncHandler(c.rerunAi));
   return router;
 }

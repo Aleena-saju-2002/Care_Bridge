@@ -8,6 +8,7 @@ import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import MedicalRequestMapper from '../mappers/medical-request.mapper';
 import { validateMedicalRequest } from '../validators/medical-request.validator';
+import { IMedicalDocumentVerifier } from '../interfaces/ai.interface';
 
 // The 7 file fields the form can upload
 const DOCUMENT_FIELDS = [
@@ -20,7 +21,12 @@ export default class MedicalRequestService implements IMedicalRequestService {
   constructor(
     @inject(TOKENS.MedicalRequestRepository) private readonly _requests: IMedicalRequestRepository,
     @inject(TOKENS.HospitalRepository) private readonly _hospitals: IHospitalRepository,
+    @inject(TOKENS.MedicalDocumentVerifier) private readonly _aiVerifier: IMedicalDocumentVerifier,
   ) {}
+
+
+
+
 
   // `files` is a plain map { fieldName: storedFileName } built by the controller (no Multer here)
   async create(patientId: string, body: Record<string, string>, files: Record<string, string>) {
@@ -47,9 +53,15 @@ export default class MedicalRequestService implements IMedicalRequestService {
       hospitalId: data.hospitalId,
       hospitalName: hospital.hospitalName,
       declarationAccepted: true,
-      status: MedicalRequestStatus.PENDING,
+          status: MedicalRequestStatus.PENDING,
     });
+    // AI document check (RAG) runs in the background: the patient does not wait for it
+    this._aiVerifier.runInBackground(String(request._id));
     return MedicalRequestMapper.toSummary(request);
+
+
+
+
   }
 
   async listMine(patientId: string) {

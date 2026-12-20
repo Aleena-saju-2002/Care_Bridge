@@ -1,5 +1,6 @@
 import { Document, Types } from 'mongoose';
 import { MedicalRequestStatus } from '../../constants/enums';
+import { AiVerificationReport } from '../ai.interface';
 
 // The hospital's decision on a request
 export interface IReviewDecision {
@@ -61,7 +62,7 @@ export default interface IMedicalRequest extends Document {
   adminReview?: IReviewDecision;    // decision of a CareBridge admin (can change the status later)
   rejectionReason?: string;
   reviewedAt?: Date;
-
+  aiVerification?: AiVerificationReport;
   createdAt: Date;
   updatedAt: Date;
 }

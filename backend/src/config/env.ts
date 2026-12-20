@@ -83,6 +83,19 @@ export const config = {
     medicalMaxFileBytes: number('MEDICAL_DOC_MAX_MB', 10) * MB,
   },
 
+  // AI document check (RAG) with Google Gemini. No key = the AI check is turned off.
+  ai: {
+    apiKey: read('GEMINI_API_KEY') ?? '',
+    baseUrl: read('GEMINI_API_URL') ?? 'https://generativelanguage.googleapis.com/v1beta',
+    chatModel: read('GEMINI_CHAT_MODEL') ?? 'gemini-3.5-flash',
+    embeddingModel: read('GEMINI_EMBEDDING_MODEL') ?? 'gemini-embedding-001',
+    timeoutMs: number('AI_TIMEOUT_MS', 60000),
+  },
+
+
+
+
+
   // Public APIs used by the hospital auto-verification
   externalApis: {
     timeoutMs: number('EXTERNAL_API_TIMEOUT_MS', 6000),

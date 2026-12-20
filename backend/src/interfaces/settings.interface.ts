@@ -13,3 +13,8 @@ export interface OtpSettings {
   resetWindowSeconds: number; // time to set a new password after the OTP is verified
   showInLogs: boolean; // print the OTP in the log (development only)
 }
+
+
+export interface AiSettings {
+  enabled: boolean; // false when GEMINI_API_KEY is empty: the app works, the AI check is just off
+}

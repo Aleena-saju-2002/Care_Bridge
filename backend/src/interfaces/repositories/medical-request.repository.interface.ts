@@ -1,6 +1,7 @@
 import IMedicalRequest from '../models/medical-request.interface';
 import { MedicalRequestStatus } from '../../constants/enums';
 import IBaseRepository, { PaginatedResult } from './base.repository.interface';
+import { AiVerificationReport } from '../ai.interface';
 
 // What the service passes in to create a request: ids are plain strings,
 // the repository turns them into database ids (services never touch Mongoose).
@@ -50,4 +51,6 @@ export default interface IMedicalRequestRepository extends IBaseRepository<IMedi
   // Approved requests, shown to every logged-in user
   findApprovedPage(query: CampaignQuery): Promise<PaginatedResult<IMedicalRequest>>;
   findApprovedById(id: string): Promise<IMedicalRequest | null>;
+    saveAiVerification(id: string, report: AiVerificationReport): Promise<void>;
+
 }

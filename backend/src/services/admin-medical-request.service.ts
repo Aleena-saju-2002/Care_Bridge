@@ -10,6 +10,9 @@ import { MESSAGES } from '../constants/messages';
 import AppError from '../errors/app.error';
 import MedicalRequestMapper from '../mappers/medical-request.mapper';
 import { cleanNote, requireDocumentField, requireReason } from '../validators/medical-review.validator';
+import { IMedicalDocumentVerifier } from '../interfaces/ai.interface';
+
+
 
 const M = MESSAGES.MEDICAL_REVIEW;
 
@@ -18,7 +21,11 @@ const M = MESSAGES.MEDICAL_REVIEW;
 // (for example to stop a fraud case). A rejection always needs a reason.
 @injectable()
 export default class AdminMedicalRequestService implements IAdminMedicalRequestService {
-  constructor(@inject(TOKENS.MedicalRequestRepository) private readonly _requests: IMedicalRequestRepository) {}
+  constructor(
+    @inject(TOKENS.MedicalRequestRepository) private readonly _requests: IMedicalRequestRepository,
+    @inject(TOKENS.MedicalDocumentVerifier) private readonly _aiVerifier: IMedicalDocumentVerifier,
+  ) {}
+
 
   async list(query: Omit<MedicalRequestQuery, 'hospitalId'>) {
     const limit = Math.min(Math.max(query.limit, 1), 50);
@@ -62,6 +69,12 @@ export default class AdminMedicalRequestService implements IAdminMedicalRequestS
     const fileName = (await this.requireRequest(requestId))[documentField];
     if (!fileName) throw new AppError(M.DOCUMENT_NOT_FOUND, HttpStatus.NOT_FOUND);
     return fileName;
+  }
+
+   // "Re-run AI check" (the admin can check any request)
+  async rerunAiVerification(requestId: string): Promise<void> {
+    await this.requireRequest(requestId);
+    await this._aiVerifier.rerun(requestId);
   }
 
   private async requireRequest(requestId: string): Promise<IMedicalRequest> {

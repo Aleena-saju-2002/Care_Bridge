@@ -1,6 +1,7 @@
 import { injectable } from 'tsyringe';
 import { Types } from 'mongoose';
 import MedicalRequestModel from '../models/medical-request.model';
+import { AiVerificationReport } from '../interfaces/ai.interface';
 import IMedicalRequest from '../interfaces/models/medical-request.interface';
 import IMedicalRequestRepository, {
   CampaignQuery,
@@ -127,8 +128,15 @@ export default class MedicalRequestRepository extends BaseRepository<IMedicalReq
     return this.paginate(filter, { page, limit, sort: { reviewedAt: -1 } });
   }
 
-  findApprovedById(id: string): Promise<IMedicalRequest | null> {
+   findApprovedById(id: string): Promise<IMedicalRequest | null> {
     if (!this.isValidId(id)) return Promise.resolve(null);
     return this.findOne({ _id: id, status: MedicalRequestStatus.APPROVED });
+  }
+
+  // ---------- AI document check ----------
+
+  async saveAiVerification(id: string, report: AiVerificationReport): Promise<void> {
+    if (!this.isValidId(id)) return;
+    await this._model.updateOne({ _id: id }, { $set: { aiVerification: report } }).exec();
   }
 }

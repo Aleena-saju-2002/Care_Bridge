@@ -50,6 +50,8 @@ export const REVIEW_ROUTES = {
   DOCUMENT: '/:requestId/documents/:field',
   APPROVE: '/:requestId/approve',
   REJECT: '/:requestId/reject',
+    AI_RERUN: '/:requestId/ai-verification/rerun',
+
 } as const;
 
 export const CAMPAIGN_ROUTES = {
