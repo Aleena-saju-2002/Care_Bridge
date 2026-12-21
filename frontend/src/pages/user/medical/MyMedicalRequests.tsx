@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import UserLayout from '../../../components/user/UserLayout';
 import Button from '../../../components/common/Button';
 import { useFetch } from '../../../hooks/useFetch';
-import { ROUTES } from '../../../constants/routes';
+import { manageCampaignPath, ROUTES } from '../../../constants/routes';
 import { getMyMedicalRequests } from '../../../services/medicalRequest.service';
 import type { MedicalRequestStatus } from '../../../services/medicalRequest.service';
-import { formatDate, formatRupees } from '../../../utils/format';import './Medical.css';
+import { formatDate, formatRupees } from '../../../utils/format';
+import './Medical.css';
+
 
 const STATUS: Record<MedicalRequestStatus, { label: string; badge: string; text: string }> = {
   pending: {
@@ -13,6 +15,7 @@ const STATUS: Record<MedicalRequestStatus, { label: string; badge: string; text:
     badge: 'cb-badge--warning',
     text: 'The hospital is checking your details. This usually takes 1-2 business days.',
   },
+  
   approved: {
     label: 'Approved',
     badge: 'cb-badge--success',
@@ -72,6 +75,11 @@ function MyMedicalRequests() {
                   <div><dt>Submitted</dt><dd>{formatDate(request.createdAt)}</dd></div>
                 </dl>
                 <p className="mr-request-status">{status.text}</p>
+                {request.status !== 'rejected' && (
+                  <Link to={manageCampaignPath(request._id)} className="cb-btn cb-btn-secondary cb-btn-sm mr-empty-btn">
+                    {request.status === 'approved' ? 'Manage campaign & post updates' : 'Edit campaign'}
+                  </Link>
+                )}
                 {request.status === 'rejected' && request.rejectionReason && (
                   <div className="cb-alert mr-request-reason">
                     <strong>Reason:</strong> {request.rejectionReason}

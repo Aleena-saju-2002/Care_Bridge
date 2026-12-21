@@ -40,6 +40,9 @@ export const MEDICAL_REQUEST_ROUTES = {
   CREATE: '/',
   MINE: '/mine',
   ONE: '/:requestId',
+  EDIT_CAMPAIGN: '/:requestId/campaign',
+  UPDATES: '/:requestId/updates',
+  UPDATE_ONE: '/:requestId/updates/:updateId',
 } as const;
 
 // Used by both the hospital review routes and the admin "Patient management" routes
@@ -58,6 +61,9 @@ export const CAMPAIGN_ROUTES = {
   LIST: '/',
   ONE: '/:campaignId',
   PHOTO: '/:campaignId/photo',
+  UPDATES: '/:campaignId/updates',
+  UPDATE_REACTION: '/:campaignId/updates/:updateId/reaction',
+  UPDATE_PHOTO: '/:campaignId/updates/:updateId/photos/:index',
 } as const;
 
 export const ADMIN_ROUTES = {

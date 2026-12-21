@@ -5368,3 +5368,5 @@
 {"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-18T10:54:15.354Z"}
 {"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-18T11:08:35.327Z"}
 {"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-18T11:57:47.410Z"}
+{"error":{"message":"Cannot read properties of undefined (reading 'post')","name":"TypeError","stack":"TypeError: Cannot read properties of undefined (reading 'post')\n    at createMedicalRequestRoutes (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\routes\\medical-request.routes.ts:26:82)\n    at createApp (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\app.ts:40:67)\n    at startServer (C:\\Users\\aleen\\OneDrive\\Desktop\\2 project\\Care_Bridge\\backend\\src\\server.ts:17:26)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"},"level":"error","message":"Server startup failed","timestamp":"2026-12-21T17:29:24.398Z"}
+{"level":"error","message":"Redis error: Error: read ECONNRESET","timestamp":"2026-12-21T18:52:17.374Z"}

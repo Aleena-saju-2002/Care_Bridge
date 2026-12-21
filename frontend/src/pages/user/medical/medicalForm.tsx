@@ -2,6 +2,7 @@
 // the fields, the dropdown options, the checks for each step, and building the FormData.
 // The rules match backend/src/validators/medical-request.validator.ts.
 import { formatRupees } from '../../../utils/format';
+
 export const GENDER_OPTIONS = [
   { value: 'male', label: 'Male' },
   { value: 'female', label: 'Female' },
@@ -35,6 +36,7 @@ export const LIMITS = {
   STORY_MIN_WORDS: 5,
   STORY_MAX_WORDS: 3000,
   MAX_FILE_MB: 10,
+  MAX_DEADLINE_DAYS: 365,
 } as const;
 
 export const STEPS = ['Personal Info', 'Financials', 'Review'] as const;
@@ -65,6 +67,7 @@ export interface MedicalFormValues {
   fundraisingGoal: string;
   campaignTitle: string;
   campaignStory: string;
+  deadline: string; // optional, "YYYY-MM-DD" or ''
   declarationAccepted: boolean;
 }
 
@@ -76,7 +79,7 @@ export const EMPTY_FORM: MedicalFormValues = {
   medicalCondition: '', diagnosisDate: '', treatmentType: '', hospitalId: '', doctorName: '',
   treatmentDate: '', medicalDescription: '',
   estimatedTreatmentCost: '', insuranceCoverage: '', familyContribution: '', fundraisingGoal: '',
-  campaignTitle: '', campaignStory: '', declarationAccepted: false,
+  campaignTitle: '', campaignStory: '', deadline: '', declarationAccepted: false,
 };
 
 // ---------- Documents ----------
@@ -121,11 +124,17 @@ export function checkFile(file: File, imageOnly = false): string {
 
 export const todayString = (): string => new Date().toLocaleDateString('en-CA'); // "YYYY-MM-DD" in local time
 
+// Latest deadline allowed: today + MAX_DEADLINE_DAYS, as "YYYY-MM-DD".
+// It lives here (not inside a component), so React's "pure render" lint rule is happy.
+export const maxDeadlineString = (): string => {
+  const date = new Date();
+  date.setDate(date.getDate() + LIMITS.MAX_DEADLINE_DAYS);
+  return date.toLocaleDateString('en-CA');
+};
+
 export const countWords = (text: string): number => text.trim().split(/\s+/).filter(Boolean).length;
 
 export const toAmount = (value: string): number => (value.trim() === '' ? 0 : Number(value));
-
-
 
 // Kept here for the form files; the helper itself lives in utils/format.ts (one copy for the whole app)
 export { formatRupees };
@@ -210,6 +219,13 @@ export function validateReviewStep(v: MedicalFormValues): FormErrors {
   const words = countWords(v.campaignStory);
   if (words < LIMITS.STORY_MIN_WORDS) errors.campaignStory = `Please write at least ${LIMITS.STORY_MIN_WORDS} words (now ${words}).`;
   if (words > LIMITS.STORY_MAX_WORDS) errors.campaignStory = `Please keep it under ${LIMITS.STORY_MAX_WORDS} words.`;
+
+  // optional deadline
+  if (v.deadline) {
+    if (v.deadline < todayString()) errors.deadline = 'Deadline cannot be in the past.';
+    else if (v.deadline > maxDeadlineString()) errors.deadline = `At most ${LIMITS.MAX_DEADLINE_DAYS} days from today.`;
+  }
+
   if (!v.declarationAccepted) errors.declarationAccepted = 'Please confirm the declaration.';
   return errors;
 }
@@ -220,7 +236,7 @@ export function buildFormData(v: MedicalFormValues, files: MedicalFiles): FormDa
   const data = new FormData();
   for (const [key, value] of Object.entries(v)) {
     const text = typeof value === 'boolean' ? String(value) : value.trim();
-    if (text !== '') data.append(key, text);
+    if (text !== '') data.append(key, text); // an empty deadline is simply not sent
   }
   for (const doc of DOCUMENTS) {
     const file = files[doc.field];

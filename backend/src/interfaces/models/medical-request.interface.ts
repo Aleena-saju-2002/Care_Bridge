@@ -55,6 +55,7 @@ export default interface IMedicalRequest extends Document {
   campaignTitle: string;
   campaignStory: string;
   declarationAccepted: boolean;
+   deadline?: Date;
 
   // Review by the selected hospital (its decision is final)
   status: MedicalRequestStatus;

@@ -80,6 +80,7 @@ const medicalRequestSchema = new Schema<IMedicalRequest>(
 
     campaignTitle: { type: String, required: true, trim: true },
     campaignStory: { type: String, required: true, trim: true },
+        deadline: Date,
     declarationAccepted: { type: Boolean, required: true },
 
     status: {

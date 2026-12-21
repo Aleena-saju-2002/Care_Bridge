@@ -21,3 +21,12 @@ export const initials = (name?: string): string =>
     .slice(0, 2)
     .map((word) => word[0]?.toUpperCase() ?? '')
     .join('') || '?';
+
+    // "12 days left", "1 day left", "Ended", or "No deadline"
+export const deadlineLabel = (value?: string | null): string => {
+  if (!value) return 'No deadline';
+  const end = new Date(value).getTime() + 24 * 60 * 60 * 1000; // the deadline day itself is still open
+  const days = Math.ceil((end - Date.now()) / (24 * 60 * 60 * 1000));
+  if (Number.isNaN(days)) return 'No deadline';
+  return days <= 0 ? 'Ended' : `${days} day${days === 1 ? '' : 's'} left`;
+};

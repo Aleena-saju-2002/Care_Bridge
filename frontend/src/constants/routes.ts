@@ -23,6 +23,9 @@ export const ROUTES = {
   HOSPITAL_HOME: '/hospital',
   HOSPITAL_MEDICAL_REQUESTS: '/hospital/medical-requests',
   HOSPITAL_MEDICAL_REQUEST_DETAILS: '/hospital/medical-requests/:requestId',
+    USER_CAMPAIGN_MANAGE: '/user/medical-requests/:requestId/manage',
+      USER_CAMPAIGN_UPDATES: '/user/patients/:campaignId/updates',
+
 } as const;
 
 export const homeForRole = (role: string): string => {
@@ -43,3 +46,8 @@ export const adminMedicalRequestPath = (requestId: string): string =>
 
 export const campaignPath = (campaignId: string): string =>
   ROUTES.USER_CAMPAIGN_DETAILS.replace(':campaignId', encodeURIComponent(campaignId));
+export const manageCampaignPath = (requestId: string): string =>
+  ROUTES.USER_CAMPAIGN_MANAGE.replace(':requestId', encodeURIComponent(requestId));
+
+export const campaignUpdatesPath = (campaignId: string): string =>
+  ROUTES.USER_CAMPAIGN_UPDATES.replace(':campaignId', encodeURIComponent(campaignId));

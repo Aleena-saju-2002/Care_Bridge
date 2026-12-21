@@ -52,6 +52,9 @@ import CampaignController from '../controllers/campaign.controller';
 import { createAuthMiddleware } from '../middleware/auth.middleware';
 import { ILogger, ISessionManager, ITokenService } from '../interfaces/ports';
 import { AiSettings, AuthSettings, OtpSettings } from '../interfaces/settings.interface';
+import CampaignUpdateRepository from '../repositories/campaign-update.repository';
+import CampaignUpdateService from '../services/campaign-update.service';
+import CampaignUpdateController from '../controllers/campaign-update.controller';
 import path from 'path';
 
 /**
@@ -122,6 +125,8 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   di.registerSingleton(TOKENS.HospitalRepository, HospitalRepository);
     di.registerSingleton(TOKENS.MedicalRequestRepository, MedicalRequestRepository);
   di.registerSingleton(TOKENS.DocumentChunkRepository, DocumentChunkRepository);
+    di.registerSingleton(TOKENS.CampaignUpdateRepository, CampaignUpdateRepository);
+
 
   // 5. lists: register many classes under one token, the service gets them all (@injectAll)
   //    To add a public-data check: write the class and add one line here.
@@ -146,6 +151,8 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   di.registerSingleton(TOKENS.HospitalMedicalRequestService, HospitalMedicalRequestService);
   di.registerSingleton(TOKENS.AdminMedicalRequestService, AdminMedicalRequestService);
   di.registerSingleton(TOKENS.CampaignService, CampaignService);
+    di.registerSingleton(TOKENS.CampaignUpdateService, CampaignUpdateService);
+
 
   // 7. controllers (the class itself is the token)
   di.registerSingleton(AuthController);
@@ -157,6 +164,8 @@ export function registerDependencies(di: DependencyContainer = container): Depen
   di.registerSingleton(HospitalMedicalRequestController);
   di.registerSingleton(AdminMedicalRequestController);
   di.registerSingleton(CampaignController);
+    di.registerSingleton(CampaignUpdateController);
+
 
   return di;
 }
@@ -173,6 +182,7 @@ export function resolveAppDependencies(di: DependencyContainer = container) {
     hospitalMedicalRequestController: di.resolve(HospitalMedicalRequestController),
     adminMedicalRequestController: di.resolve(AdminMedicalRequestController),
     campaignController: di.resolve(CampaignController),
+        campaignUpdateController: di.resolve(CampaignUpdateController),
     authenticate: createAuthMiddleware(
       di.resolve<ITokenService>(TOKENS.TokenService),
       di.resolve<ISessionManager>(TOKENS.SessionManager),

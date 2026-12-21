@@ -44,4 +44,6 @@ export const TOKENS = {
   HospitalMedicalRequestService: Symbol.for('IHospitalMedicalRequestService'),
   AdminMedicalRequestService: Symbol.for('IAdminMedicalRequestService'),
   CampaignService: Symbol.for('ICampaignService'),
+    CampaignUpdateRepository: Symbol.for('ICampaignUpdateRepository'),
+  CampaignUpdateService: Symbol.for('ICampaignUpdateService'),
 } as const;

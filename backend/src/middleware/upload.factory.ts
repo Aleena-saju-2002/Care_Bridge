@@ -55,3 +55,10 @@ export async function removeUploadedFiles(files: UploadedFiles): Promise<void> {
   const all = Object.values(files ?? {}).flat();
   await Promise.all(all.map((file) => fs.promises.unlink(file.path).catch(() => undefined)));
 }
+
+// Deletes stored files by name (for example when the patient deletes an update)
+export async function removeStoredFiles(directory: string, fileNames: string[]): Promise<void> {
+  await Promise.all(
+    fileNames.map((name) => fs.promises.unlink(path.join(directory, path.basename(name))).catch(() => undefined)),
+  );
+}

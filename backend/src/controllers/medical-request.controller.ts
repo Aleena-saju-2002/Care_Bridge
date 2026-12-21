@@ -31,4 +31,10 @@ export default class MedicalRequestController {
     const request = await this._service.getMine(requireUserId(req), String(req.params.requestId));
     ResponseHandler.success(res, MESSAGES.MEDICAL_REQUEST.DETAILS_FETCHED, request);
   };
+
+  editCampaign = async (req: Request, res: Response): Promise<void> => {
+    const request = await this._service.editCampaign(requireUserId(req), String(req.params.requestId), req.body ?? {});
+    ResponseHandler.success(res, MESSAGES.CAMPAIGN.EDITED, request);
+  };
+
 }

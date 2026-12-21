@@ -4,6 +4,8 @@
 import { AuthAccount } from './auth/account.interface';
 import IUser from './models/user.interface';
 import { IUserStats } from './repositories/admin.repository.interface';
+import { CampaignUpdateDTO } from '../mappers/campaign-update.mapper';
+
 import {
   HospitalListItem,
   HospitalOption,
@@ -85,6 +87,8 @@ export interface IAdminHospitalService {
 }
 
 export interface IMedicalRequestService {
+    editCampaign(patientId: string, requestId: string, body: Record<string, unknown>): Promise<MedicalRequestDetailDTO>;
+
   create(patientId: string, body: Record<string, string>, files: Files): Promise<MedicalRequestSummaryDTO>;
   listMine(patientId: string): Promise<MedicalRequestSummaryDTO[]>;
   getMine(patientId: string, requestId: string): Promise<MedicalRequestDetailDTO>;
@@ -119,4 +123,14 @@ export interface ICampaignService {
   list(query: CampaignQuery): Promise<PaginatedResult<CampaignDTO>>;
   getOne(campaignId: string): Promise<CampaignDTO>;
   getPhotoFileName(campaignId: string): Promise<string>;
+}
+
+export interface ICampaignUpdateService {
+  // patient side
+  post(patientId: string, requestId: string, message: unknown, photos: string[]): Promise<CampaignUpdateDTO>;
+  remove(patientId: string, requestId: string, updateId: string): Promise<string[]>; // returns the photo file names to delete
+  // donor side (every logged-in user can read)
+  list(campaignId: string, userId: string, page: number, limit: number): Promise<PaginatedResult<CampaignUpdateDTO>>;
+  react(campaignId: string, updateId: string, userId: string, reaction: unknown): Promise<CampaignUpdateDTO>;
+  getPhotoFileName(campaignId: string, updateId: string, index: number): Promise<string>;
 }

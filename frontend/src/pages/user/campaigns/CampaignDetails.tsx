@@ -2,17 +2,22 @@ import { Link, useParams } from 'react-router-dom';
 import UserLayout from '../../../components/user/UserLayout';
 import AuthImage from '../../../components/common/AuthImage';
 import { useFetch } from '../../../hooks/useFetch';
-import { ROUTES } from '../../../constants/routes';
+import { ROUTES, campaignUpdatesPath } from '../../../constants/routes';
 import { getCampaign, getCampaignPhoto } from '../../../services/campaign.service';
+import { getCampaignUpdates } from '../../../services/campaignUpdate.service';
 import { treatmentLabel } from '../medical/medicalForm';
-import { formatDate, formatRupees } from '../../../utils/format';import './Campaigns.css';
+import { deadlineLabel, formatDate, formatRupees } from '../../../utils/format';
+import './Campaigns.css';
+import '../../../components/campaign/Chat.css';
 
-
-// User: one approved patient — photo, story, disease details and the hospital's review only
+// User: one approved patient: photo, story, disease details, the hospital's review
+// and a button to the patient's updates (a one-way chat)
 function CampaignDetails() {
   const { campaignId = '' } = useParams();
   const campaign = useFetch(() => getCampaign(campaignId), campaignId);
+  const updates = useFetch(() => getCampaignUpdates(campaignId, 1, 1), `count|${campaignId}`);
   const c = campaign.data;
+  const updateCount = updates.data?.pagination.total ?? 0;
 
   return (
     <UserLayout>
@@ -35,6 +40,18 @@ function CampaignDetails() {
             <h1>{c.campaignTitle}</h1>
             <h2 className="cp-section-title">Patient's story</h2>
             <p className="cp-full-story">{c.campaignStory}</p>
+
+            <section className="cd-updates">
+              <h2 className="cp-section-title">Treatment and recovery updates</h2>
+              <p>
+                {updateCount > 0
+                  ? `The patient has shared ${updateCount} update${updateCount === 1 ? '' : 's'}. Read them and react with an emoji.`
+                  : 'No updates yet. When the patient shares progress, it will appear here.'}
+              </p>
+              <Link to={campaignUpdatesPath(c._id)} className="cb-btn cb-btn-primary">
+                💬 Updates{updateCount > 0 ? ` (${updateCount})` : ''}
+              </Link>
+            </section>
           </div>
 
           <aside className="cp-details-side">
@@ -46,6 +63,10 @@ function CampaignDetails() {
                 <div><dt>Hospital</dt><dd>{c.hospitalName}</dd></div>
                 <div><dt>Diagnosed</dt><dd>{formatDate(c.diagnosisDate)}</dd></div>
                 <div><dt>Fundraising goal</dt><dd>{formatRupees(c.fundraisingGoal)}</dd></div>
+                <div>
+                  <dt>Deadline</dt>
+                  <dd>{c.deadline ? `${formatDate(c.deadline)} · ${deadlineLabel(c.deadline)}` : 'No deadline'}</dd>
+                </div>
               </dl>
             </section>
 

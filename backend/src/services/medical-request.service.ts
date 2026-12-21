@@ -9,6 +9,7 @@ import AppError from '../errors/app.error';
 import MedicalRequestMapper from '../mappers/medical-request.mapper';
 import { validateMedicalRequest } from '../validators/medical-request.validator';
 import { IMedicalDocumentVerifier } from '../interfaces/ai.interface';
+import { validateCampaignEdit } from '../validators/campaign.validator';
 
 // The 7 file fields the form can upload
 const DOCUMENT_FIELDS = [
@@ -74,4 +75,19 @@ export default class MedicalRequestService implements IMedicalRequestService {
     if (!request) throw new AppError(MESSAGES.MEDICAL_REQUEST.NOT_FOUND, HttpStatus.NOT_FOUND);
     return MedicalRequestMapper.toDetail(request);
   }
+
+
+  async editCampaign(patientId: string, requestId: string, body: Record<string, unknown>) {
+    const request = await this._requests.findByIdForPatient(requestId, patientId);
+    if (!request) throw new AppError(MESSAGES.MEDICAL_REQUEST.NOT_FOUND, HttpStatus.NOT_FOUND);
+    if (request.status === MedicalRequestStatus.REJECTED) {
+      throw new AppError(MESSAGES.CAMPAIGN.EDIT_REJECTED, HttpStatus.CONFLICT);
+    }
+    const changes = validateCampaignEdit(body, request);
+    const updated = await this._requests.updateCampaign(requestId, patientId, changes);
+    if (!updated) throw new AppError(MESSAGES.MEDICAL_REQUEST.NOT_FOUND, HttpStatus.NOT_FOUND);
+    return MedicalRequestMapper.toDetail(updated);
+  }
+
+
 }

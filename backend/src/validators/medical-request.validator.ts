@@ -21,6 +21,7 @@ export const LIMITS = {
   STORY_MIN_WORDS: 5,
   STORY_MAX_WORDS: 3000,
   MAX_AMOUNT: 100_000_000, // ₹10 crore
+  MAX_DEADLINE_DAYS: 365,
 } as const;
 
 const REQUIRED_TEXT = [
@@ -61,6 +62,16 @@ const parseAmount = (value: string | undefined, label: string): number => {
   return Math.round(amount * 100) / 100; // keep paise, drop anything smaller
 };
 
+// Fundraising deadline: not in the past, and at most MAX_DEADLINE_DAYS from today
+export const parseDeadline = (value: string, today: Date = new Date()): Date => {
+  const date = parseDate(value, 'deadline');
+  if (value < today.toISOString().slice(0, 10)) throw bad(M.DEADLINE_PAST);
+  if (date.getTime() > today.getTime() + LIMITS.MAX_DEADLINE_DAYS * 86_400_000) {
+    throw bad(M.DEADLINE_TOO_FAR(LIMITS.MAX_DEADLINE_DAYS));
+  }
+  return date;
+};
+
 export interface CleanMedicalRequest {
   hospitalId: string;
   patientName: string;
@@ -85,6 +96,7 @@ export interface CleanMedicalRequest {
   fundraisingGoal: number;
   campaignTitle: string;
   campaignStory: string;
+  deadline?: Date; // optional: last day donors can support the campaign
 }
 
 // Checks every field and returns clean, typed values. Throws a 400 AppError with a clear message.
@@ -149,6 +161,7 @@ export function validateMedicalRequest(
   const words = countWords(body.campaignStory);
   if (words < LIMITS.STORY_MIN_WORDS) throw bad(M.STORY_TOO_SHORT(LIMITS.STORY_MIN_WORDS));
   if (words > LIMITS.STORY_MAX_WORDS) throw bad(M.STORY_TOO_LONG(LIMITS.STORY_MAX_WORDS));
+  const deadline = body.deadline ? parseDeadline(body.deadline, today) : undefined; // body exists now
   if (body.declarationAccepted !== 'true') throw bad(M.DECLARATION_REQUIRED);
 
   return {
@@ -175,5 +188,6 @@ export function validateMedicalRequest(
     fundraisingGoal,
     campaignTitle: body.campaignTitle,
     campaignStory: body.campaignStory,
+    deadline,
   };
 }

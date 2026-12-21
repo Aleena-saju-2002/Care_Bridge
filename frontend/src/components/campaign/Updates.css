@@ -1,0 +1,45 @@
+/* Patient updates feed (up- = updates) */
+.up-section { margin-top: 28px; }
+.up-section h2 { margin-bottom: 14px; font-size: 18px; }
+.up-list { display: flex; flex-direction: column; gap: 16px; }
+.up-card { padding: 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.up-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--color-muted); font-size: 13px; }
+.up-head strong { color: var(--color-text); font-size: 14px; }
+.up-message { color: var(--color-text-soft); font-size: 15px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.up-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+.up-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-sm); background: var(--color-primary-softer); color: var(--color-subtle); }
+.up-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.up-reactions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.up-react {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+  border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg);
+  font-size: 16px; cursor: pointer; transition: transform 0.1s, background 0.2s, border-color 0.2s;
+}
+.up-react:hover:not(:disabled) { background: var(--color-primary-softer); transform: scale(1.08); }
+.up-react:disabled { cursor: default; }
+.up-react--active { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.up-react-count { color: var(--color-text-soft); font-size: 13px; font-weight: 600; }
+
+.up-empty { padding: 28px; border: 1px dashed #cbd5e1; border-radius: var(--radius-md); color: var(--color-muted); font-size: 14px; text-align: center; }
+.up-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; color: var(--color-muted); font-size: 14px; }
+
+/* Composer + manage page */
+.up-composer { margin-top: 24px; }
+.up-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+.up-preview { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-sm); background: var(--color-bg); }
+.up-preview img { width: 100%; height: 100%; object-fit: cover; }
+.up-preview button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: none; border-radius: 50%; background: rgba(15, 23, 42, 0.75); color: #fff; cursor: pointer; }
+.up-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+
+.mc-page { max-width: 860px; margin: 0 auto; }
+.mc-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.mc-head h1 { margin-bottom: 4px; font-size: 24px; }
+.mc-card { margin-bottom: 20px; padding: 22px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.mc-card h2 { margin-bottom: 14px; font-size: 17px; }
+.mc-card .cb-field + .cb-field { margin-top: 14px; }
+.mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.mc-note { margin-top: 12px; color: var(--color-muted); font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 640px) { .mc-grid { grid-template-columns: 1fr; } }

@@ -35,6 +35,14 @@ export interface ReviewUpdate {
   rejectionReason?: string;
 }
 
+export interface CampaignChanges {
+  campaignTitle?: string;
+  campaignStory?: string;
+  fundraisingGoal?: number;
+  deadline?: Date | null;
+}
+
+
 // Medical request queries. findById, findAll, updateById, deleteById and count come from IBaseRepository.
 export default interface IMedicalRequestRepository extends IBaseRepository<IMedicalRequest> {
   createRequest(data: NewMedicalRequest): Promise<IMedicalRequest>;
@@ -52,5 +60,6 @@ export default interface IMedicalRequestRepository extends IBaseRepository<IMedi
   findApprovedPage(query: CampaignQuery): Promise<PaginatedResult<IMedicalRequest>>;
   findApprovedById(id: string): Promise<IMedicalRequest | null>;
     saveAiVerification(id: string, report: AiVerificationReport): Promise<void>;
+      updateCampaign(id: string, patientId: string, changes: CampaignChanges): Promise<IMedicalRequest | null>;
 
 }

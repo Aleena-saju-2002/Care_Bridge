@@ -1,9 +1,12 @@
 import { injectable } from 'tsyringe';
 import { Types } from 'mongoose';
+import {  UpdateQuery } from 'mongoose';
+
 import MedicalRequestModel from '../models/medical-request.model';
 import { AiVerificationReport } from '../interfaces/ai.interface';
 import IMedicalRequest from '../interfaces/models/medical-request.interface';
 import IMedicalRequestRepository, {
+   CampaignChanges,
   CampaignQuery,
   MedicalRequestQuery,
   MedicalRequestStats,
@@ -139,4 +142,25 @@ export default class MedicalRequestRepository extends BaseRepository<IMedicalReq
     if (!this.isValidId(id)) return;
     await this._model.updateOne({ _id: id }, { $set: { aiVerification: report } }).exec();
   }
+
+   updateCampaign(id: string, patientId: string, changes: CampaignChanges): Promise<IMedicalRequest | null> {
+    if (!this.isValidId(id) || !this.isValidId(patientId)) return Promise.resolve(null);
+    const { deadline, ...fields } = changes;
+    const set: Record<string, unknown> = { ...fields };
+    if (deadline) set.deadline = deadline;
+
+    const update: Record<string, unknown> = {};
+    if (Object.keys(set).length > 0) update.$set = set;
+    if (deadline === null) update.$unset = { deadline: 1 };
+
+    return this._model
+      .findOneAndUpdate(
+        { _id: id, patientId: new Types.ObjectId(patientId), status: { $ne: MedicalRequestStatus.REJECTED } },
+        update as UpdateQuery<IMedicalRequest>,
+        { returnDocument: 'after', runValidators: true },
+      )
+      .lean<IMedicalRequest>()
+      .exec();
+  }
+
 }

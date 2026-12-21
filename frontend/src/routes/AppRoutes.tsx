@@ -9,6 +9,8 @@ import ForgotPassword from "../pages/auth/ForgotPassword";
 import VerifyForgotPasswordOtp from "../pages/auth/VerifyForgotPasswordOtp";
 import ResetPassword from "../pages/auth/ResetPassword";
 import HospitalSignup from "../pages/auth/HospitalSignup";
+import ManageCampaign from "../pages/user/medical/ManageCampaign";
+
 
 import UserDashboard from "../pages/user/UserDashboard";
 import UserHospitals from "../pages/user/UserHospitals";
@@ -25,6 +27,7 @@ import AdminMedicalRequestDetails from "../pages/admin/AdminMedicalRequestDetail
 import HospitalDashboard from "../pages/hospital/HospitalDashboard";
 import HospitalMedicalRequests from "../pages/hospital/HospitalMedicalRequests";
 import HospitalMedicalRequestDetails from "../pages/hospital/HospitalMedicalRequestDetails";
+import CampaignUpdates from "../pages/user/campaigns/CampaignUpdates";
 
 import ProtectedRoute from "./ProtectedRoute";
 import GuestRoute from "./GuestRoute";
@@ -48,6 +51,7 @@ function AppRoutes() {
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
+                  <Route path={ROUTES.USER_CAMPAIGN_MANAGE} element={<ManageCampaign />} />
           <Route path={ROUTES.USER_HOME} element={<UserDashboard />} />
           <Route path={ROUTES.USER_HOSPITALS} element={<UserHospitals />} />
           <Route path={ROUTES.USER_MEDICAL} element={<MedicalAssistance />} />
@@ -55,6 +59,7 @@ function AppRoutes() {
           <Route path={ROUTES.USER_MEDICAL_REQUESTS} element={<MyMedicalRequests />} />
           <Route path={ROUTES.USER_CAMPAIGNS} element={<Campaigns />} />
           <Route path={ROUTES.USER_CAMPAIGN_DETAILS} element={<CampaignDetails />} />
+                    <Route path={ROUTES.USER_CAMPAIGN_UPDATES} element={<CampaignUpdates />} />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>

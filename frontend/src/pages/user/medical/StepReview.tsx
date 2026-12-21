@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import FormInput from '../../../components/common/FormInput';
 import TextAreaField from '../../../components/common/TextAreaField';
-import { LIMITS, countWords, formatRupees, toAmount } from './medicalForm';
+import { LIMITS, countWords, formatRupees, maxDeadlineString, toAmount, todayString } from './medicalForm';
 import type { FieldName, FormErrors, MedicalFiles, MedicalFormValues } from './medicalForm';
 
 interface Props {
@@ -41,7 +41,10 @@ export default function StepReview({ values, files, errors, hospitalName, onChan
     { label: 'Medical Info', done: true },
     { label: 'Financial Info', done: true },
     { label: 'Documents Uploaded', done: true },
-    { label: storyReady && values.campaignTitle.trim() ? 'Campaign Details' : 'Campaign Details (pending completion)', done: storyReady && Boolean(values.campaignTitle.trim()) },
+    {
+      label: storyReady && values.campaignTitle.trim() ? 'Campaign Details' : 'Campaign Details (pending completion)',
+      done: storyReady && Boolean(values.campaignTitle.trim()),
+    },
   ];
 
   return (
@@ -71,6 +74,16 @@ export default function StepReview({ values, files, errors, hospitalName, onChan
               </span>
             }
             onChange={(event) => onChange('campaignStory', event.target.value)}
+          />
+          <FormInput
+            id="deadline"
+            label="Fundraising deadline (optional)"
+            type="date"
+            min={todayString()}
+            max={maxDeadlineString()}
+            value={values.deadline}
+            error={errors.deadline}
+            onChange={(event) => onChange('deadline', event.target.value)}
           />
         </section>
 

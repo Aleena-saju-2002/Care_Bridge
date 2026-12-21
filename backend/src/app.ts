@@ -23,7 +23,7 @@ import createCampaignRoutes from './routes/campaign.routes';
 export default function createApp(d: AppDependencies): Application {
   const app = express();
 
-    app.set('trust proxy', config.trustProxy); // TRUST_PROXY in .env (needed on Render for secure cookies)
+  app.set('trust proxy', config.trustProxy); // TRUST_PROXY in .env (needed on Render for secure cookies)
   app.use(helmet());
   app.use(cors({ origin: config.clientUrl, credentials: true })); // credentials: cookie
   app.use(express.json());
@@ -37,12 +37,18 @@ export default function createApp(d: AppDependencies): Application {
   app.use(BASE_ROUTES.AUTH, createAuthRoutes(d.authController));
   app.use(BASE_ROUTES.USERS, createUserRoutes(d.userController));
   app.use(BASE_ROUTES.HOSPITALS, createHospitalRoutes(d.hospitalController, d.authenticate));
-  app.use(BASE_ROUTES.MEDICAL_REQUESTS, createMedicalRequestRoutes(d.medicalRequestController, d.authenticate));
+  app.use(
+    BASE_ROUTES.MEDICAL_REQUESTS,
+    createMedicalRequestRoutes(d.medicalRequestController, d.authenticate, d.campaignUpdateController),
+  );
   app.use(
     BASE_ROUTES.HOSPITAL_MEDICAL_REQUESTS,
     createHospitalMedicalRequestRoutes(d.hospitalMedicalRequestController, d.authenticate),
   );
-  app.use(BASE_ROUTES.CAMPAIGNS, createCampaignRoutes(d.campaignController, d.authenticate));
+  app.use(
+    BASE_ROUTES.CAMPAIGNS,
+    createCampaignRoutes(d.campaignController, d.authenticate, d.campaignUpdateController),
+  );
   // before ADMIN, so the admin routes below do not run the auth check twice
   app.use(
     BASE_ROUTES.ADMIN_MEDICAL_REQUESTS,

@@ -23,14 +23,22 @@ export const API_ENDPOINTS = {
     REGISTER: '/hospitals/register',
     MY_STATUS: '/hospitals/me/status',
   },
-  MEDICAL_REQUESTS: {
+   MEDICAL_REQUESTS: {
     CREATE: '/medical-requests',
     MINE: '/medical-requests/mine',
+    ONE: (requestId: string) => `/medical-requests/${requestId}`,
+    EDIT_CAMPAIGN: (requestId: string) => `/medical-requests/${requestId}/campaign`,
+    UPDATES: (requestId: string) => `/medical-requests/${requestId}/updates`,
+    UPDATE_ONE: (requestId: string, updateId: string) => `/medical-requests/${requestId}/updates/${updateId}`,
   },
   CAMPAIGNS: {
     LIST: '/campaigns',
     ONE: (campaignId: string) => `/campaigns/${campaignId}`,
     PHOTO: (campaignId: string) => `/campaigns/${campaignId}/photo`,
+    UPDATES: (campaignId: string) => `/campaigns/${campaignId}/updates`,
+    UPDATE_REACTION: (campaignId: string, updateId: string) => `/campaigns/${campaignId}/updates/${updateId}/reaction`,
+    UPDATE_PHOTO: (campaignId: string, updateId: string, index: number) =>
+      `/campaigns/${campaignId}/updates/${updateId}/photos/${index}`,
   },
   ADMIN: {
     STATS: '/admin/stats',
