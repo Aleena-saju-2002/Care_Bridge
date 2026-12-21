@@ -15,7 +15,15 @@ export default class CampaignService implements ICampaignService {
   async list(query: CampaignQuery) {
     const limit = Math.min(Math.max(query.limit, 1), 30);
     const page = Math.max(query.page, 1);
-    const result = await this._requests.findApprovedPage({ page, limit, search: query.search?.trim() });
+    const result = await this._requests.findApprovedPage({ ...query, page, limit, search: query.search?.trim() });
+    return { data: result.data.map((r) => MedicalRequestMapper.toCampaign(r)), pagination: result.pagination };
+  }
+
+  async listEmergency(page: number, limit: number) {
+    const result = await this._requests.findEmergencyPage({
+      page: Math.max(page, 1),
+      limit: Math.min(Math.max(limit, 1), 30),
+    });
     return { data: result.data.map((r) => MedicalRequestMapper.toCampaign(r)), pagination: result.pagination };
   }
 

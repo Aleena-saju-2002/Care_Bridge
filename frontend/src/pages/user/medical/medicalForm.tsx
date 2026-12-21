@@ -57,6 +57,7 @@ export interface MedicalFormValues {
   medicalCondition: string;
   diagnosisDate: string;
   treatmentType: string;
+    urgency: string;
   hospitalId: string;
   doctorName: string;
   treatmentDate: string;
@@ -77,6 +78,7 @@ export const EMPTY_FORM: MedicalFormValues = {
   patientName: '', dateOfBirth: '', gender: '', bloodGroup: '', phone: '', email: '',
   address: '', city: '', state: '', pincode: '',
   medicalCondition: '', diagnosisDate: '', treatmentType: '', hospitalId: '', doctorName: '',
+    medicalCondition: '', diagnosisDate: '', treatmentType: '', urgency: 'normal', hospitalId: '', doctorName: '',
   treatmentDate: '', medicalDescription: '',
   estimatedTreatmentCost: '', insuranceCoverage: '', familyContribution: '', fundraisingGoal: '',
   campaignTitle: '', campaignStory: '', deadline: '', declarationAccepted: false,

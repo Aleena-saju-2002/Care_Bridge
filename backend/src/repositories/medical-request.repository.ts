@@ -5,6 +5,7 @@ import {  UpdateQuery } from 'mongoose';
 import MedicalRequestModel from '../models/medical-request.model';
 import { AiVerificationReport } from '../interfaces/ai.interface';
 import IMedicalRequest from '../interfaces/models/medical-request.interface';
+import { CampaignSort } from '../constants/campaign';
 import IMedicalRequestRepository, {
    CampaignChanges,
   CampaignQuery,
@@ -18,6 +19,20 @@ import { MedicalRequestStatus } from '../constants/enums';
 import BaseRepository from './base.repository';
 
 const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Sort order for each "sort" choice of the campaign list
+const CAMPAIGN_SORT_ORDER: Record<CampaignSort, Record<string, 1 | -1>> = {
+  newest: { reviewedAt: -1 },
+  ending: { deadline: 1 },
+  goal_high: { fundraisingGoal: -1 },
+  goal_low: { fundraisingGoal: 1 },
+};
+
+// Midnight today (UTC): deadlines and operation dates are stored as midnight UTC
+const startOfToday = (): Date => {
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
+  return today;
+};
 
 // Turns a decision into the fields to save. `who` = which review field is written.
 const reviewFields = (update: ReviewUpdate, who: 'hospitalReview' | 'adminReview' = 'hospitalReview') => {
@@ -122,13 +137,53 @@ export default class MedicalRequestRepository extends BaseRepository<IMedicalReq
 
   // ---------- Approved requests (shown to every logged-in user) ----------
 
-  findApprovedPage({ page, limit, search }: CampaignQuery): Promise<PaginatedResult<IMedicalRequest>> {
+    findApprovedPage({
+    page, limit, search, treatmentType, hospitalId, urgency, sort = 'newest',
+  }: CampaignQuery): Promise<PaginatedResult<IMedicalRequest>> {
     const filter: Record<string, unknown> = { status: MedicalRequestStatus.APPROVED };
+    if (treatmentType) filter.treatmentType = treatmentType;
+    if (hospitalId && this.isValidId(hospitalId)) filter.hospitalId = new Types.ObjectId(hospitalId);
+    if (urgency) filter.urgency = urgency;
+    if (sort === 'ending') filter.deadline = { $gte: startOfToday() }; // only campaigns that still have a deadline ahead
     if (search) {
       const pattern = new RegExp(escapeRegex(search), 'i');
       filter.$or = [{ campaignTitle: pattern }, { medicalCondition: pattern }, { hospitalName: pattern }];
     }
-    return this.paginate(filter, { page, limit, sort: { reviewedAt: -1 } });
+    return this.paginate(filter, { page, limit, sort: CAMPAIGN_SORT_ORDER[sort] });
+  }
+
+  // Emergency list: urgent + critical, deadline and operation date not over. Critical first, then soonest operation.
+    // Emergency list: urgent + critical, deadline and operation date not over. Critical first, then soonest operation.
+  async findEmergencyPage({ page, limit }: { page: number; limit: number }): Promise<PaginatedResult<IMedicalRequest>> {
+    const today = startOfToday();
+    // Typed as a plain object so the $in / $or operators are accepted
+    const match: Record<string, unknown> = {
+      status: MedicalRequestStatus.APPROVED,
+      urgency: { $in: ['urgent', 'critical'] },
+      // { field: null } matches "no value" too, so a campaign without deadline / operation date stays in the list
+      $and: [
+        { $or: [{ deadline: null }, { deadline: { $gte: today } }] },
+        { $or: [{ treatmentDate: null }, { treatmentDate: { $gte: today } }] },
+      ],
+    };
+
+    const [data, total] = await Promise.all([
+      this._model.aggregate<IMedicalRequest>([
+        { $match: match },
+        {
+          $addFields: {
+            urgencyRank: { $cond: [{ $eq: ['$urgency', 'critical'] }, 0, 1] },
+            operationOn: { $ifNull: ['$treatmentDate', new Date('9999-12-31')] }, // no date = last
+          },
+        },
+        { $sort: { urgencyRank: 1, operationOn: 1, _id: 1 } },
+        { $skip: (page - 1) * limit },
+        { $limit: limit },
+      ]),
+      this._model.countDocuments(match as Record<string, never>).exec(),
+    ]);
+
+    return { data, pagination: { total, page, limit, totalPages: Math.max(Math.ceil(total / limit), 1) } };
   }
 
    findApprovedById(id: string): Promise<IMedicalRequest | null> {

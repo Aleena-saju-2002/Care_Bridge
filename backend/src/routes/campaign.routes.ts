@@ -16,6 +16,8 @@ export default function createCampaignRoutes(
   router.use(authenticate);
 
   router.get(CAMPAIGN_ROUTES.LIST, asyncHandler(c.list));
+    router.get(CAMPAIGN_ROUTES.EMERGENCY, asyncHandler(c.emergency)); // before ONE
+
   router.get(CAMPAIGN_ROUTES.ONE, asyncHandler(c.details));
   router.get(CAMPAIGN_ROUTES.PHOTO, asyncHandler(c.photo));
 

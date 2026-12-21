@@ -25,6 +25,7 @@ export const ROUTES = {
   HOSPITAL_MEDICAL_REQUEST_DETAILS: '/hospital/medical-requests/:requestId',
     USER_CAMPAIGN_MANAGE: '/user/medical-requests/:requestId/manage',
       USER_CAMPAIGN_UPDATES: '/user/patients/:campaignId/updates',
+        USER_EMERGENCY: '/user/emergency',
 
 } as const;
 

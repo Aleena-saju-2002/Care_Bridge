@@ -39,6 +39,7 @@ export const API_ENDPOINTS = {
     UPDATE_REACTION: (campaignId: string, updateId: string) => `/campaigns/${campaignId}/updates/${updateId}/reaction`,
     UPDATE_PHOTO: (campaignId: string, updateId: string, index: number) =>
       `/campaigns/${campaignId}/updates/${updateId}/photos/${index}`,
+        EMERGENCY: '/campaigns/emergency',
   },
   ADMIN: {
     STATS: '/admin/stats',

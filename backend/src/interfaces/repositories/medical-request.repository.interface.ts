@@ -2,7 +2,7 @@ import IMedicalRequest from '../models/medical-request.interface';
 import { MedicalRequestStatus } from '../../constants/enums';
 import IBaseRepository, { PaginatedResult } from './base.repository.interface';
 import { AiVerificationReport } from '../ai.interface';
-
+import { CampaignSort, UrgencyLevel } from '../../constants/campaign';
 // What the service passes in to create a request: ids are plain strings,
 // the repository turns them into database ids (services never touch Mongoose).
 export type NewMedicalRequest = Omit<
@@ -22,6 +22,10 @@ export interface CampaignQuery {
   page: number;
   limit: number;
   search?: string;
+  treatmentType?: string;
+  hospitalId?: string;
+  urgency?: UrgencyLevel;
+  sort?: CampaignSort;
 }
 
 export type MedicalRequestStats = Record<MedicalRequestStatus, number> & { total: number };
@@ -45,6 +49,7 @@ export interface CampaignChanges {
 
 // Medical request queries. findById, findAll, updateById, deleteById and count come from IBaseRepository.
 export default interface IMedicalRequestRepository extends IBaseRepository<IMedicalRequest> {
+
   createRequest(data: NewMedicalRequest): Promise<IMedicalRequest>;
   findByPatient(patientId: string): Promise<IMedicalRequest[]>;
   findByIdForPatient(id: string, patientId: string): Promise<IMedicalRequest | null>;
@@ -61,5 +66,6 @@ export default interface IMedicalRequestRepository extends IBaseRepository<IMedi
   findApprovedById(id: string): Promise<IMedicalRequest | null>;
     saveAiVerification(id: string, report: AiVerificationReport): Promise<void>;
       updateCampaign(id: string, patientId: string, changes: CampaignChanges): Promise<IMedicalRequest | null>;
+        findEmergencyPage(query: { page: number; limit: number }): Promise<PaginatedResult<IMedicalRequest>>;
 
 }

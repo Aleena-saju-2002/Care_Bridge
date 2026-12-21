@@ -59,6 +59,7 @@ export const REVIEW_ROUTES = {
 
 export const CAMPAIGN_ROUTES = {
   LIST: '/',
+  EMERGENCY: '/emergency', // must be before ONE ("/:campaignId"), or "emergency" is read as an id
   ONE: '/:campaignId',
   PHOTO: '/:campaignId/photo',
   UPDATES: '/:campaignId/updates',

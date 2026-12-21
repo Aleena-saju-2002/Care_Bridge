@@ -2,6 +2,7 @@ import FormInput from '../../../components/common/FormInput';
 import SelectField from '../../../components/common/SelectField';
 import TextAreaField from '../../../components/common/TextAreaField';
 import type { HospitalOption } from '../../../services/medicalRequest.service';
+import { URGENCY_OPTIONS } from '../../../constants/campaignFilters';
 import {
   BLOOD_GROUP_OPTIONS,
   GENDER_OPTIONS,
@@ -59,6 +60,7 @@ export default function StepPersonal({ values, errors, hospitals, hospitalsLoadi
           </div>
           <FormInput id="diagnosisDate" label="Diagnosis Date *" type="date" max={today} min={values.dateOfBirth || undefined} {...text('diagnosisDate')} />
           <SelectField id="treatmentType" label="Treatment Type *" placeholder="Select Treatment Type" options={TREATMENT_OPTIONS} {...text('treatmentType')} />
+                    <SelectField id="urgency" label="How urgent is the treatment? *" placeholder="Select urgency" options={URGENCY_OPTIONS} {...text('urgency')} />
           <div className="mr-span-2">
             <SelectField
               id="hospitalId"

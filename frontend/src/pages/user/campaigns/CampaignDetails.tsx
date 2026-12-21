@@ -10,6 +10,10 @@ import { deadlineLabel, formatDate, formatRupees } from '../../../utils/format';
 import './Campaigns.css';
 import '../../../components/campaign/Chat.css';
 
+import ProgressBar from '../../../components/campaign/ProgressBar';
+import { URGENCY_BADGE, URGENCY_LABEL } from '../../../constants/campaignFilters';
+import '../../../components/campaign/CampaignExtras.css';
+
 // User: one approved patient: photo, story, disease details, the hospital's review
 // and a button to the patient's updates (a one-way chat)
 function CampaignDetails() {
@@ -38,6 +42,10 @@ function CampaignDetails() {
               )}
             </div>
             <h1>{c.campaignTitle}</h1>
+                  {c.urgency !== 'normal' && (
+              <p><span className={`cb-badge ${URGENCY_BADGE[c.urgency]}`}>🚨 {URGENCY_LABEL[c.urgency]} case</span></p>
+            )}
+            <ProgressBar raised={c.raisedAmount} goal={c.fundraisingGoal} />
             <h2 className="cp-section-title">Patient's story</h2>
             <p className="cp-full-story">{c.campaignStory}</p>
 
@@ -58,6 +66,7 @@ function CampaignDetails() {
             <section className="cp-box">
               <h2 className="cp-section-title">Disease details</h2>
               <dl className="cp-facts">
+                                {c.treatmentDate && <div><dt>Operation date</dt><dd>{formatDate(c.treatmentDate)}</dd></div>}
                 <div><dt>Condition</dt><dd>{c.medicalCondition}</dd></div>
                 <div><dt>Treatment</dt><dd>{treatmentLabel(c.treatmentType)}</dd></div>
                 <div><dt>Hospital</dt><dd>{c.hospitalName}</dd></div>

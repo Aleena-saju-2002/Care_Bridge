@@ -18,6 +18,7 @@ import { deadlineLabel, formatRupees } from '../../../utils/format';
 import { getErrorMessage } from '../../../utils/getErrorMessage';
 import { LIMITS, countWords, maxDeadlineString, todayString } from './medicalForm';
 import '../../../components/campaign/Updates.css';
+import ProgressBar from '../../../components/campaign/ProgressBar';
 
 const STATUS_TEXT = {
   pending: 'Hospital review pending',
@@ -198,6 +199,11 @@ function ManageCampaign() {
             {r.status === 'approved' && (
               <>
                 <UpdateComposer requestId={r._id} onPosted={() => setFeedKey((key) => key + 1)} />
+                                  <section className="mc-card">
+                  <h2>Campaign progress</h2>
+                  <ProgressBar raised={r.raisedAmount} goal={r.fundraisingGoal} />
+                  <p className="mc-note">{r.donorCount} donors · {deadlineLabel(r.deadline)}</p>
+                </section>
                 <UpdatesFeed key={feedKey} campaignId={r._id} canManage />
               </>
             )}

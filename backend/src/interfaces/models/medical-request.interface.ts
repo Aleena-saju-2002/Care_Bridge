@@ -1,6 +1,7 @@
 import { Document, Types } from 'mongoose';
 import { MedicalRequestStatus } from '../../constants/enums';
 import { AiVerificationReport } from '../ai.interface';
+import { UrgencyLevel } from '../../constants/campaign';
 
 // The hospital's decision on a request
 export interface IReviewDecision {
@@ -32,6 +33,7 @@ export default interface IMedicalRequest extends Document {
   medicalCondition: string;
   diagnosisDate: Date;
   treatmentType: string;
+  urgency: UrgencyLevel;       // normal | urgent | critical (used by the emergency page)
   doctorName?: string;
   treatmentDate?: Date;
   medicalDescription: string;
@@ -55,7 +57,7 @@ export default interface IMedicalRequest extends Document {
   campaignTitle: string;
   campaignStory: string;
   declarationAccepted: boolean;
-   deadline?: Date;
+  deadline?: Date;
 
   // Review by the selected hospital (its decision is final)
   status: MedicalRequestStatus;

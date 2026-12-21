@@ -11,7 +11,7 @@ import ResetPassword from "../pages/auth/ResetPassword";
 import HospitalSignup from "../pages/auth/HospitalSignup";
 import ManageCampaign from "../pages/user/medical/ManageCampaign";
 
-
+import EmergencyCampaigns from "../pages/user/campaigns/EmergencyCampaigns";
 import UserDashboard from "../pages/user/UserDashboard";
 import UserHospitals from "../pages/user/UserHospitals";
 import MedicalAssistance from "../pages/user/medical/MedicalAssistance";
@@ -60,6 +60,7 @@ function AppRoutes() {
           <Route path={ROUTES.USER_CAMPAIGNS} element={<Campaigns />} />
           <Route path={ROUTES.USER_CAMPAIGN_DETAILS} element={<CampaignDetails />} />
                     <Route path={ROUTES.USER_CAMPAIGN_UPDATES} element={<CampaignUpdates />} />
+                              <Route path={ROUTES.USER_EMERGENCY} element={<EmergencyCampaigns />} />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>

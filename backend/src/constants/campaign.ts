@@ -11,3 +11,9 @@ export const UPDATE_LIMITS = {
   MESSAGE_MAX: 1500,
   MAX_PHOTOS: 4,
 } as const;
+
+export const URGENCY_LEVELS = ['normal', 'urgent', 'critical'] as const;
+export type UrgencyLevel = (typeof URGENCY_LEVELS)[number];
+
+export const CAMPAIGN_SORTS = ['newest', 'ending', 'goal_high', 'goal_low'] as const;
+export type CampaignSort = (typeof CAMPAIGN_SORTS)[number];

@@ -28,6 +28,9 @@ export interface MedicalRequestSummary {
 
 }
 export interface MyMedicalRequest extends MedicalRequestSummary {
+    raisedAmount: number;
+  donorCount: number;
+  urgency: 'normal' | 'urgent' | 'critical';
   campaignStory: string;
   estimatedTreatmentCost: number;
   insuranceCoverage: number;

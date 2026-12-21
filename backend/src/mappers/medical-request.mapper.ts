@@ -37,6 +37,10 @@ const aiReport = (report?: AiVerificationReport) =>
       }
     : null;
 
+// Campaign progress. Donations do not exist yet, so this is 0.
+// When payments are added, this is the ONE place to change (sum the donations of this campaign).
+const progressOf = (_r: IMedicalRequest) => ({ raisedAmount: 0, donorCount: 0 });
+
 export default class MedicalRequestMapper {
   // One row in the patient's "My medical requests"
   static toSummary(r: IMedicalRequest) {
@@ -47,6 +51,8 @@ export default class MedicalRequestMapper {
       medicalCondition: r.medicalCondition,
       hospitalName: r.hospitalName,
       fundraisingGoal: r.fundraisingGoal,
+      deadline: r.deadline,
+      urgency: r.urgency ?? 'normal',
       status: r.status,
       rejectionReason: r.rejectionReason,
       createdAt: r.createdAt,
@@ -58,6 +64,7 @@ export default class MedicalRequestMapper {
   static toDetail(r: IMedicalRequest) {
     return {
       ...MedicalRequestMapper.toSummary(r),
+      ...progressOf(r),
       hospitalId: r.hospitalId,
       dateOfBirth: r.dateOfBirth,
       gender: r.gender,
@@ -117,11 +124,15 @@ export default class MedicalRequestMapper {
       medicalCondition: r.medicalCondition,
       treatmentType: r.treatmentType,
       diagnosisDate: r.diagnosisDate,
+      treatmentDate: r.treatmentDate, // expected operation date
+      urgency: r.urgency ?? 'normal', // old requests have no value: they count as normal
       hospitalName: r.hospitalName,
       verifiedBy: hospitalApproved ? 'hospital' : 'admin', // who approved it (the admin can approve too)
       hospitalReviewNote: hospitalApproved ? r.hospitalReview?.note ?? '' : '',
       verifiedAt: r.reviewedAt,
       fundraisingGoal: r.fundraisingGoal,
+      deadline: r.deadline,
+      ...progressOf(r),
       hasPhoto: Boolean(r.patientPhoto),
     };
   }

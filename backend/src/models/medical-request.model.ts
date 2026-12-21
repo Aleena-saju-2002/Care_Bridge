@@ -1,6 +1,8 @@
 import { Schema, model } from 'mongoose';
 import IMedicalRequest from '../interfaces/models/medical-request.interface';
 import { MedicalRequestStatus } from '../constants/enums';
+import { URGENCY_LEVELS } from '../constants/campaign';
+
 
 
 const reviewSchema = new Schema(
@@ -43,6 +45,7 @@ const aiVerificationSchema = new Schema(
 
 const medicalRequestSchema = new Schema<IMedicalRequest>(
   {
+        urgency: { type: String, enum: URGENCY_LEVELS, default: 'normal', index: true },
     patientId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     hospitalId: { type: Schema.Types.ObjectId, ref: 'Hospital', required: true, index: true },
     hospitalName: { type: String, required: true, trim: true },
@@ -89,6 +92,7 @@ const medicalRequestSchema = new Schema<IMedicalRequest>(
       default: MedicalRequestStatus.PENDING,
       index: true,
     },
+    
     hospitalReview: reviewSchema,
     adminReview: reviewSchema,
     rejectionReason: { type: String, default: '' },
@@ -96,6 +100,7 @@ const medicalRequestSchema = new Schema<IMedicalRequest>(
     aiVerification: aiVerificationSchema,
   },
   { timestamps: true },
+  
 );
 
 const MedicalRequestModel = model<IMedicalRequest>('MedicalRequest', medicalRequestSchema);

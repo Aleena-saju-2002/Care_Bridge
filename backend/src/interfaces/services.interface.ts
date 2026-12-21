@@ -4,8 +4,6 @@
 import { AuthAccount } from './auth/account.interface';
 import IUser from './models/user.interface';
 import { IUserStats } from './repositories/admin.repository.interface';
-import { CampaignUpdateDTO } from '../mappers/campaign-update.mapper';
-
 import {
   HospitalListItem,
   HospitalOption,
@@ -21,6 +19,7 @@ import {
 import IUserSignupDTO from '../dto/user/user-signup.dto';
 import { Role } from '../constants/enums';
 import { HospitalAdminDTO, HospitalDirectoryDTO, HospitalPublicDTO } from '../mappers/hospital.mapper';
+import { CampaignUpdateDTO } from '../mappers/campaign-update.mapper';
 import {
   CampaignDTO,
   MedicalRequestDetailDTO,
@@ -87,11 +86,10 @@ export interface IAdminHospitalService {
 }
 
 export interface IMedicalRequestService {
-    editCampaign(patientId: string, requestId: string, body: Record<string, unknown>): Promise<MedicalRequestDetailDTO>;
-
   create(patientId: string, body: Record<string, string>, files: Files): Promise<MedicalRequestSummaryDTO>;
   listMine(patientId: string): Promise<MedicalRequestSummaryDTO[]>;
   getMine(patientId: string, requestId: string): Promise<MedicalRequestDetailDTO>;
+  editCampaign(patientId: string, requestId: string, body: Record<string, unknown>): Promise<MedicalRequestDetailDTO>;
 }
 
 export interface IHospitalMedicalRequestService {
@@ -104,8 +102,6 @@ export interface IHospitalMedicalRequestService {
   rerunAiVerification(hospitalId: string, requestId: string): Promise<void>;
 }
 
-
-
 export interface IAdminMedicalRequestService {
   list(query: ReviewQuery): Promise<PaginatedResult<ReviewListItemDTO>>;
   stats(): Promise<MedicalRequestStats>;
@@ -116,11 +112,9 @@ export interface IAdminMedicalRequestService {
   rerunAiVerification(requestId: string): Promise<void>;
 }
 
-
-
-
 export interface ICampaignService {
   list(query: CampaignQuery): Promise<PaginatedResult<CampaignDTO>>;
+  listEmergency(page: number, limit: number): Promise<PaginatedResult<CampaignDTO>>;
   getOne(campaignId: string): Promise<CampaignDTO>;
   getPhotoFileName(campaignId: string): Promise<string>;
 }

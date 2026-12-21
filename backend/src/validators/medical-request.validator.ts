@@ -2,6 +2,7 @@ import AppError from '../errors/app.error';
 import { HttpStatus } from '../constants/enums';
 import { MESSAGES } from '../constants/messages';
 import { requireFields } from '../utils/validate';
+import { URGENCY_LEVELS, UrgencyLevel } from '../constants/campaign';
 
 const M = MESSAGES.MEDICAL_REQUEST;
 const bad = (message: string) => new AppError(message, HttpStatus.BAD_REQUEST);
@@ -97,6 +98,7 @@ export interface CleanMedicalRequest {
   campaignTitle: string;
   campaignStory: string;
   deadline?: Date; // optional: last day donors can support the campaign
+    urgency: UrgencyLevel;
 }
 
 // Checks every field and returns clean, typed values. Throws a 400 AppError with a clear message.
@@ -137,6 +139,8 @@ export function validateMedicalRequest(
   if (body.medicalDescription.length < LIMITS.DESCRIPTION_MIN || body.medicalDescription.length > LIMITS.DESCRIPTION_MAX) {
     throw bad(M.DESCRIPTION_LENGTH(LIMITS.DESCRIPTION_MIN, LIMITS.DESCRIPTION_MAX));
   }
+    const urgency = body.urgency || 'normal';
+  if (!(URGENCY_LEVELS as readonly string[]).includes(urgency)) throw bad(M.INVALID_OPTION('urgency'));
 
   // money: the goal can be at most what is still needed after insurance and family help
   const estimatedTreatmentCost = parseAmount(body.estimatedTreatmentCost, 'Estimated treatment cost');
@@ -189,5 +193,6 @@ export function validateMedicalRequest(
     campaignTitle: body.campaignTitle,
     campaignStory: body.campaignStory,
     deadline,
+        urgency: urgency as UrgencyLevel,
   };
 }
